@@ -1051,7 +1051,7 @@ public struct TextConfig: Sendable, Equatable {
 
     /// Both halves default to what this build is, so the common construction
     /// describes the funnel that is actually going to run.
-    public init(recipe: String = "funnel-10", grammar: String = Numbers.grammarDigest) {
+    public init(recipe: String = "funnel-11", grammar: String = Numbers.grammarDigest) {
         self.recipe = recipe
         self.grammar = grammar
     }

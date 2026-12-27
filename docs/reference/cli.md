@@ -48,7 +48,9 @@ voice profile. `--device onnx` and `--device coreml` use the corresponding
 enrollment graphs without torch. Install the matching backend and `audio`
 extras, and prepare cloning assets with `download --with-cloning --for onnx`
 or `download --with-cloning --for coreml`. A repo id as `--checkpoint` also
-needs the `hub` extra. See [cloning](../guides/03-cloning-a-voice.md).
+needs the `hub` extra. On the torch devices, `clone` first rebuilds the
+recording as clean speech, with a 1 GB model it downloads once; `--no-studio`
+turns that off. See [cloning](../guides/03-cloning-a-voice.md).
 
 ## List the voices of a release
 
@@ -73,7 +75,8 @@ release's `SHA256SUMS`.
 
 - `--for` takes `torch` (the default), `onnx` or `coreml`. The Rust, Go and JS
   ports read the `onnx` set. Swift reads the `coreml` set.
-- `--with-cloning` adds what that backend enrolls with.
+- `--with-cloning` adds what that backend enrolls with. For `torch` that
+  includes the 1 GB studio clean-up model, which goes to the shared cache.
 - `--revision` pins a commit, tag or branch.
 - `--local-dir DIR` writes the files into `DIR` instead of the shared cache. A
   second run into the same directory fetches nothing while the release has

@@ -307,6 +307,7 @@ class TestEnrollmentParity:
             str(CKPT),
             name="en_reader1",
             voice_encoder_weights=str(VE_WEIGHTS),
+            studio=False,
         )
 
         np.testing.assert_array_equal(mine.prompt_tokens, voice.prompt_tokens)
@@ -342,7 +343,11 @@ class TestEnrollmentParity:
         np.testing.assert_array_equal(read, clip, "the WAV is not the fixture clip")
 
         mine = loudkit.enroll(
-            str(path), str(CKPT), name="en_reader1", voice_encoder_weights=str(VE_WEIGHTS)
+            str(path),
+            str(CKPT),
+            name="en_reader1",
+            voice_encoder_weights=str(VE_WEIGHTS),
+            studio=False,
         )
         np.testing.assert_array_equal(mine.prompt_tokens, voice.prompt_tokens)
         np.testing.assert_array_equal(mine.cond_prompt_tokens, voice.cond_prompt_tokens)
@@ -374,6 +379,7 @@ class TestEnrollmentRoundTrip:
             str(CKPT),
             name="my-voice",
             voice_encoder_weights=str(VE_WEIGHTS),
+            studio=False,
         )
 
         profile_path = tmp_path / "my-voice.safetensors"

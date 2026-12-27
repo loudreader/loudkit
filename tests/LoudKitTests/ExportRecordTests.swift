@@ -5,8 +5,8 @@ import XCTest
 
 final class ExportRecordTests: XCTestCase {
     func testRendererRecordMustMatchCheckpointAndEachOther() throws {
-        let base = ["7cd75498ad4e7531", "b99ab84725b40e91", "f171bcc07df48436", "82c2c12d6e725542"]
-        let turbo = ["e5303ba243087222", "e800f3bbb7eb6b4e", "06d8ccb48891899e", "62d674008ef832fd"]
+        let base = ["7cd75498ad4e7531", "b99ab84725b40e91", "f171bcc07df48436", "82c2c12d6e725542", "4a2918bb653ce531"]
+        let turbo = ["e5303ba243087222", "e800f3bbb7eb6b4e", "06d8ccb48891899e", "62d674008ef832fd", "ccaeab4e92d9edc1"]
         try checkRendererRecord(mode: "single", steps: 2, previous: base, other: turbo)
         try checkRendererRecord(mode: "fusion_mtp2", steps: 1, previous: turbo, other: base)
     }

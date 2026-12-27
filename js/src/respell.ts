@@ -18,7 +18,7 @@
 
 import { readFileSync } from "node:fs";
 
-import { letterName, spellAcronym } from "./letters.js";
+import { letterName, saidParts, spellAcronym } from "./letters.js";
 import { cardinal } from "./numbers.js";
 import { RESPELL_URL } from "./textconfig.js";
 
@@ -403,6 +403,26 @@ function respellPhrases(text: string): string {
   return out;
 }
 
+/**
+ * Which words are pieces of an acronym already said, "el-el-em" or "aj-ti".
+ *
+ * A Polish ending after it belongs to it: "el-el-em-y". These are Polish as they
+ * stand, though "el", "be" and "y" are English words too.
+ */
+function saidAcronyms(words: string[], seps: string[]): boolean[] {
+  const said = words.map(() => false);
+  let i = 0;
+  while (i < words.length) {
+    let end = i + 1;
+    while (end < words.length && seps[end] === "-") end++;
+    let count = saidParts(words.slice(i, end), "pl");
+    if (count > 0 && i + count < end && POLISH_ENDINGS.has(words[i + count])) count++;
+    said.fill(true, i, i + count);
+    i += Math.max(count, 1);
+  }
+  return said;
+}
+
 function respellWords(text: string): string {
   // words[i] with seps[i+1] after it; seps[0] is anything before the first
   // word. Clean alternation.
@@ -432,9 +452,11 @@ function respellWords(text: string): string {
   // A RUN of English words is a quotation, not code-switching: four or more
   // in a row read better with the real English lexicon. Short bursts stay
   // with the Polish transliteration.
-  const isEnglish: boolean[] = words.map((word) => {
+  const said = saidAcronyms(words, seps);
+  const isEnglish: boolean[] = words.map((word, k) => {
     const lower = word.toLowerCase();
     return (
+      !said[k] &&
       spelledAcronym(word) === null &&
       !KEEP_POLISH.has(lower) &&
       !POLISH_FUNCTION_WORDS.has(lower) &&
@@ -445,6 +467,11 @@ function respellWords(text: string): string {
   let out = seps[0];
   let i = 0;
   while (i < words.length) {
+    if (said[i]) {
+      out += words[i] + seps[i + 1];
+      i++;
+      continue;
+    }
     // The whole run of digit groups is measured before any of it is read,
     // because the decision belongs to the run and not to its first pair. Two
     // groups is a decimal, "dwa przecinek pięć". Three or more is a version,

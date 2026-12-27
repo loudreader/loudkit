@@ -830,6 +830,151 @@
    "why": "digits are said as words now: the number verbalizer is wired into all five funnels in one commit"
   },
   {
+   "text": "Adam Nowak i Anna Kowalska",
+   "language": "pl",
+   "expected": "Adam Nowak i Anna Kowalska"
+  },
+  {
+   "text": "Spotkałem Nowaka i Lewandowskiego, a potem Kowalczyka z Jackiem.",
+   "language": "pl",
+   "expected": "Spotkałem Nowaka i Lewandowskiego, a potem Kowalczyka z Jackiem."
+  },
+  {
+   "text": "Jan Kowal, Tomek Sikora, Robert Lewandowski",
+   "language": "pl",
+   "expected": "Jan Kowal, Tomek Sikora, Robert Lewandowski"
+  },
+  {
+   "text": "Zrób download i feedback na deadline'u w weekend",
+   "language": "pl",
+   "expected": "Zrób dałnloud i fidbek na dedlajnu w łikend"
+  },
+  {
+   "text": "Kupił kryształy Swarovski.",
+   "language": "pl",
+   "expected": "Kupił kryształy Słarawski."
+  },
+  {
+   "text": "LLM-y i SMS-y",
+   "language": "pl",
+   "expected": "LLM-y i SMS-y"
+  },
+  {
+   "text": "Nowe LLM-y i SMS-y",
+   "language": "pl",
+   "expected": "Nowe el-el-em-y i es-em-es-y"
+  },
+  {
+   "text": "Te LLM-y są drogie.",
+   "language": "pl",
+   "expected": "Te el-el-em-y są drogie."
+  },
+  {
+   "text": "To jest BMW dzisiaj.",
+   "language": "pl",
+   "expected": "To jest be-em-wu dzisiaj."
+  },
+  {
+   "text": "Firma używa AI, a dział AI-em się chwali.",
+   "language": "pl",
+   "expected": "Firma używa ej-aj, a dział ej-aj-em się chwali."
+  },
+  {
+   "text": "AI-owy asystent",
+   "language": "pl",
+   "expected": "ej-aj-owy asystent"
+  },
+  {
+   "text": "AI API działa.",
+   "language": "pl",
+   "expected": "AI Ejpiaj działa."
+  },
+  {
+   "text": "Pracuję w IT, a PR-owiec rozmawiał z CEO.",
+   "language": "pl",
+   "expected": "Pracuję w aj-ti, a pi-ar-owiec rozmawiał z si-i-oł."
+  },
+  {
+   "text": "CEO-wie i DJ-em",
+   "language": "pl",
+   "expected": "si-i-oł-wie i di-dżej-em"
+  },
+  {
+   "text": "Nowy PR manager feedback deadline",
+   "language": "pl",
+   "expected": "Nowy pi-ar menedżer fidbek dedlajn"
+  },
+  {
+   "text": "To jest it, a to pr.",
+   "language": "pl",
+   "expected": "To jest it, a to pr."
+  },
+  {
+   "text": "Powiedział: „just do it and let it be”.",
+   "language": "pl",
+   "expected": "Powiedział: „just do yt and let yt bi”."
+  },
+  {
+   "text": "The IT team met the CEO.",
+   "language": "en",
+   "expected": "The eye-tee team met the see-ee-oh."
+  },
+  {
+   "text": "To jest LED dzisiaj.",
+   "language": "pl",
+   "expected": "To jest el-e-de dzisiaj."
+  },
+  {
+   "text": "Stary model BBC to problem, a GPU-y działają.",
+   "language": "pl",
+   "expected": "Stary model be-be-ce to problem, a gie-pe-u-y działają."
+  },
+  {
+   "text": "Mamy LLM-based feedback.",
+   "language": "pl",
+   "expected": "Mamy el-el-em-bejst fidbek."
+  },
+  {
+   "text": "Powiedział: „the value of pi is about three”.",
+   "language": "pl",
+   "expected": "Powiedział: „da welju aw paj yz abałt tri”."
+  },
+  {
+   "text": "Powiedział: „we moved from El Paso to Santa Fe”.",
+   "language": "pl",
+   "expected": "Powiedział: „łi muwd fram El Pesoł to Santa Fe”."
+  },
+  {
+   "text": "IT, PR i AI",
+   "language": "pl",
+   "expected": "aj-ti, pi-ar i ej-aj"
+  },
+  {
+   "text": "Lubię IT/PR, a także AI; DJ i CEO.",
+   "language": "pl",
+   "expected": "Lubię aj-ti pi-ar, a także ej-aj; di-dżej i si-i-oł."
+  },
+  {
+   "text": "Dział IT, HR i AI.",
+   "language": "pl",
+   "expected": "Dział aj-ti, HR i ej-aj."
+  },
+  {
+   "text": "Dział IT PR i reszta.",
+   "language": "pl",
+   "expected": "Dział IT PR i reszta."
+  },
+  {
+   "text": "TAK, AI, NIE",
+   "language": "pl",
+   "expected": "TAK, AI, NIE"
+  },
+  {
+   "text": "Teams: IT, PR and AI.",
+   "language": "en",
+   "expected": "Teams: IT, PR and ay-eye."
+  },
+  {
    "text": "Polskie słowa zostają nietknięte.",
    "language": "pl",
    "expected": "Polskie słowa zostają nietknięte."

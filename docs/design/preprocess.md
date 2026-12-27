@@ -95,7 +95,7 @@ fingerprint declares they agree, which is the defect class the fingerprint
 exists to catch.
 
 **All four are ported now.** `TextConfig.recipe` is `FUNNEL_PORTED`
-(`"funnel-10"`, shared by text preparation and chunk planning),
+(`"funnel-11"`, shared by text preparation and chunk planning),
 unconditionally, in every implementation. There is no opt-in and
 no `FUNNEL_EXTENDED`. The `divergent` block in
 `tests/data/conformance/speechtext.json` is empty of cases and says so. What

@@ -381,7 +381,7 @@ def _clone_output(args: argparse.Namespace) -> Path:
     return Path("voices") / f"{args.name}.safetensors"
 
 
-def _require_clone_extras(checkpoint: str, device: str | None) -> None:
+def _require_clone_extras(checkpoint: str, device: str | None, *, studio: bool = False) -> None:
     """Every extra a clone needs, named up front rather than one download apart."""
     import importlib.util
 
@@ -394,8 +394,12 @@ def _require_clone_extras(checkpoint: str, device: str | None) -> None:
     else:
         needed = ["torch", "torchaudio", "librosa"]
         extras = "enroll"
-    if is_repo_id(checkpoint):
+    if studio and "torch" not in needed:
+        needed += ["torch", "torchaudio"]
+        extras += ",enroll"
+    if studio or is_repo_id(checkpoint):
         needed.append("huggingface_hub")
+    if is_repo_id(checkpoint):  # the clean-up's copy comes with `enroll`
         extras += ",hub"
     missing = [module for module in needed if importlib.util.find_spec(module) is None]
     if missing:
@@ -489,7 +493,8 @@ def _cmd_clone(args: argparse.Namespace) -> int:
             supported=supported,
         )
     checkpoint = str(args.checkpoint)
-    _require_clone_extras(checkpoint, args.device)
+    studio = args.device not in ("onnx", "coreml") if args.studio is None else args.studio
+    _require_clone_extras(checkpoint, args.device, studio=studio)
     output = _clone_output(args)
     # The one deliberate early `return 1` here: a question about the disk, not
     # about the input, so it carries no exception class and nothing above needs
@@ -504,11 +509,13 @@ def _cmd_clone(args: argparse.Namespace) -> int:
     if args.device not in ("onnx", "coreml"):
         enrollment = resolve_enrollment_checkpoint(checkpoint, revision=args.revision)
         print(f"enrollment tensors: {enrollment}", file=sys.stderr)
-    print(f"enrolling {audio} ...", file=sys.stderr)
+    cleaning = " (cleaned up first; --no-studio keeps it as recorded)" if studio else ""
+    print(f"enrolling {audio}{cleaning} ...", file=sys.stderr)
     profile = loudkit.enroll(
         str(audio),
         checkpoint,
         end_in_silence=not args.no_end_in_silence,
+        studio=studio,
         name=args.name,
         language=language,
         device=args.device or "cpu",
@@ -777,6 +784,8 @@ def _cmd_download(args: argparse.Namespace) -> int:
     if args.with_cloning and args.backend == "torch":
         print(f"encoder     {root / hub.VOICE_ENCODER_NAME}")
         print(f"enrollment  {root / hub.ENROLLMENT_NAME}")
+        # `clone` cleans the recording by default, so a machine prepared for cloning has this.
+        print(f"studio      {hub.resolve_restorer()[0].parent}")
     elif args.with_cloning:
         print(f"enrollment  {args.backend} graphs in {root / args.backend}")
     if args.backend != "torch":
@@ -1118,6 +1127,14 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915 - flat argparse 
         action="store_true",
         help="enroll the clip as given; by default it is cut at its last pause before the "
         "10 s prompt limit (or truncated if no pause fits) and padded with silence",
+    )
+    clone.add_argument(
+        "--studio",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="re-synthesise the recording as clean speech before enrolling it; downloads a "
+        "1 GB model once and may shift the voice slightly. On by default, except with --device "
+        "onnx or coreml, where it needs torch",
     )
     clone.set_defaults(func=_cmd_clone)
 

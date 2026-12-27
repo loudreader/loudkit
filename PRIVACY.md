@@ -24,9 +24,11 @@ loudkit turns it off before the runtime starts.
 loudkit connects to other services only to fetch software and models:
 
 - **Hugging Face** (`huggingface.co`), to download the model, the voices and
-  the cloning models. Loading a model by name can also ask Hugging Face
-  whether a newer revision exists. Load a local release directory instead
-  and no request is made.
+  the cloning models. Cloning in Python also downloads, once, a third-party
+  model that cleans the recording. It runs on your computer; `--no-studio`
+  skips it. Loading a model by name can also ask Hugging Face whether a newer
+  revision exists. Load a local release directory instead and no request is
+  made for the model.
 - **Package registries** (PyPI, npm, crates.io, the Go module proxy, GitHub
   for Swift packages), when you install loudkit.
 

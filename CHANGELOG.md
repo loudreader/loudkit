@@ -4,6 +4,45 @@ Notable changes, in the format [Keep a Changelog](https://keepachangelog.com)
 describes. [docs/reference/COMPATIBILITY.md](docs/reference/COMPATIBILITY.md)
 defines versioning and what counts as a breaking change.
 
+## [Unreleased]
+
+The base algorithm fingerprint moves from `4a2918bb653ce531` to
+`b4d1e0fe95e613d2`. The turbo fingerprint moves from `ccaeab4e92d9edc1` to
+`61453c46cafb6874`. The text frontend and the chunk planner now apply the
+`funnel-11` rules, which change how Polish names and acronyms are read. The
+0.1.1 model weights, the ONNX and CoreML graphs and existing voice profiles
+work with the new frontend. Reproducing a previous reading requires the SDK
+build that produced it.
+
+### Changed
+
+- **`loudkit clone` and `lk.enroll` rebuild the recording as clean speech before
+  enrolling it**, with the third-party Sidon model, so hum and room noise no
+  longer end up in the voice. The same recording gives a different profile than
+  before. `--no-studio` and `studio=False` keep the old behaviour, which is also
+  the default on `onnx` and `coreml`. The first use downloads 1 GB, and
+  `loudkit download --with-cloning` for torch fetches it too.
+  [Guide](docs/guides/03-cloning-a-voice.md#the-studio-clean-up)
+- Polish names such as Nowak, Tomek and Lewandowski keep their spelling in
+  Polish text instead of an American respelling. The ending in “LLM-y” reads
+  as a Polish *y*.
+- Polish reads AI, IT, PR, CEO and DJ the way speakers say them (*ej-aj*,
+  *aj-ti*), with endings and in lists such as “IT, PR i AI”. Other acronyms
+  keep their Polish letter names beside words that also exist in English:
+  “To jest BMW” no longer reads *bi-em-łu*.
+- The `enroll` extra installs `huggingface_hub`, which fetches the clean-up
+  model.
+
+### Fixed
+
+- Python works with `tokenizers` 1.0, which a fresh install now resolves to.
+  Loading a model failed there. Releases from 0.15 on still work.
+- The CoreML export tools say that they need torch below 2.16, which removed
+  `torch.jit.trace`, instead of failing with an `AttributeError`.
+- Enrolling a voice from a clip of about two seconds or less works on macOS
+  with torch 2.16. It failed with "could not create a primitive". The extras
+  still install torch below 2.15; this helps an environment that brings its own.
+
 ## [0.1.3] - 2026-11-23
 
 This release ships the narration, chunking and voice-loading fixes described

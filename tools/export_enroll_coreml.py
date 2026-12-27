@@ -46,6 +46,7 @@ from export_enroll import (
     enrollment_parser,
     load_enrollment_models,
 )
+from export_generator import ct_trace
 
 from loudkit.checkpoint import Checkpoint
 from loudkit.models.enroll import _S3Tokenizer
@@ -132,7 +133,7 @@ def _convert_and_gate(
     counts)."""
     import coremltools as ct
 
-    traced = torch.jit.trace(module, example, strict=False)
+    traced = ct_trace(module, example)
     inputs = []
     for n, t in zip(input_names, example, strict=True):
         shape = list(t.shape)
@@ -189,7 +190,7 @@ def main() -> None:
     with torch.no_grad():
         ref_h = tmod(mel)
     ref_int = _fold_codes(ref_h.numpy())
-    traced = torch.jit.trace(tmod, (mel,), strict=False)
+    traced = ct_trace(tmod, (mel,))
     import coremltools as ct
 
     mlm = ct.convert(

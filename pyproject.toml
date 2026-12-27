@@ -58,7 +58,15 @@ torch = ["torch>=2.4,<2.15"]
 # on an unrelated package retaining that dependency. The extra remains the
 # stable, documented capability selector even while that transitive edge exists.
 hub = ["huggingface_hub>=0.23"]
-enroll = ["torch>=2.4,<2.15", "torchaudio>=2.4", "librosa>=0.10", "soundfile>=0.12"]
+# `huggingface_hub` because enrolling cleans the recording by default, with weights
+# fetched from their authors' repository even when the release itself is local.
+enroll = [
+  "torch>=2.4,<2.15",
+  "torchaudio>=2.4",
+  "librosa>=0.10",
+  "soundfile>=0.12",
+  "huggingface_hub>=0.23",
+]
 onnx = ["onnxruntime>=1.17"]
 coreml = ["coremltools>=8.0"]
 audio = ["soundfile>=0.12", "librosa>=0.10"]

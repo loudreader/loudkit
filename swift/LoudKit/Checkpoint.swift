@@ -93,8 +93,8 @@ public final class Checkpoint {
     // Text and chunk planning changed before inference. CoreML packages
     // from either previous frontend still implement their own model.
     private static let previousExportFingerprints: [String: Set<String>] = [
-        "4a2918bb653ce531": ["7cd75498ad4e7531", "b99ab84725b40e91", "f171bcc07df48436", "82c2c12d6e725542"], // loudr-1
-        "ccaeab4e92d9edc1": ["e5303ba243087222", "e800f3bbb7eb6b4e", "06d8ccb48891899e", "62d674008ef832fd"], // loudr-1-turbo
+        "b4d1e0fe95e613d2": ["7cd75498ad4e7531", "b99ab84725b40e91", "f171bcc07df48436", "82c2c12d6e725542", "4a2918bb653ce531"], // loudr-1
+        "61453c46cafb6874": ["e5303ba243087222", "e800f3bbb7eb6b4e", "06d8ccb48891899e", "62d674008ef832fd", "ccaeab4e92d9edc1"], // loudr-1-turbo
     ]
 
     /// The renderer packages must describe this checkpoint and algorithm.

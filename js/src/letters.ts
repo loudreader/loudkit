@@ -40,6 +40,8 @@ const MAX_LETTERS = 5;
 interface Table {
   names: Record<string, string>;
   words: Set<string>;
+  /** Acronyms said some other way than their letters: Polish `IT` is *aj-ti*. */
+  spoken: Map<string, string>;
 }
 
 const TABLES: Record<string, Table> = (() => {
@@ -50,6 +52,9 @@ const TABLES: Record<string, Table> = (() => {
     out[lang] = {
       names,
       words: new Set<string>((entry?.word_acronyms as string[]) ?? []),
+      spoken: new Map(
+        Object.entries((entry?.spoken_acronyms as Record<string, string>) ?? {}),
+      ),
     };
   }
   return out;
@@ -95,6 +100,8 @@ export function spellAcronym(word: string, language: string): string | null {
     // UNICEF and INTERPOL never reach this branch.
     return lowered;
   }
+  const said = table.spoken.get(lowered);
+  if (said !== undefined) return said;
   if (chars.length > MAX_LETTERS) return null;
   const names: string[] = [];
   for (const ch of lowered) {
@@ -105,6 +112,28 @@ export function spellAcronym(word: string, language: string): string | null {
   // Hyphens rather than spaces: they keep the letters one prosodic unit, so the
   // model reads a run of names instead of a list of tiny words.
   return names.join("-");
+}
+
+/**
+ * How many leading `parts` are one acronym as `spellAcronym` said it.
+ *
+ * `parts` are the pieces of a hyphenated word. An acronym is two or more letter
+ * names, or one of the spoken forms. Zero means neither.
+ */
+export function saidParts(parts: string[], language: string): number {
+  const table = TABLES[language];
+  if (!table) return 0;
+  const names = new Set(Object.values(table.names));
+  let count = 0;
+  while (count < parts.length && names.has(parts[count])) count++;
+  let longest = count >= MIN_LETTERS ? count : 0;
+  for (const said of table.spoken.values()) {
+    const pieces = said.split("-");
+    if (pieces.length > longest && pieces.every((piece, k) => piece === parts[k])) {
+      longest = pieces.length;
+    }
+  }
+  return longest;
 }
 
 /**
@@ -126,8 +155,11 @@ export function spellAcronyms(text: string, language: string): string {
 
   const tokens = splitOnNonWord(text);
   const words = tokens.filter(isWordToken);
-  if (words.length > 1 && words.every(isAllCapsWord)) {
+  const spoken = TABLES[language].spoken;
+  const allKnown = words.every((word) => spoken.has(word.toLowerCase()));
+  if (words.length > 1 && words.every(isAllCapsWord) && !allKnown) {
     // The whole text is capitals: someone pasted a shout, or a headline.
+    // Nothing but known acronyms is a list instead: "IT, PR i AI".
     //
     // More than one word, though. A text that is a single capitalised token,
     // such as `speechText("GPT")`, is an acronym on its own, not a shout: there
@@ -142,11 +174,17 @@ export function spellAcronyms(text: string, language: string): string {
     return t !== undefined && isWordToken(t) && isAllCapsWord(t);
   };
 
+  const isMark = (i: number): boolean => /\P{White_Space}/u.test(tokens[i]);
+
   const out = [...tokens];
   for (let i = 0; i < tokens.length; i++) {
     if (!isCaps(i)) continue;
-    // Neighbours, skipping the separator token between words.
-    if ((i >= 2 && isCaps(i - 2)) || isCaps(i + 2)) continue;
+    // Neighbours, skipping the separator token between words. A mark between a
+    // known acronym and its neighbour makes them a list: "IT, PR i AI".
+    const known = spoken.has(tokens[i].toLowerCase());
+    const before = i >= 2 && isCaps(i - 2) && !(known && isMark(i - 1));
+    const after = isCaps(i + 2) && !(known && isMark(i + 1));
+    if (before || after) continue;
     const said = spellAcronym(tokens[i], language);
     if (said !== null) out[i] = said;
   }

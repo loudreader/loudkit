@@ -94,17 +94,19 @@ pub(crate) fn check_export_record(
     // Text preparation and chunk planning run on the host. Each model can use
     // the same graphs exported under its funnel-6 or funnel-7 fingerprint.
     let previous: &[&str] = match fingerprint {
-        "4a2918bb653ce531" => &[
+        "b4d1e0fe95e613d2" => &[
             "7cd75498ad4e7531",
             "b99ab84725b40e91",
             "f171bcc07df48436",
             "82c2c12d6e725542",
+            "4a2918bb653ce531",
         ],
-        "ccaeab4e92d9edc1" => &[
+        "61453c46cafb6874" => &[
             "e5303ba243087222",
             "e800f3bbb7eb6b4e",
             "06d8ccb48891899e",
             "62d674008ef832fd",
+            "ccaeab4e92d9edc1",
         ],
         _ => &[],
     };
@@ -316,22 +318,24 @@ mod tests {
     #[test]
     fn current_frontend_accepts_each_models_complete_historical_graph_sets() {
         let dir = scratch("historical-graphs");
-        for (current, published, interim, eighth, ninth, other_model, steps) in [
+        for (current, published, interim, eighth, ninth, tenth, other_model, steps) in [
             (
-                "4a2918bb653ce531",
+                "b4d1e0fe95e613d2",
                 "7cd75498ad4e7531",
                 "b99ab84725b40e91",
                 "f171bcc07df48436",
                 "82c2c12d6e725542",
+                "4a2918bb653ce531",
                 "e5303ba243087222",
                 2usize,
             ),
             (
-                "ccaeab4e92d9edc1",
+                "61453c46cafb6874",
                 "e5303ba243087222",
                 "e800f3bbb7eb6b4e",
                 "06d8ccb48891899e",
                 "62d674008ef832fd",
+                "ccaeab4e92d9edc1",
                 "7cd75498ad4e7531",
                 1,
             ),
@@ -348,7 +352,7 @@ mod tests {
             };
             let mut fields = match_fields(&dir);
             fields["euler_steps"] = json!(steps);
-            for compatible in [published, interim, eighth, ninth, current] {
+            for compatible in [published, interim, eighth, ninth, tenth, current] {
                 fields["algorithm_fingerprint"] = json!(compatible);
                 write_record(&dir, &fields, None);
                 assert_eq!(verify(), Ok(()));

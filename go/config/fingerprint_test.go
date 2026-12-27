@@ -20,8 +20,8 @@ func TestAnIDListIsHashedInTheOrderTheManifestGaveIt(t *testing.T) {
 		ids  []interface{}
 		want string
 	}{
-		{"ascending", []interface{}{float64(1), float64(5), float64(9)}, "61a7c219e591b1b2"},
-		{"unsorted", []interface{}{float64(9), float64(1), float64(5)}, "c0459bc9c822a60d"},
+		{"ascending", []interface{}{float64(1), float64(5), float64(9)}, "0db1b4afd0829de6"},
+		{"unsorted", []interface{}{float64(9), float64(1), float64(5)}, "46a3fbd967e4d9ee"},
 	} {
 		m := make(map[string]interface{}, len(base))
 		for k, v := range base {

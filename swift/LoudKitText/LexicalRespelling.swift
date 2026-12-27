@@ -146,6 +146,24 @@ public enum LexicalRespelling {
         return SpeechText.isDecimalDigit(sc)
     }
 
+    /// Which words are pieces of an acronym already said, "el-el-em" or "aj-ti".
+    ///
+    /// A Polish ending after it belongs to it: "el-el-em-y". These are Polish as
+    /// they stand, though "el", "be" and "y" are English words too.
+    private static func saidAcronyms(_ words: [String], _ seps: [String]) -> [Bool] {
+        var said = [Bool](repeating: false, count: words.count)
+        var i = 0
+        while i < words.count {
+            var end = i + 1
+            while end < words.count, seps[end] == "-" { end += 1 }
+            var count = Letters.saidParts(words[i..<end], language: "pl")
+            if count > 0, i + count < end, polishEndings.contains(words[i + count]) { count += 1 }
+            for k in i..<(i + count) { said[k] = true }
+            i += max(count, 1)
+        }
+        return said
+    }
+
     private static func respellWords(in text: String) -> String {
         // words[i] with seps[i+1] after it; seps[0] is anything before the
         // first word. Clean alternation, the previous interleaved collector
@@ -170,9 +188,10 @@ public enum LexicalRespelling {
         // more in a row read better with the real [en] rules than as four
         // Polish transliterations in a trenchcoat. Short bursts stay with the
         // lexicon, the ear test picked transliteration for those.
-        let isEnglish = words.map { word -> Bool in
+        let said = saidAcronyms(words, seps)
+        let isEnglish = zip(words, said).map { word, said -> Bool in
             let lower = word.lowercased()
-            return spelledAcronym(word) == nil && !keepPolish.contains(lower)
+            return !said && spelledAcronym(word) == nil && !keepPolish.contains(lower)
                 && !polishFunctionWords.contains(lower)
                 && (lookup(lower) != nil || isEnglishWord(lower))
         }
@@ -184,6 +203,11 @@ public enum LexicalRespelling {
             !w.isEmpty && w.allSatisfy(isDecimal)
         }
         while i < words.count {
+            if said[i] {
+                out += words[i] + seps[i + 1]
+                i += 1
+                continue
+            }
             // The whole run of digit groups is measured before any of it is
             // read, because the decision belongs to the run and not to its
             // first pair. Two groups is a decimal, "dwa przecinek pięć".

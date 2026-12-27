@@ -889,15 +889,15 @@ test("a token-id census is hashed in the order the manifest declared it", () => 
   // here to the number the reference answers for the sorted one, and the one
   // mechanism that exists to catch two engines computing different things
   // agreed with the misreading instead of reporting it.
-  assert.equal(fingerprint(algorithmFromManifest({ silence_token_ids: [9, 1, 5] })), "b1324e6d53a01168");
-  assert.equal(fingerprint(algorithmFromManifest({ silence_token_ids: [1, 5, 9] })), "f9c1fd1143ce0fdd");
-  assert.equal(fingerprint(algorithmFromManifest({ silence_render_ids: [9, 1, 5] })), "67ad0f39886e5117");
-  assert.equal(fingerprint(algorithmFromManifest({ silence_render_ids: [1, 5, 9] })), "e8641481db333415");
-  assert.equal(fingerprint(algorithmFromManifest({ quiet_render_ids: [9, 1, 5] })), "924de634261a5bd6");
-  assert.equal(fingerprint(algorithmFromManifest({ quiet_render_ids: [1, 5, 9] })), "080c9950a4fb8ca4");
+  assert.equal(fingerprint(algorithmFromManifest({ silence_token_ids: [9, 1, 5] })), "6cadc65c4b14585c");
+  assert.equal(fingerprint(algorithmFromManifest({ silence_token_ids: [1, 5, 9] })), "96e6ee7374084320");
+  assert.equal(fingerprint(algorithmFromManifest({ silence_render_ids: [9, 1, 5] })), "1bf80a3ce5c608de");
+  assert.equal(fingerprint(algorithmFromManifest({ silence_render_ids: [1, 5, 9] })), "5d7f3d4055706cd7");
+  assert.equal(fingerprint(algorithmFromManifest({ quiet_render_ids: [9, 1, 5] })), "d21c938e1b242558");
+  assert.equal(fingerprint(algorithmFromManifest({ quiet_render_ids: [1, 5, 9] })), "06714559653420ea");
 });
 
-test("the 0.1.1 manifest with the current text frontend fingerprints 4a2918bb653ce531", () => {
+test("the 0.1.1 manifest with the current text frontend fingerprints b4d1e0fe95e613d2", () => {
   // The manifest `tools/amend_manifest.py` writes, spelled out here rather than
   // assembled from this port's constants: a manifest built from them would
   // agree with a reader that ignored every key and answered its defaults, which
@@ -980,7 +980,7 @@ test("the 0.1.1 manifest with the current text frontend fingerprints 4a2918bb653
       6537,
     ],
   });
-  assert.equal(fingerprint(algo), "4a2918bb653ce531");
+  assert.equal(fingerprint(algo), "b4d1e0fe95e613d2");
 });
 
 test("a manifest count is refused when it is not a whole number", () => {
@@ -1187,7 +1187,7 @@ test("a manifest that omits the optional keys fingerprints as the reference does
   // divergence class the fingerprint exists to catch. Release manifests carry
   // the keys, so the shipped fingerprints never showed it.
   const algo = algorithmFromManifest({});
-  assert.equal(fingerprint(algo), "b5f5c644f0725418");
+  assert.equal(fingerprint(algo), "6866933904dc5b43");
   assert.equal(algo.sampling.minTokensFloor, 0);
   assert.equal(algo.sampling.minTokensTextRatio, 0.0);
   assert.equal(algo.window.staticLength, null);

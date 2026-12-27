@@ -48,7 +48,7 @@ def test_a_file_is_read_at_its_native_rate(recorder, tmp_path) -> None:
     path = tmp_path / "me.wav"
     sf.write(str(path), wav, 48_000, subtype="FLOAT")
 
-    loudkit.enroll(str(path), str(tmp_path), name="me")
+    loudkit.enroll(str(path), str(tmp_path), name="me", studio=False)
 
     ((samples, rate),) = recorder.calls
     assert rate == 48_000, "the rate must reach the enroller; it resamples, not the reader"
@@ -64,7 +64,7 @@ def test_stereo_is_averaged_not_dropped(recorder, tmp_path) -> None:
     path = tmp_path / "stereo.wav"
     sf.write(str(path), np.stack([left, right], axis=1), 24_000, subtype="FLOAT")
 
-    loudkit.enroll(str(path), str(tmp_path), name="me")
+    loudkit.enroll(str(path), str(tmp_path), name="me", studio=False)
 
     ((samples, rate),) = recorder.calls
     assert rate == 24_000
@@ -73,7 +73,7 @@ def test_stereo_is_averaged_not_dropped(recorder, tmp_path) -> None:
 
 def test_samples_are_taken_at_the_rate_the_caller_names(recorder, tmp_path) -> None:
     wav = np.full(16_000, 0.2, np.float32)
-    loudkit.enroll(wav, str(tmp_path), name="me", sample_rate=16_000)
+    loudkit.enroll(wav, str(tmp_path), name="me", studio=False, sample_rate=16_000)
     ((_, rate),) = recorder.calls
     assert rate == 16_000
 

@@ -361,6 +361,7 @@ type grammarLang struct {
 	UnitWords                  map[string]string            `json:"unit_words"`
 	LetterNames                map[string]string            `json:"letter_names"`
 	WordAcronyms               []string                     `json:"word_acronyms"`
+	SpokenAcronyms             map[string]string            `json:"spoken_acronyms"`
 	Dates                      *dateFields                  `json:"dates"`
 	Ordinals                   *ordinalFields               `json:"ordinals"`
 }

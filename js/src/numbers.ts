@@ -362,7 +362,7 @@ function belowHundred(
  * The funnel's code version, bumped when the passes change what they emit for
  * text they already handled. A new language or table moves the digest instead.
  */
-export const TEXT_RECIPE = "funnel-10";
+export const TEXT_RECIPE = "funnel-11";
 
 /**
  * First 16 hex characters of the SHA-256 of the grammar file followed by the

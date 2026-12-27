@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
@@ -31,6 +32,15 @@ carry. They are a subset of "not in the roster", kept only so the message can
 say why rather than just no."""
 
 
+def _compiled(tokenizer: Any) -> Any:
+    """The object that encodes: ``tokenizers`` 1.0 moved that off ``Tokenizer``.
+
+    There ``Tokenizer`` only holds the settings and ``compile()`` returns the
+    encoder. Before 1.0 the two are one object and there is no ``compile``.
+    """
+    return tokenizer.compile() if hasattr(tokenizer, "compile") else tokenizer
+
+
 class GraphemeTextFrontend:
     """The multilingual grapheme frontend (``TextFrontend`` implementation).
 
@@ -43,7 +53,7 @@ class GraphemeTextFrontend:
             # inside it (`Checkpoint.asset`). Spilling to a temp file to satisfy
             # `from_file` would reintroduce exactly the loose artefact that
             # packing removes.
-            self._tokenizer = Tokenizer.from_buffer(tokenizer)
+            self._tokenizer = _compiled(Tokenizer.from_str(tokenizer.decode("utf-8")))
             # What to call it in the one message below. A `Path` was standing
             # in for this, so a phrase that is not a filename was being asked
             # for its `.name`.
@@ -54,7 +64,7 @@ class GraphemeTextFrontend:
                 raise FileNotFoundError(
                     f"text tokenizer not found: {path}: it ships beside the checkpoint"
                 )
-            self._tokenizer = Tokenizer.from_file(str(path))
+            self._tokenizer = _compiled(Tokenizer.from_file(str(path)))
             source = path.name
         vocab = self._tokenizer.get_vocab()
         for required in ("[START]", "[STOP]", _SPACE):

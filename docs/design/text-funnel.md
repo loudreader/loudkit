@@ -1566,6 +1566,25 @@ Leading decimal commas require an opening delimiter, operator or whitespace.
 A zero-padded thousands group stays part of a price before a count word.
 A clause break that would isolate one short final word yields to an earlier cut.
 
+`funnel-10` -> `funnel-11`
+
+Polish names keep their spelling. CMUdict lists “Nowak” and “Lewandowski” with
+an American reading, which came out as *nołwek* and *luandofski*. The names in
+`tools/pl_names.txt` and surnames with a Polish ending are read as written,
+alone and inside an English span.
+
+A spelled acronym is never part of an English span. “To jest BMW dzisiaj” read
+*bi-em-łu* and “LLM-y” read *el-el-em-łaj*, because the letter names and the
+words around them made four English words in a row. The respeller now leaves
+two or more letter names joined by hyphens as they are, with a Polish ending
+after them. The same names in an English quotation (“El Paso”) still respell.
+
+AI, IT, PR, CEO and DJ read as *ej-aj*, *aj-ti*, *pi-ar*, *si-i-oł* and
+*di-dżej* in Polish, from the `spoken_acronyms` table in `numbers.json`. Only
+the capitals are an acronym. A mark between two of them makes a list, so
+“IT, PR i AI” is read in full. Spaces alone still make a run of capitals a
+shout.
+
 #### `recipe`
 
 Every implementation runs the same passes under one recipe value; that is

@@ -417,6 +417,44 @@ CASES: list[tuple[str, str | None, str | None]] = [
         "digits are said as words now: the number verbalizer is wired into all "
         "five funnels in one commit",
     ),
+    # Polish names CMUdict lists with an American reading. They stay as
+    # written, inflected or not, while the anglicisms around them respell.
+    ("Adam Nowak i Anna Kowalska", "pl", None),
+    ("Spotkałem Nowaka i Lewandowskiego, a potem Kowalczyka z Jackiem.", "pl", None),
+    ("Jan Kowal, Tomek Sikora, Robert Lewandowski", "pl", None),
+    ("Zrób download i feedback na deadline'u w weekend", "pl", None),
+    ("Kupił kryształy Swarovski.", "pl", None),
+    # The plural "-y" after spelled letters is Polish. An all-caps line is not
+    # spelled at all, so the second case is the one that reaches the ending.
+    ("LLM-y i SMS-y", "pl", None),
+    ("Nowe LLM-y i SMS-y", "pl", None),
+    ("Te LLM-y są drogie.", "pl", None),
+    ("To jest BMW dzisiaj.", "pl", None),
+    # Acronyms Polish says the English way, inflected too. Only the capitals
+    # are an acronym: "it" and "pr" in lower case are ordinary text.
+    ("Firma używa AI, a dział AI-em się chwali.", "pl", None),
+    ("AI-owy asystent", "pl", None),
+    ("AI API działa.", "pl", None),
+    ("Pracuję w IT, a PR-owiec rozmawiał z CEO.", "pl", None),
+    ("CEO-wie i DJ-em", "pl", None),
+    ("Nowy PR manager feedback deadline", "pl", None),
+    ("To jest it, a to pr.", "pl", None),
+    ("Powiedział: „just do it and let it be”.", "pl", None),
+    ("The IT team met the CEO.", "en", None),
+    # A letter name is Polish wherever the acronym stands, and an English word
+    # everywhere else.
+    ("To jest LED dzisiaj.", "pl", None),
+    ("Stary model BBC to problem, a GPU-y działają.", "pl", None),
+    ("Mamy LLM-based feedback.", "pl", None),
+    ("Powiedział: „the value of pi is about three”.", "pl", None),
+    ("Powiedział: „we moved from El Paso to Santa Fe”.", "pl", None),
+    # A mark between known acronyms makes a list; spaces alone make a shout.
+    ("IT, PR i AI", "pl", None),
+    ("Lubię IT/PR, a także AI; DJ i CEO.", "pl", None),
+    ("Dział IT, HR i AI.", "pl", None),
+    ("Dział IT PR i reszta.", "pl", None),
+    ("TAK, AI, NIE", "pl", None),
+    ("Teams: IT, PR and AI.", "en", None),
     ("Polskie słowa zostają nietknięte.", "pl", None),
     ("deadline’u", "pl", None),  # curly apostrophe: a byte-wise slice cuts it in half
     # --- language id handling -------------------------------------------

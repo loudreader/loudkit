@@ -110,6 +110,13 @@ Voice encoder (`ve.safetensors`)
         TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
         SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+Studio clean-up (downloaded, not redistributed)
+    Cloning rebuilds the reference recording with Sidon v0.1 (Wataru Nakata and
+    Yuki Saito, MIT), fetched from its authors' repository on first use:
+        https://huggingface.co/sarulab-speech/sidon-v0.1
+    No Sidon code or weights ship in this package. The input features are
+    computed by this project's own code in `python/loudkit/models/restore.py`.
+
 Enrollment architectures
     `python/loudkit/models/enroll.py` reimplements four inference paths whose
     designs come from the projects below. The weights those modules load are

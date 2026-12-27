@@ -5,7 +5,14 @@ from dataclasses import replace
 import numpy as np
 import pytest
 import torch
-from tools.export_generator import Head2, PairStep, Prefill, require_decode, staging_directory
+from tools.export_generator import (
+    Head2,
+    PairStep,
+    Prefill,
+    ct_trace,
+    require_decode,
+    staging_directory,
+)
 
 from loudkit.config import AlgorithmConfig
 from loudkit.models.generator import TorchTokenGenerator
@@ -139,3 +146,12 @@ def test_coreml_decode_attention_across_kernel_boundary(tmp_path, monkeypatch):
         probabilities, values = inputs(length)
         actual = run([probabilities, values])[0]
         np.testing.assert_allclose(actual, probabilities @ values, atol=1e-6, rtol=1e-5)
+
+
+def test_coreml_trace_runs_or_names_the_torch_it_needs(monkeypatch):
+    module, example = torch.nn.Linear(3, 2), (torch.zeros(1, 3),)
+    if hasattr(torch.jit, "trace"):
+        torch.testing.assert_close(ct_trace(module, example)(*example), module(*example))
+        monkeypatch.delattr(torch.jit, "trace")
+    with pytest.raises(RuntimeError, match=r"install torch<2\.16"):
+        ct_trace(module, example)

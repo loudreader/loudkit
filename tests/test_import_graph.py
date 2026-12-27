@@ -58,6 +58,8 @@ ALLOWED: dict[str, set[str]] = {
         # with its five tunables, which a caller meets through `loudkit.enroll`.
         "loudkit.models.timestretch",
         "loudkit.models.enrollment_audio",
+        # Lazy: only `enroll` with the studio clean-up reaches it.
+        "loudkit.models.restore",
         "loudkit.backends.graph_enroll",
         "loudkit.voice",
     },
@@ -86,6 +88,7 @@ ALLOWED: dict[str, set[str]] = {
     # as arguments and import nothing from the package. Declaring an edge they
     # do not have would let them grow one without the gate noticing.
     "models.resample": set(),
+    "models.restore": {"loudkit.models.resample"},
     "models.timestretch": set(),
     "postprocess": set(),
     "proto": set(),  # namespace package for the generated stubs

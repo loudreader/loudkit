@@ -141,6 +141,21 @@ def write_provenance(
     print(f"[provenance] {path.name}: {sorted(written)}")
 
 
+def ct_trace(module, example):
+    """``torch.jit.trace`` for a CoreML export, or a clear refusal.
+
+    torch 2.16 removed the public ``torch.jit.trace``, and the CoreML exports
+    are only validated on a traced module.
+    """
+    trace = getattr(torch.jit, "trace", None)
+    if trace is None:
+        raise RuntimeError(
+            f"CoreML export needs torch.jit.trace, which torch {torch.__version__} "
+            "does not have: install torch<2.16 to export"
+        )
+    return trace(module, example, strict=False)
+
+
 def install_ct_shims() -> None:
     """Torch ops the coremltools frontend lacks; register before convert.
 
@@ -323,7 +338,7 @@ def _convert(mod, example, inputs, outputs, dimensions, path, backend):
         import coremltools as ct
 
         install_ct_shims()
-        traced = torch.jit.trace(mod, example, strict=False)
+        traced = ct_trace(mod, example)
         ranges = {}
         specs = []
         for name, value in zip(inputs, example, strict=True):

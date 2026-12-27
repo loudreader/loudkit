@@ -130,6 +130,9 @@ Approximate decimal sizes for the release files; backend weights are included.
 Cloning adds enrollment assets only when requested. Both models ship separate
 synthesis and enrollment checkpoints.
 
+The Torch + cloning column leaves out the studio clean-up model, another 1 GB
+from its authors' repository.
+
 | Model | Torch | Torch + cloning | ONNX | ONNX + cloning | CoreML | CoreML + cloning |
 |---|---:|---:|---:|---:|---:|---:|
 | loudr-1 | 0.75 GB | 1.28 GB | 2.60 GB | 3.13 GB | 2.46 GB | 2.99 GB |

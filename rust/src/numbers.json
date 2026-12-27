@@ -2061,7 +2061,14 @@
     "unicef",
     "vat",
     "zus"
-   ]
+   ],
+   "spoken_acronyms": {
+    "ai": "ej-aj",
+    "ceo": "si-i-oł",
+    "dj": "di-dżej",
+    "it": "aj-ti",
+    "pr": "pi-ar"
+   }
   },
   "fi": {
    "ones": [

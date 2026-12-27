@@ -154,10 +154,11 @@ loudkit speak --voice voices/my-voice.safetensors "Now in a cloned voice." -o cl
 ```
 
 The result is a portable voice profile of about 150 KB. By default,
-`loudkit clone` cuts the recording at a pause and pads its end with silence.
-`lk.enroll(...)` in Python and `enroll` in each port keep the recording as
-given. To get the `loudkit clone` result from Python, pass
-`end_in_silence=True` to `lk.enroll`. See
+`loudkit clone` rebuilds the recording as clean speech, with a 1 GB model it
+downloads once (`--no-studio` turns this off), cuts it at a pause and pads its
+end with silence. `lk.enroll(...)` in Python runs the same clean-up; pass
+`end_in_silence=True` for the cut and the padding. `enroll` in the other ports
+keeps the recording as given. See
 [Cloning a voice](https://github.com/loudreader/loudkit/blob/main/docs/guides/03-cloning-a-voice.md)
 and [Responsible use](https://github.com/loudreader/loudkit/blob/main/RESPONSIBLE_USE.md).
 

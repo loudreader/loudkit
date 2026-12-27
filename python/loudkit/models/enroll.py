@@ -5,6 +5,7 @@ See ``docs/design/models-notes.md``.
 
 from __future__ import annotations
 
+import sys
 from collections import OrderedDict
 from typing import cast
 
@@ -61,7 +62,7 @@ def _slaney_mels(sr: int, n_fft: int, n_mels: int, fmin: int, fmax: int) -> Tens
         # librosa override in pyproject.toml): mypy therefore knows the package
         # but not that it re-exports its submodules. The import above is what
         # makes the attribute exist at runtime.
-        basis = librosa.filters.mel(  # type: ignore[attr-defined]
+        basis = librosa.filters.mel(  # type: ignore[attr-defined,unused-ignore]
             sr=sr, n_fft=n_fft, n_mels=n_mels, fmin=fmin, fmax=fmax
         )
         _mel_basis_cache[key] = torch.from_numpy(basis).float()
@@ -149,7 +150,7 @@ class _TokenizerBlock(nn.Module):
 
     def forward(self, x: Tensor, cos: Tensor, sin: Tensor) -> Tensor:
         x = x + self.attn(self.attn_ln(x), cos, sin)
-        return x + cast(Tensor, self.mlp(self.mlp_ln(x)))
+        return cast(Tensor, x + self.mlp(self.mlp_ln(x)))
 
 
 class _TokenizerEncoder(nn.Module):
@@ -463,7 +464,7 @@ class _VoiceEncoder(nn.Module):
     ) -> Tensor:
         import librosa.effects
 
-        trimmed, _ = librosa.effects.trim(wav16, top_db=20)  # type: ignore[attr-defined]
+        trimmed, _ = librosa.effects.trim(wav16, top_db=20)  # type: ignore[attr-defined,unused-ignore]
         mel = self._mel(trimmed)
         step = int(np.round((_S3_SR / rate) / self.PARTIAL_FRAMES))
         n_wins, remainder = divmod(max(len(mel) - self.PARTIAL_FRAMES + step, 0), step)
@@ -486,8 +487,18 @@ class _VoiceEncoder(nn.Module):
         partials = torch.from_numpy(
             np.stack([mel[i * step : i * step + self.PARTIAL_FRAMES] for i in range(n_wins)])
         ).to(device)
-        _, (hidden, _) = self.lstm(partials)
-        raw = F.relu(self.proj(hidden[-1]))
+        # torch 2.16 runs a CPU LSTM through oneDNN on macOS, and there a batch
+        # of one raises "could not create a primitive" at this layer size. One
+        # window is what a short clip gives, so it is sent twice and read once.
+        # Elsewhere nothing changes: enrollment is compared bit for bit.
+        twice = (
+            n_wins == 1
+            and device.type == "cpu"
+            and sys.platform == "darwin"
+            and torch.backends.mkldnn.is_available()  # type: ignore[no-untyped-call,unused-ignore]
+        )
+        _, (hidden, _) = self.lstm(partials.expand(2, -1, -1) if twice else partials)
+        raw = F.relu(self.proj(hidden[-1][:n_wins]))
         per_partial = raw / torch.linalg.norm(raw, dim=1, keepdim=True)
         pooled = per_partial.mean(0)
         return cast(Tensor, pooled / torch.linalg.norm(pooled))

@@ -82,7 +82,7 @@ unused on a typed version.
 
 ## Suppressions that remain, and why
 
-The package contains **thirteen** `type: ignore` comments, counted by
+The package contains **fourteen** `type: ignore` comments, counted by
 `tests/test_hygiene.py`, which fails if this number goes stale:
 
 | site | code | reason |
@@ -92,7 +92,8 @@ The package contains **thirteen** `type: ignore` comments, counted by
 | `cli._SafetensorError` | `no-redef` | the import fallback defines a class of the same name when `safetensors` is missing, so `--help` still parses. |
 | `backends._default_execution` (device, x2) | `arg-type` | callers pass ordinal strings such as `"cuda:0"`, which the `Device` Literal does not cover; the registry lookup has already checked the string. |
 | `backends._default_execution` (generator_device) | `arg-type` | the same `Device` gap, on the second field that carries a device string. |
-| `models/enroll.py` (`librosa.filters`, `librosa.effects`, x2) | `attr-defined` | the override above skips librosa's stubs, so mypy knows the package but not that it re-exports its submodules. The `import librosa.filters` a line earlier makes the attribute exist at runtime. |
+| `models/enroll.py` (`librosa.filters`, `librosa.effects`, x2) | `attr-defined,unused-ignore` | the override above skips librosa's stubs, so mypy knows the package but not that it re-exports its submodules. The `import librosa.filters` a line earlier makes the attribute exist at runtime. librosa 1.x exports them, so there the ignore is unused. |
+| `models/enroll.py` (`mkldnn.is_available`) | `no-untyped-call,unused-ignore` | torch ships this function without annotations; `unused-ignore` keeps the line valid in a release that adds them. |
 | `mcp.build_server` (`@server.tool`, x3) | `untyped-decorator` | FastMCP's `@server.tool(...)` ships without a typed decorator signature, so mypy cannot see the wrapped function's type through it. |
 | `grpc` (generated stub base) | `misc,name-defined` | the servicer base class comes from generated code that mypy does not load. |
 | `http` (`HTTPException.loudkit_code`) | `attr-defined` | `_refuse` sets `loudkit_code` on Starlette's `HTTPException`, which does not declare that attribute. |

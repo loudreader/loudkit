@@ -1838,7 +1838,7 @@ class TestTheFusionLoopAgainstRealWeights:
         enrollment = Path(__file__).resolve().parent / "data/enrollment"
         clip = np.fromfile(enrollment / "ref_audio.f32", dtype="<f4")
 
-        mine = loudkit.enroll(clip, str(bundle), name="en_reader1")
+        mine = loudkit.enroll(clip, str(bundle), name="en_reader1", studio=False)
         want = VoiceProfile.load(enrollment / "profile.safetensors")
         np.testing.assert_array_equal(mine.prompt_tokens, want.prompt_tokens)
         np.testing.assert_array_equal(mine.cond_prompt_tokens, want.cond_prompt_tokens)

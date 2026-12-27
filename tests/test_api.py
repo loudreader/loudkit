@@ -48,6 +48,9 @@ class TestEnrollIsTopLevel:
             # Cut at the last pause before the prompt limit and pad silence; `clone` asks
             # for it, the library does not.
             "end_in_silence",
+            # Rebuild the clip as clean speech first: on where torch runs, off on the
+            # graph devices, which clone without it.
+            "studio",
         ]
         # audio first, checkpoint second: the recording is the subject.
         assert signature.parameters["name"].kind is inspect.Parameter.KEYWORD_ONLY

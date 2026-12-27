@@ -500,6 +500,30 @@ func respellPhrases(text string) string {
 	return out
 }
 
+// saidAcronyms marks the words that are pieces of an acronym already said,
+// "el-el-em" or "aj-ti".
+//
+// A Polish ending after it belongs to it: "el-el-em-y". These are Polish as
+// they stand, though "el", "be" and "y" are English words too.
+func saidAcronyms(words, seps []string) []bool {
+	said := make([]bool, len(words))
+	for i := 0; i < len(words); {
+		end := i + 1
+		for end < len(words) && seps[end] == "-" {
+			end++
+		}
+		count := saidParts(words[i:end], "pl")
+		if count > 0 && i+count < end && polishEndings[words[i+count]] {
+			count++
+		}
+		for k := i; k < i+count; k++ {
+			said[k] = true
+		}
+		i += max(count, 1)
+	}
+	return said
+}
+
 func respellWords(text string) string {
 	var words []string
 	var seps []string
@@ -538,17 +562,23 @@ func respellWords(text string) string {
 
 	// A RUN of English words is a quotation, not code-switching: four or more
 	// in a row read better with the real English lexicon. Short bursts stay.
+	said := saidAcronyms(words, seps)
 	isEnglish := make([]bool, len(words))
 	for i, word := range words {
 		lower := unicase.ToLower(word)
 		_, acr := spelledAcronym(word)
 		_, lk := lookup(lower)
-		isEnglish[i] = !acr && !keepPolish[lower] && !polishFunctionWords[lower] && (lk || isEnglishWord(lower))
+		isEnglish[i] = !said[i] && !acr && !keepPolish[lower] && !polishFunctionWords[lower] && (lk || isEnglishWord(lower))
 	}
 
 	out := seps[0]
 	i := 0
 	for i < len(words) {
+		if said[i] {
+			out += words[i] + seps[i+1]
+			i++
+			continue
+		}
 		// The whole run of digit groups is measured before any of it is read,
 		// because the decision belongs to the run and not to its first pair.
 		// Two groups is a decimal: "dwa przecinek pięć". Three or more is a

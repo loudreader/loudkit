@@ -271,6 +271,7 @@ def _verify_voice_encoder(loudkit: ModuleType, out: Path, ckpt: Path) -> int:
             str(ckpt),
             name="release-check",
             voice_encoder_weights=str(out / VOICE_ENCODER_NAME),
+            studio=False,  # the fixture is the enrollment of the raw clip
         )
     except Exception as exc:  # any failure here fails the release
         print(f"  FAILED to enroll: {type(exc).__name__}: {exc}", file=sys.stderr)

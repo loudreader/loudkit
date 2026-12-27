@@ -16,11 +16,11 @@ The five implementations compute the fingerprint independently and agree.
 loudr-1 fingerprint is `7cd75498ad4e7531` and the loudr-1-turbo fingerprint is
 `e5303ba243087222`.
 
-The current base fingerprint is `4a2918bb653ce531`. An existing model
+The current base fingerprint is `b4d1e0fe95e613d2`. An existing model
 bundle uses the running SDK's text frontend and chunk planner. The ONNX
 and CoreML graphs published with 0.1.1 and those exported under
-`funnel-7`, `funnel-8` or `funnel-9` work with this host code. Each backend still checks that every
-stage belongs to the same export and checkpoint.
+`funnel-7`, `funnel-8`, `funnel-9` or `funnel-10` work with this host code.
+Each backend still checks that every stage belongs to the same export and checkpoint.
 To reproduce an older render, pin both the SDK build and the model revision.
 
 Every audible change to the algorithm or the grammar tables moves the

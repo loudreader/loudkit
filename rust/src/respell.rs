@@ -487,6 +487,28 @@ fn respell_phrases(text: &str) -> String {
     out
 }
 
+/// Which words are pieces of an acronym already said, "el-el-em" or "aj-ti".
+///
+/// A Polish ending after it belongs to it: "el-el-em-y". These are Polish as
+/// they stand, though "el", "be" and "y" are English words too.
+fn said_acronyms(words: &[String], seps: &[String]) -> Vec<bool> {
+    let mut said = vec![false; words.len()];
+    let mut i = 0;
+    while i < words.len() {
+        let mut end = i + 1;
+        while end < words.len() && seps[end] == "-" {
+            end += 1;
+        }
+        let mut count = crate::letters::said_parts(&words[i..end], "pl");
+        if count > 0 && i + count < end && ENDINGS_SET.contains(words[i + count].as_str()) {
+            count += 1;
+        }
+        said[i..i + count].fill(true);
+        i += count.max(1);
+    }
+    said
+}
+
 fn respell_words(text: &str) -> String {
     let mut words: Vec<String> = Vec::new();
     let mut seps: Vec<String> = vec![String::new()];
@@ -514,11 +536,14 @@ fn respell_words(text: &str) -> String {
 
     // A RUN of English words is a quotation, not code-switching: four or more
     // in a row read better with the real English lexicon. Short bursts stay.
+    let said = said_acronyms(&words, &seps);
     let is_english: Vec<bool> = words
         .iter()
-        .map(|word| {
+        .zip(&said)
+        .map(|(word, said)| {
             let lower = word.to_lowercase();
-            spelled_acronym(word).is_none()
+            !said
+                && spelled_acronym(word).is_none()
                 && !KEEP_POLISH_SET.contains(&lower)
                 && !POLISH_FUNCTION_SET.contains(&lower)
                 && (lookup(&lower).is_some() || is_english_word(&lower))
@@ -528,6 +553,12 @@ fn respell_words(text: &str) -> String {
     let mut out = seps[0].clone();
     let mut i = 0;
     while i < words.len() {
+        if said[i] {
+            out.push_str(&words[i]);
+            out.push_str(&seps[i + 1]);
+            i += 1;
+            continue;
+        }
         // The whole run of digit groups is measured before any of it is read,
         // because the decision belongs to the run and not to its first pair.
         // Two groups is a decimal: "dwa przecinek pięć". Three or more is a

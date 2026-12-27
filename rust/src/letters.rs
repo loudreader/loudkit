@@ -38,6 +38,8 @@ const MAX_LETTERS: usize = 5;
 struct Table {
     names: HashMap<String, String>,
     words: HashSet<String>,
+    /// Acronyms said some other way than their letters: Polish `IT` is *aj-ti*.
+    spoken: HashMap<String, String>,
 }
 
 static TABLES: LazyLock<HashMap<String, Table>> = LazyLock::new(|| {
@@ -49,17 +51,32 @@ static TABLES: LazyLock<HashMap<String, Table>> = LazyLock::new(|| {
         if names.is_empty() {
             continue;
         }
-        let names = names
-            .iter()
-            .filter_map(|(k, v)| v.as_str().map(|s| (k.clone(), s.to_string())))
-            .collect();
+        let names = string_map(names);
+        let spoken = entry["spoken_acronyms"]
+            .as_object()
+            .map(string_map)
+            .unwrap_or_default();
         let words = crate::grammar::strings(&entry["word_acronyms"])
             .into_iter()
             .collect();
-        out.insert(lang.clone(), Table { names, words });
+        out.insert(
+            lang.clone(),
+            Table {
+                names,
+                words,
+                spoken,
+            },
+        );
     }
     out
 });
+
+fn string_map(object: &serde_json::Map<String, serde_json::Value>) -> HashMap<String, String> {
+    object
+        .iter()
+        .filter_map(|(k, v)| v.as_str().map(|s| (k.clone(), s.to_string())))
+        .collect()
+}
 
 /// Whether this language has a letter table at all.
 pub fn spells_acronyms(language: &str) -> bool {
@@ -102,6 +119,9 @@ pub fn spell_acronym(word: &str, language: &str) -> Option<String> {
         // UNESCO, UNICEF and INTERPOL never reach this branch.
         return Some(lowered);
     }
+    if let Some(said) = table.spoken.get(&lowered) {
+        return Some(said.clone());
+    }
     if len > MAX_LETTERS {
         return None;
     }
@@ -112,6 +132,31 @@ pub fn spell_acronym(word: &str, language: &str) -> Option<String> {
     // Hyphens rather than spaces: they keep the letters one prosodic unit, so
     // the model reads a run of names instead of a list of tiny words.
     Some(names.join("-"))
+}
+
+/// How many leading `parts` are one acronym as [`spell_acronym`] said it.
+///
+/// `parts` are the pieces of a hyphenated word. An acronym is two or more letter
+/// names, or one of the spoken forms. Zero means neither.
+pub(crate) fn said_parts(parts: &[String], language: &str) -> usize {
+    let Some(table) = TABLES.get(language) else {
+        return 0;
+    };
+    let count = parts
+        .iter()
+        .take_while(|part| table.names.values().any(|name| name == *part))
+        .count();
+    let mut longest = if count >= MIN_LETTERS { count } else { 0 };
+    for said in table.spoken.values() {
+        let pieces: Vec<&str> = said.split('-').collect();
+        if pieces.len() > longest
+            && pieces.len() <= parts.len()
+            && pieces.iter().zip(parts).all(|(piece, part)| piece == part)
+        {
+            longest = pieces.len();
+        }
+    }
+    longest
 }
 
 /// Every lone acronym in `text`, spelled the way `language` spells it.
@@ -132,8 +177,13 @@ pub fn spell_acronyms(text: &str, language: &str) -> String {
 
     let tokens = split_on_non_word(text);
     let words: Vec<&String> = tokens.iter().filter(|t| is_word_token(t)).collect();
-    if words.len() > 1 && words.iter().all(|t| is_all_caps_word(t)) {
+    let spoken = &TABLES[language].spoken;
+    let all_known = words
+        .iter()
+        .all(|word| spoken.contains_key(&word.to_lowercase()));
+    if words.len() > 1 && words.iter().all(|t| is_all_caps_word(t)) && !all_known {
         // The whole text is capitals: someone pasted a shout, or a headline.
+        // Nothing but known acronyms is a list instead: "IT, PR i AI".
         //
         // More than one word, though. A text that is a single capitalised
         // token, `speech_text("GPT")`, is an acronym on its own, not a shout:
@@ -149,14 +199,18 @@ pub fn spell_acronyms(text: &str, language: &str) -> String {
             .is_some_and(|t| is_word_token(t) && is_all_caps_word(t))
     };
 
+    let is_mark = |i: usize| tokens[i].chars().any(|ch| !ch.is_whitespace());
+
     let mut out = tokens.clone();
     for i in 0..tokens.len() {
         if !is_caps(i) {
             continue;
         }
-        // Neighbours, skipping the separator token between words.
-        let before = i >= 2 && is_caps(i - 2);
-        let after = is_caps(i + 2);
+        // Neighbours, skipping the separator token between words. A mark between
+        // a known acronym and its neighbour makes them a list: "IT, PR i AI".
+        let known = spoken.contains_key(&tokens[i].to_lowercase());
+        let before = i >= 2 && is_caps(i - 2) && !(known && is_mark(i - 1));
+        let after = is_caps(i + 2) && !(known && is_mark(i + 1));
         if before || after {
             continue; // part of a run: emphasis, not an initialism
         }
