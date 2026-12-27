@@ -34,7 +34,7 @@ Set `LOUDKIT_CACHE` to use `$LOUDKIT_CACHE/loudreader--loudr-1` instead. The
 Go, Rust and Swift ports use the same directory. Each downloaded file is
 checked against the release's `SHA256SUMS`. Later runs reuse the cache and
 fetch only the files that changed when the repo's `main` branch moves.
-`engine.voices()` lists the 28 voices.
+`engine.voices()` lists the 64 voices.
 
 The examples on this page need loudkit 0.1.2. To run the example from a
 repository checkout, run `npm run build`, then `node examples/hello.mjs`, in
@@ -50,7 +50,7 @@ accepts a local release directory.
 ```javascript
 import { download, Engine } from "loudkit";
 
-const dir = await download("loudreader/loudr-1", "loudr-1", { revision: "v0.1.3" });
+const dir = await download("loudreader/loudr-1", "loudr-1", { revision: "v0.2.0" });
 const engine = await Engine.load(dir);
 ```
 

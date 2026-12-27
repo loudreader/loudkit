@@ -11,13 +11,14 @@ import VoiceGrid from '../../components/VoiceGrid.astro';
 ## Listen
 
 Press play on any voice. Filter by language or presentation, or search by
-name. Expand a card to hear the original recording, see its licence, or copy
-the line that loads the voice. All 28 voices are included in both model
+name. Expand a card to hear the cleaned recording, see its licence, or copy
+the line that loads the voice. All 64 voices are included in both model
 downloads and load by name.
 
-The gallery plays loudr-1. For English voices, the model selector above the
-gallery switches to loudr-1-turbo on the same story, with seed 7 and matched
-loudness. Other languages play loudr-1 only.
+Every voice reads the same three texts in its language with loudr-1: a greeting,
+a few sentences about a cat, and a short story about a cake. The
+[demo page on Hugging Face](https://huggingface.co/spaces/loudreader/voices)
+plays the same recordings.
 
 <VoiceGrid />
 

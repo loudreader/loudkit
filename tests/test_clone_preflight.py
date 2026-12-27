@@ -169,7 +169,12 @@ def test_enroll_stamps_the_strategy_it_used(end_in_silence: bool, monkeypatch) -
     monkeypatch.setattr(loudkit.hub, "resolve_voice_encoder", _resolved)
     monkeypatch.setattr(torch_backend, "build_torch_enroller", _enroller)
     profile = loudkit.enroll(
-        _speech_like(6.0), "unused", sample_rate=_SR, name="mine", end_in_silence=end_in_silence
+        _speech_like(6.0),
+        "unused",
+        sample_rate=_SR,
+        name="mine",
+        end_in_silence=end_in_silence,
+        studio=False,
     )
     assert profile.enrolment == (
         ENROLMENT_PAUSE_CUT if end_in_silence else ENROLMENT_FIRST_WINDOW

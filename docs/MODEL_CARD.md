@@ -26,7 +26,7 @@ language:
 
 # loudr-1
 
-**Text-to-speech with 28 voices, ten languages and voice cloning.**
+**Text-to-speech with 64 voices, ten languages and voice cloning.**
 
 loudr-1 runs on your own hardware through
 [loudkit](https://github.com/loudreader/loudkit). Download it once and work offline
@@ -35,7 +35,7 @@ from Python, Swift, Go, Rust or TypeScript with PyTorch, ONNX Runtime or CoreML.
 [LoudReader](https://loudreader.io) uses these weights.
 
 [**Try the online demo**](https://huggingface.co/spaces/jer3mi/loudkit) |
-[**Hear all 28 voices**](https://loudreader.github.io/loudkit/demo/) |
+[**Hear all 64 voices**](https://huggingface.co/spaces/loudreader/voices) |
 [**Open in Colab**](https://colab.research.google.com/github/loudreader/loudkit/blob/main/notebooks/loudkit_quickstart.ipynb) |
 [**GitHub**](https://github.com/loudreader/loudkit) |
 [**Documentation**](https://loudreader.github.io/loudkit/)
@@ -51,8 +51,9 @@ from Python, Swift, Go, Rust or TypeScript with PyTorch, ONNX Runtime or CoreML.
 <audio controls src="https://huggingface.co/loudreader/loudr-1/resolve/main/samples/kathleen.opus"></audio>
 
 Both voices read the same passage from *Alice's Adventures in Wonderland*.
-[Open the gallery](https://loudreader.github.io/loudkit/demo/) to compare every
-shipped voice with the enrollment reference used to create its profile.
+[Hear every voice](https://huggingface.co/spaces/loudreader/voices) read a short, a
+medium and a long text, or [open the gallery](https://loudreader.github.io/loudkit/demo/)
+to compare it with the enrollment reference used to create its profile.
 
 > The maintainers evaluated naturalness by ear in English only. They do not
 > speak the other nine languages well enough to judge them. If you are a
@@ -113,7 +114,7 @@ The repository contains the files for every supported backend.
 
 Download size depends on the model, backend and release revision. The
 synthesis checkpoint is 747 MB, and the ONNX and CoreML downloads also include
-the weights of their graphs. Approximate decimal sizes for 0.1.1, with the
+the weights of their graphs. Approximate decimal sizes for 0.2.0, with the
 backend weights included:
 
 | Model | Torch | Torch + cloning | ONNX | ONNX + cloning | CoreML | CoreML + cloning |
@@ -137,8 +138,8 @@ measured figures, the machines and the commands.
 | `ve.safetensors` | 5.7 MB | PyTorch enrollment |
 | `onnx/` | varies by model | synthesis and enrollment graphs |
 | `coreml/` | varies by model | native generation, rendering and enrollment packages |
-| `voices/` | 4.3 MB | 28 voice profiles |
-| `samples/` | 168 KB | the two players above |
+| `voices/` | 10 MB | 64 voice profiles |
+| `samples/` | 172 KB | the two players above |
 | `tokenizer.json` | 70 KB | text processing |
 
 Synthesis downloads do not include the enrollment weights. PyTorch enrollment
@@ -150,9 +151,25 @@ release's `SHA256SUMS` before it is used.
 list what each graph under `onnx/` takes and returns, and the order to call
 them in. Use them to run loudr-1 from a language that loudkit has no port for.
 
+## Measured quality
+
+Both models read 100 sentences in three voices in each of the ten languages,
+three times, and speech recognition scored the result. Similarity compares the
+speech with the reference recording by speaker embedding (higher is closer).
+
+| Model | Word error rate | Speaker similarity |
+|---|---:|---:|
+| loudr-1 | 3.15% | 0.746 |
+| loudr-1-turbo | 3.48% | 0.743 |
+| Chatterbox Multilingual, which they were distilled from | 4.06% | 0.768 |
+
+The recordings of 40 English volunteers were followed less closely than by
+Chatterbox Multilingual: similarity was 0.10 lower for loudr-1 and 0.08 lower
+for loudr-1-turbo. No listening test with people has been run.
+
 ## Voices and consent
 
-The release includes ten English profiles and two for each of Spanish, French,
+The release includes ten English profiles and six for each of Spanish, French,
 German, Italian, Polish, Portuguese, Dutch, Swedish and Danish.
 
 The profiles were built from recordings donated for speech technology or from
@@ -160,7 +177,7 @@ CC0 and CC-BY speech corpora. No audio without a stated licence ships with the
 model. [The full roster](https://github.com/loudreader/loudkit/blob/main/VOICES.md) records
 the source, licence and consent basis for every profile. The
 [voice gallery](https://loudreader.github.io/loudkit/demo/) provides a generated
-sample and enrollment preview for all 28.
+sample and enrollment preview for all 64.
 
 The source enrollment WAVs are not redistributed in the model repository. Their
 hashes, construction notes and the hashes of every shipped profile and sample
@@ -217,8 +234,15 @@ must not be used for deceptive impersonation.
 
 ## Training data
 
-The original Chatterbox training data is controlled by Resemble AI and is not
-documented by this project. The shipped voice profiles use recordings made or
+Chatterbox Multilingual read all of the training text. The text came mostly
+from Project Gutenberg and Wikipedia. The first part of the training used eight
+voices. The second used 582,000 sentences in ten languages, in the voices of
+423 further readers from Multilingual LibriSpeech, LibriTTS-R and the NST
+corpora for Danish and Swedish. Only the readings that passed the checks were
+used for training.
+
+Resemble AI controls the training data of Chatterbox itself, and this project
+does not document it. The shipped voice profiles use recordings made or
 released for speech-technology use; their sources and licences are listed in
 the public roster.
 

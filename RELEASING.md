@@ -33,10 +33,10 @@ their version from the git tag and have nothing to edit.
 
 | file | field | value on `main` |
 | --- | --- | --- |
-| `pyproject.toml` | `version` | `0.1.3` |
-| `js/package.json` | `version` | `0.1.3` |
-| `rust/Cargo.toml` | `version` | `0.1.3` |
-| `python/loudkit/_version.py` | `__version__` | `0.1.3` |
+| `pyproject.toml` | `version` | `0.2.0` |
+| `js/package.json` | `version` | `0.2.0` |
+| `rust/Cargo.toml` | `version` | `0.2.0` |
+| `python/loudkit/_version.py` | `__version__` | `0.2.0` |
 
 Set all four to `X.Y.Z`, and change the last column of this table in the same
 commit. `js/package-lock.json` carries the version twice; update it too.
@@ -171,7 +171,7 @@ need the release owner:
       card gives, in this order: how the model sounds, how to try it, what
       gets downloaded, and the quality limits. Reject it if implementation
       details come before the first synthesis.
-- [ ] Listening. Play all 28 roster samples to the end, then a fresh English,
+- [ ] Listening. Play all 64 roster samples to the end, then a fresh English,
       Polish and Spanish render. Reject dropouts, repetitions, bad tails,
       numbers read in the wrong language, and any sample you would not publish
       as a first example of the model.
@@ -351,22 +351,15 @@ nothing to do.
 shasum -a 256 dist/release-X.Y.Z/split/loudr-1/loudr-1.safetensors
 ```
 
-For the loudr-1 weights that ship now, the digest is `73e69a78d58176a3…`.
+For the loudr-1 weights that ship now, the digest is `9ec32aa1664e64b5…`.
 `docs/voices/roster/provenance.json` records it for every sample, and the
-export records bind to it. Investigate any other digest before you export. The
-same step on the turbo half gives `590dcf9e1dcec31c…` (§5.2).
+export records bind to it. The 0.2.0 samples were rendered from a file with the
+same tensors and another header; `rendered_from_sha256` names that file. Investigate any other digest before you export. The
+same step on the turbo half gives `430f4a5f0ab08057…` (§5.2).
 
-`assets/voices` must hold all 28 roster voices. Eight of the English profiles
-are versioned in this repository. Before you build either release, copy them
-in, also over files that already exist. The release audit does not compare
-these profiles with the versioned copies, so an old copy would ship:
-
-```bash
-cp docs/voices/preview/profiles/*.safetensors assets/voices/
-```
-
-Model users do not download from `docs/voices/preview/`: both bundles ship
-these profiles under `voices/`, and every SDK loads them by name.
+`assets/voices` must hold all 64 roster voices, with the SHA-256 that
+`docs/voices/roster/provenance.json` records for each. The profiles under
+`docs/voices/preview/profiles/` belong to the 0.1 releases. Do not copy them in.
 
 Export from the split files. Copy `tokenizer.json` beside
 `dist/release-X.Y.Z/split/loudr-1/loudr-1.safetensors`, then run the synthesis
@@ -388,8 +381,8 @@ S=dist/release-X.Y.Z/split/loudr-1; E=dist/release-X.Y.Z/exports/loudr-1
 ```
 
 Every exporter checks its graphs against torch before it writes. The two
-synthesis export records name the checkpoint digest `73e69a78…` and the
-fingerprint `7cd75498ad4e7531`. The exporters need the untracked release
+synthesis export records name the checkpoint digest `9ec32aa1…` and the
+fingerprint `b4d1e0fe95e613d2`. The exporters need the untracked release
 assets in `assets/`: the packed checkpoint, `ve.safetensors`, `tokenizer.json`
 and `voices/`. Git tracks only the logos there, so a fresh worktree does not
 have them. Do not reuse synthesis graphs exported from the unsplit checkpoint:
@@ -432,14 +425,14 @@ builder finds the enrollment half beside it:
 - the checkpoint under its canonical name `loudr-1.safetensors`, and its
   manifest
 - the tokenizer and `ve.safetensors`
-- all 28 roster voices, by name
+- all 64 roster voices, by name
 - the complete ONNX and CoreML synthesis and enrollment graph families
 - the four documents and the loudkit wordmark
 - the two listening samples
 - `release.json`, and a `SHA256SUMS` that covers every other file
 
-The roster is `docs/voices/roster/provenance.json`: 28 voices in ten
-languages, ten English and two for each other language. The build refuses a
+The roster is `docs/voices/roster/provenance.json`: 64 voices in ten
+languages, ten English and six for each other language. The build refuses a
 missing voice and a voice that is not on the roster.
 
 The tool checks the sources first. If a source is missing, it refuses and
@@ -453,7 +446,7 @@ tool copies graphs and packages by name. Then it audits the bundle against the
 profile's allowlist and refuses any file the profile does not name.
 
 The closing gate loads what the bundle ships. It synthesizes on the torch
-path, loads all 28 voices and clones a voice with the shipped
+path, loads all 64 voices and clones a voice with the shipped
 `ve.safetensors`. It synthesizes on the ONNX and CoreML paths. It runs one
 enrollment through the three enrollment graphs on both graph paths and checks
 it against the enrollment fixture.
@@ -575,7 +568,7 @@ Check the Hub repository against the bundle:
       - nine ONNX graphs and nine CoreML packages (in each format, six for
         synthesis and three for enrollment), with `export.json` in `onnx/`
         and in `coreml/`
-      - the 28 voice profiles under `voices/`
+      - the 64 voice profiles under `voices/`
       - `README.md`, `logo.png`, `LICENSE`, `NOTICE` and `RESPONSIBLE_USE.md`
       - `samples/joe.opus` and `samples/kathleen.opus`, for the card's
         players
@@ -631,14 +624,14 @@ would carry the other model's audio.
 S=dist/release-X.Y.Z/split/turbo; E=dist/release-X.Y.Z/exports/turbo; B=dist/release-X.Y.Z/exports/loudr-1
 cp assets/tokenizer.json $S/tokenizer.json
 .venv/bin/python tools/amend_manifest.py --checkpoint $S/loudr-1-turbo.safetensors --only edge_fade_seconds
-shasum -a 256 $S/loudr-1-turbo.safetensors            # 590dcf9e1dcec31c…
+shasum -a 256 $S/loudr-1-turbo.safetensors            # 430f4a5f0ab08057…
 .venv/bin/python tools/export_onnx.py   --checkpoint $S/loudr-1-turbo.safetensors --out $E/onnx
 .venv/bin/python tools/export_coreml.py --checkpoint $S/loudr-1-turbo.safetensors --out $E/coreml
 for g in s3_tokenizer camp voice_encoder; do cp $B/onnx/$g.onnx $E/onnx/; cp -R $B/coreml/$g.mlpackage $E/coreml/; done
 ```
 
-The synthesis export records name `590dcf9e…` and the fingerprint
-`e5303ba243087222`, one Euler step and the `fusion_mtp2` family. The samples
+The synthesis export records name `430f4a5f…` and the fingerprint
+`61453c46cafb6874`, one Euler step and the `fusion_mtp2` family. The samples
 read the roster's sample text at seed 7, once per voice, on the CPU torch path.
 They are encoded the same way as the roster files:
 

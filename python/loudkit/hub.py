@@ -378,6 +378,50 @@ def resolve_voice(ref: str, *, repo: str | None = None, revision: str | None = N
     return path
 
 
+RESTORER_REPO = "sarulab-speech/sidon-v0.1"
+RESTORER_REVISION = "b3b02d8bbd55fdbc410e6e46e76ef95ace4fbf52"
+RESTORER_SHA256 = {
+    "feature_extractor_cpu.pt": (
+        "fd9abc906a9048b3c047bd3d246a25f6485d09c2d6bb85e098f527f844efc019"
+    ),
+    "decoder_cpu.pt": "34dcc80fab75bd1336369ba5b2063f6da475887aa824db94b495c4059c5fdea4",
+}
+"""Somebody else's repository, so the commit and the bytes are both pinned: these are
+TorchScript archives, which carry code, and are checked before anything loads them."""
+
+
+def resolve_restorer() -> tuple[Path, Path]:
+    """The encoder and decoder of the studio clean-up.
+
+    Raises:
+        ValueError: a downloaded file is not the pinned one.
+    """
+    from .checkpoint import file_sha256
+
+    hub = _hub()
+    paths = []
+    for name, pinned in RESTORER_SHA256.items():
+        try:
+            path = _cached_file(hub, RESTORER_REPO, RESTORER_REVISION, name) or Path(
+                hub.hf_hub_download(
+                    repo_id=RESTORER_REPO, filename=name, revision=RESTORER_REVISION
+                )
+            )
+        except Exception as exc:
+            friendly = _friendly_hub_error(exc, RESTORER_REPO, RESTORER_REVISION)
+            if friendly is not None:
+                raise FileNotFoundError(
+                    f"the studio clean-up of the recording: {friendly} To clone without it, "
+                    "pass --no-studio, or studio=False from Python."
+                ) from exc
+            raise
+        digest = file_sha256(path)
+        if digest != pinned:
+            raise ValueError(f"{path}: SHA-256 {digest} is not the pinned {name}; delete it")
+        paths.append(path)
+    return paths[0], paths[1]
+
+
 def resolve_voice_encoder(ref: str, *, revision: str | None = None) -> Path:
     """A local path for the utterance voice encoder a release ships: beside
     the checkpoint for a file or a directory, one 5.7 MB download for a repo.

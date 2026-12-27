@@ -5,7 +5,7 @@ description: Help the user pick a loudkit voice by language or presentation, and
 
 # Choose a voice
 
-loudkit ships 28 voices in 10 languages. Every voice is in both models,
+loudkit ships 64 voices in 10 languages. Every voice is in both models,
 `loudreader/loudr-1` and `loudreader/loudr-1-turbo`, and loads by name.
 The list with source and licence per voice is in
 [references/voices.md](references/voices.md).

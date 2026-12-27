@@ -26,7 +26,7 @@ If the library is somewhere else, for example in the unpacked archive, set
 ```bash
 mkdir hello && cd hello
 go mod init hello
-go get github.com/loudreader/loudkit/go@v0.1.3
+go get github.com/loudreader/loudkit/go@v0.2.0
 ```
 
 Save this as `main.go`, then run `go run .`:
@@ -83,7 +83,7 @@ Set `LOUDKIT_CACHE` to use `$LOUDKIT_CACHE/loudreader--loudr-1` instead. The
 Rust, JS and Swift ports use the same directory. Each downloaded file is
 checked against the release's `SHA256SUMS`. Later runs reuse the cache and
 fetch only the files that changed when the repo's `main` branch moves.
-`eng.Voices()` lists the 28 voices.
+`eng.Voices()` lists the 64 voices.
 
 The examples on this page need loudkit 0.1.2. To run the example from a
 repository checkout, run `go run ./examples/hello` in `go/`.
@@ -95,7 +95,7 @@ accepts a local release directory.
 ## Download to a local directory
 
 ```go
-dir, err := loudkit.DownloadWith("loudreader/loudr-1", "./loudr-1", loudkit.Fetch{Revision: "v0.1.3"})
+dir, err := loudkit.DownloadWith("loudreader/loudr-1", "./loudr-1", loudkit.Fetch{Revision: "v0.2.0"})
 if err != nil {
 	log.Fatal(err)
 }

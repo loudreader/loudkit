@@ -52,8 +52,9 @@ loudkit cannot check who owns a voice; the user is responsible for that.
 ## Steps
 
 1. **Install with permission.** Cloning needs the `enroll` extra and fetches
-   about 0.5 GB of enrollment models once, in addition to the 0.75 GB
-   synthesis model. Ask before you install:
+   about 0.5 GB of enrollment models and a 1 GB model that cleans the
+   recording once, in addition to the 0.75 GB synthesis model. Ask before you
+   install:
 
    ```bash
    pip install "loudkit[torch,audio,enroll,hub]"
@@ -87,7 +88,10 @@ loudkit cannot check who owns a voice; the user is responsible for that.
    loudkit speak "This is my voice, made by loudkit." --voice voices/my-voice.safetensors -o test.wav --play
    ```
 
-   If it sounds wrong, the recording is the usual cause. Suggest another
+   loudkit rebuilds the recording as clean speech first, which can move the
+   voice slightly. If the likeness is off, clone again with `--no-studio` and
+   another `--name`, and compare. If it still sounds wrong, the recording is
+   the usual cause. Suggest another
    5 to 10 seconds: one speaker, steady level, no background sound.
 
 ## After cloning

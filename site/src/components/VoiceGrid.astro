@@ -1,27 +1,32 @@
 ---
 import roster from '../../../docs/voices/roster/provenance.json';
 import comparisons from '../../../docs/voices/preview/catalog.json';
+import demo from '../../../docs/voices/demo.json';
 
 interface Props { heading?: string; note?: string; sourcesBelow?: boolean }
 const { heading, note } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const languageOrder = ['en', 'es', 'fr', 'de', 'it', 'pl', 'pt', 'nl', 'sv', 'da'];
-const previewAudio = (file: string) => `${base}/voices/preview/${file}`;
+// Paths in the roster are relative to docs/voices/roster/; its audio is served from /voices/.
+const rosterAudio = (file: string) => `${base}/voices/${file.replace(/^audio\//, '').replace(/^\.\.\//, '')}`;
+// The demo recordings are hosted with the demo Space, so a clone of this repository stays small.
+const demoAudio = import.meta.env.PUBLIC_DEMO_AUDIO ?? 'https://huggingface.co/spaces/loudreader/voices/resolve/main/';
+const lengths = [['short', 'Short'], ['mid', 'Medium'], ['long', 'Long']] as const;
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
+const profileUrl = (name: string) => `https://huggingface.co/loudreader/loudr-1/resolve/main/voices/${name}.safetensors`;
 const all = roster;
 const voices = all.map(v => {
   const extra = comparisons.find(c => c.name === v.name);
-  const original = roster.find(c => c.name === v.name);
-  const source = extra?.source ?? original!.source;
+  const source = v.source;
   return {
     name: v.name,
     title: extra?.display_name ?? v.name.charAt(0).toUpperCase() + v.name.slice(1),
     language: v.language, languageId: v.language_id,
     presentation: v.gender === 'F' ? 'feminine' : 'masculine',
     description: extra?.description ?? `${v.language} voice from ${source.name}.`,
-    audio: extra ? previewAudio(extra.sample.long.audio) : `${base}/voices/${original!.sample.audio.split('/').pop()}`,
-    turbo: extra ? previewAudio(extra.sample_turbo.long.audio) : null,
-    reference: extra ? previewAudio(extra.reference.audio) : `${base}/voices/${original!.reference.public_preview.replace('audio/', '')}`,
-    profile: extra?.profile ? previewAudio(extra.profile.path) : null,
+    samples: demo.voices.find(d => d.name === v.name)!.samples,
+    reference: rosterAudio(v.reference.public_preview),
+    profile: profileUrl(v.name),
     use: `voice = engine.voice("${v.name}")`,
     source,
   };
@@ -34,10 +39,6 @@ const languages = [...new Map(voices.map(v => [v.languageId, v.languageId === 'p
 <div class="lk-voices not-content">
   {heading && <h2 class="lk-voices-heading">{heading}</h2>}
   {note && <p class="lk-voices-note">{note}</p>}
-  <div class="lk-voice-tools">
-    <label>English model <select class="lk-voice-model"><option value="base">loudr-1</option><option value="turbo">loudr-1-turbo</option></select></label>
-    <span class="lk-voice-meta">Other languages play loudr-1.</span>
-  </div>
   <div class="lk-voice-filters" role="group" aria-label="Filter voices by language">
     <button type="button" class="lk-voice-filter" data-filter="all" aria-pressed="true">All <span>{voices.length}</span></button>
     {languages.map(([id, label]) => <button type="button" class="lk-voice-filter" data-filter={id} aria-pressed="false">{label}</button>)}
@@ -48,34 +49,40 @@ const languages = [...new Map(voices.map(v => [v.languageId, v.languageId === 'p
     <span class="lk-voice-count" role="status">{voices.length} voices</span>
   </div>
   <details class="lk-voice-texts">
-    <summary>English sample text</summary>
-    <p>{comparisons[0].sample.long.text}</p>
+    <summary>What the voices read</summary>
+    {demo.languages.map(l => (
+      <div data-text-lang={l.id} hidden={l.id !== 'en'}>
+        {lengths.map(([id, label]) => <p lang={l.id}><strong lang="en">{label}.</strong> {demo.texts[l.id as keyof typeof demo.texts][id]}</p>)}
+      </div>
+    ))}
   </details>
   <ul class="lk-voice-grid">
     {voices.map(v => (
       <li class="lk-voice" data-lang={v.languageId} data-presentation={v.presentation} data-search={`${v.title} ${v.name} ${v.language}`.toLowerCase()}>
-        <button type="button" class="lk-voice-play" data-src={v.audio} data-base-src={v.audio} data-turbo-src={v.turbo} data-name={v.title} aria-label={`Play ${v.title}, loudr-1`}><span class="lk-voice-icon" aria-hidden="true" /></button>
         <div class="lk-voice-body">
           <strong>{v.title}</strong>
           <span class="lk-voice-meta">{v.language} · {v.presentation}</span>
           <p class="lk-voice-description">{v.description}</p>
+          <div class="lk-voice-lengths">
+            {lengths.map(([id, label]) => <button type="button" class="lk-voice-play lk-voice-length" data-src={demoAudio + v.samples[id].audio} data-name={v.title} aria-label={`Play ${v.title}, ${label.toLowerCase()}`}><span class="lk-voice-icon" aria-hidden="true" />{label}<time>{clock(v.samples[id].seconds)}</time></button>)}
+          </div>
           <details>
             <summary>Use this voice · source</summary>
             <p><code>{v.name}</code></p>
-            {v.profile && <p><a href={v.profile} download>Download {v.title} profile</a></p>}
+            <p><a href={v.profile} download>Download {v.title} profile</a></p>
             <code class="lk-voice-code">{v.use}</code>
             <button type="button" class="lk-voice-copy" data-copy={v.use}>Copy Python line</button>
             <p><a href={v.source.url}>{v.source.name}</a> · {v.source.license}</p>
-            <button type="button" class="lk-voice-play lk-voice-text-button" data-src={v.reference} data-name={`${v.title} reference`} aria-label={`Play enrollment reference for ${v.title}`}>Hear original recording</button>
+            <button type="button" class="lk-voice-play lk-voice-text-button" data-src={v.reference} data-name={`${v.title} reference`} aria-label={`Play the cleaned recording behind ${v.title}`}>Hear the cleaned recording</button>
           </details>
         </div>
       </li>
     ))}
   </ul>
-  <p class="lk-voices-foot">The ten English voices compare loudr-1 and turbo on the same passage, with seed 7 and matched loudness. Other languages use loudr-1 on their own texts. Voice names are product aliases; presentation labels describe the selected sound, not verified donor gender. <a href={`${base}/voices/`}>Sources, licences and usage</a>.</p>
+  <p class="lk-voices-foot">Every voice reads a short, a medium and a long text with loudr-1, at matched loudness. Voice names are product aliases; presentation labels describe the selected sound, not verified donor gender. <a href={`${base}/voices/`}>Sources, licences and usage</a>.</p>
 </div>
 <script>
-  import { stop as stopVoicePlayback } from '../scripts/voice-player.ts';
+  import '../scripts/voice-player.ts';
   function filterVoices(root: Element) {
     const language = root.querySelector<HTMLButtonElement>('.lk-voice-filter[aria-pressed="true"]')?.dataset.filter ?? 'all';
     const query = root.querySelector<HTMLInputElement>('.lk-voice-search')!.value.trim().toLowerCase();
@@ -93,6 +100,8 @@ const languages = [...new Map(voices.map(v => [v.languageId, v.languageId === 'p
     if (button) {
       const root = button.closest('.lk-voices')!;
       root.querySelectorAll('.lk-voice-filter').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      const lang = button.dataset.filter === 'all' ? 'en' : button.dataset.filter;
+      root.querySelectorAll<HTMLElement>('[data-text-lang]').forEach(d => { d.hidden = d.dataset.textLang !== lang; });
       filterVoices(root);
     }
     const copy = target?.closest<HTMLButtonElement>('.lk-voice-copy');
@@ -103,17 +112,6 @@ const languages = [...new Map(voices.map(v => [v.languageId, v.languageId === 'p
   });
   document.addEventListener('input', event => {
     const target = event.target as HTMLElement;
-    if (target.matches('.lk-voice-model')) {
-      stopVoicePlayback();
-      const turbo = (target as HTMLSelectElement).value === 'turbo';
-      target.closest('.lk-voices')!.querySelectorAll<HTMLButtonElement>('[data-base-src]').forEach(button => {
-        const model = turbo && button.dataset.turboSrc ? 'loudr-1-turbo' : 'loudr-1';
-        button.dataset.src = model === 'loudr-1-turbo' ? button.dataset.turboSrc : button.dataset.baseSrc;
-        const label = `Play ${button.dataset.name}, ${model}`;
-        button.dataset.label = label;
-        button.setAttribute('aria-label', label);
-      });
-    }
     if (target.matches('.lk-voice-search, .lk-voice-presentation')) filterVoices(target.closest('.lk-voices')!);
   });
 </script>

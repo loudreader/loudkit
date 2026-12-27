@@ -141,12 +141,18 @@ class TestFreeRunTokens:
             text_ids = np.asarray(rec["text_ids"], dtype=np.int64)
             raw = list(onnx_engine.token_generator.generate(text_ids, voice, sampler=sampler))
             stripped = [t for t in raw if t < onnx_engine.algorithm.start_speech_token]
-            # Against the free-run stream (`tokens`), not `speech_tokens`: the
-            # free-run goldens re-base whenever the sampling law moves (see
-            # meta.json's free_run_note), while `speech_tokens` stays frozen as
-            # the fixed input the teacher-forced and renderer dumps were made
-            # from. What this asserts is torch/ONNX token identity.
+            # Against the free-run stream (`tokens`), not `speech_tokens`, which
+            # is cut at the stop token. What this asserts is torch/ONNX token
+            # identity.
             want = [t for t in rec["tokens"] if t < onnx_engine.algorithm.start_speech_token]
+            tie = rec.get("near_tie")
+            if tie is not None and stripped != want:
+                # Two silence tokens closer than the runtimes' own difference:
+                # exact up to that step, and one of the two at it.
+                step = tie["step"]
+                assert stripped[:step] == want[:step], f"sentence {i} diverged before its tie"
+                assert stripped[step] in tie["tokens"], f"sentence {i} left its tie"
+                continue
             assert stripped == want, f"sentence {i} diverged"
 
 

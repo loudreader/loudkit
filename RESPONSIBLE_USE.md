@@ -72,7 +72,7 @@ can add their own signing and disclosure.
 
 ## What loudkit ships
 
-We ship 28 voice profiles enrolled from recordings donated for speech
+We ship 64 voice profiles enrolled from recordings donated for speech
 technology or released under terms that permit this use. Every profile has a
 named source, licence and consent basis in the public roster. We do not ship
 profiles made from private recordings or recordings published for an unrelated

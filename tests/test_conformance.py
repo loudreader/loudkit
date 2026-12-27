@@ -120,10 +120,13 @@ class TestFrontend:
     def test_token_ids(self, fixture: dict) -> None:
         from loudkit.frontend.text import GraphemeTextFrontend
 
-        frontend = GraphemeTextFrontend(FIXTURE_DIR / fixture["frontend"]["tokenizer"])
-        for case in fixture["frontend"]["cases"]:
-            ids = frontend.encode(case["text"], case["language"])
-            assert ids.tolist() == case["ids"], case["text"]
+        path = FIXTURE_DIR / fixture["frontend"]["tokenizer"]
+        # From the file and from memory, as a packed checkpoint carries it.
+        for source in (path, path.read_bytes()):
+            frontend = GraphemeTextFrontend(source)
+            for case in fixture["frontend"]["cases"]:
+                ids = frontend.encode(case["text"], case["language"])
+                assert ids.tolist() == case["ids"], case["text"]
 
 
 class TestSeeds:

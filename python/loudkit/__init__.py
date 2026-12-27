@@ -219,6 +219,7 @@ def enroll(
     voice_encoder_weights: str | None = None,
     sample_rate: int = 24_000,
     end_in_silence: bool = False,
+    studio: bool | None = None,
 ) -> VoiceProfile:
     """Clone a voice from a recording.
 
@@ -227,6 +228,12 @@ def enroll(
     ``end_in_silence`` cuts the clip at its last pause before the prompt limit and pads
     silence after it (:func:`with_prompt_ending_in_silence`); ``loudkit clone`` asks for it,
     the library default leaves the clip as given.
+
+    ``studio`` re-synthesises the recording as clean speech first, which removes hum, hiss,
+    room echo and lossy compression and moves the voice slightly away from the recording.
+    It needs torch and downloads a 1 GB third-party model once. ``None``, the default, is on
+    for the torch devices and off for ``onnx`` and ``coreml``, which clone without torch;
+    ``False`` enrolls the recording as given. Synthesis afterwards costs the same.
     """
     import numpy as np
 
@@ -244,15 +251,38 @@ def enroll(
 
     # Validate the original recording before padding it or resolving model weights.
     validate_reference_audio(samples, sample_rate)
-    if end_in_silence:
-        samples = with_prompt_ending_in_silence(samples, sample_rate)
-
-    if device in ("onnx", "coreml"):
+    graph = device in ("onnx", "coreml")
+    if studio is None:
+        studio = not graph
+    resolved = ve = ""
+    if graph:
         if voice_encoder_weights is not None:
             raise ValueError(
                 "graph enrollment uses its exported voice encoder; "
                 "voice_encoder_weights requires torch"
             )
+    else:
+        # The enrollment tensors and the voice encoder are not in the synthesis
+        # checkpoint; the resolver finds both for a repo id, a directory or a file.
+        # Before the clean-up, so a release that cannot clone does not cost its download.
+        resolved = str(resolve_enrollment_checkpoint(checkpoint, revision=revision))
+        ve = voice_encoder_weights or str(
+            resolve_voice_encoder(
+                checkpoint if is_repo_id(checkpoint) else resolved, revision=revision
+            )
+        )
+
+    if studio:
+        from .hub import resolve_restorer
+        from .models.restore import RESTORED_SAMPLE_RATE, restore
+
+        encoder, decoder = resolve_restorer()
+        samples = restore(samples, sample_rate, encoder=encoder, decoder=decoder)
+        sample_rate = RESTORED_SAMPLE_RATE
+    if end_in_silence:
+        samples = with_prompt_ending_in_silence(samples, sample_rate)
+
+    if graph:
         from .backends.graph_enroll import build_graph_enroller
 
         graph_enroller = build_graph_enroller(checkpoint, device=device, revision=revision)
@@ -260,15 +290,7 @@ def enroll(
     else:
         from .backends.torch_backend import build_torch_enroller
 
-        # The enrollment tensors and the voice encoder are not in the synthesis
-        # checkpoint; the resolver finds both for a repo id, a directory or a file.
-        resolved = resolve_enrollment_checkpoint(checkpoint, revision=revision)
-        ve = voice_encoder_weights or str(
-            resolve_voice_encoder(
-                checkpoint if is_repo_id(checkpoint) else str(resolved), revision=revision
-            )
-        )
-        enroller = build_torch_enroller(str(resolved), device=device, voice_encoder_weights=ve)
+        enroller = build_torch_enroller(resolved, device=device, voice_encoder_weights=ve)
         profile = enroller.enroll(samples, sample_rate, name=name)
 
     return replace(

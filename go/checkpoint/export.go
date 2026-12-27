@@ -38,8 +38,8 @@ type identity [len(recordKeys)]string
 // The text and chunking changes since funnel-6 run before inference. A graph
 // exported under either previous frontend still implements its own model.
 var previousExportFingerprints = map[string][]string{
-	"4a2918bb653ce531": {"7cd75498ad4e7531", "b99ab84725b40e91", "f171bcc07df48436", "82c2c12d6e725542"}, // loudr-1
-	"ccaeab4e92d9edc1": {"e5303ba243087222", "e800f3bbb7eb6b4e", "06d8ccb48891899e", "62d674008ef832fd"}, // loudr-1-turbo
+	"b4d1e0fe95e613d2": {"7cd75498ad4e7531", "b99ab84725b40e91", "f171bcc07df48436", "82c2c12d6e725542", "4a2918bb653ce531"}, // loudr-1
+	"61453c46cafb6874": {"e5303ba243087222", "e800f3bbb7eb6b4e", "06d8ccb48891899e", "62d674008ef832fd", "ccaeab4e92d9edc1"}, // loudr-1-turbo
 }
 
 func matchesExportFingerprint(recorded, current string) bool {

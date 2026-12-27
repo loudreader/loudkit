@@ -14,7 +14,7 @@ from typing import Any
 
 __all__ = ["TextConfig", "grammar_digest", "grammar_languages", "FUNNEL_PORTED"]
 
-FUNNEL_PORTED = "funnel-10"
+FUNNEL_PORTED = "funnel-11"
 """Code version of text preparation and chunk planning, hashed into the algorithm fingerprint.
 
 See ``docs/design/text-funnel.md``.

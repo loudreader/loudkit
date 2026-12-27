@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from distill_meta import estimator_k, file_sha256
 from export_generator import (
     GENERATOR_STAGES,
+    ct_trace,
     export_generator,
     exporter_parser,
     gate_generator,
@@ -88,7 +89,7 @@ def _convert_and_gate(
     import coremltools as ct
 
     install_ct_shims()
-    traced = torch.jit.trace(module, example, strict=False)
+    traced = ct_trace(module, example)
     if int_inputs:
         inputs = [
             ct.TensorType(name=n, shape=tuple(t.shape), dtype=int)

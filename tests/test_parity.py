@@ -118,12 +118,9 @@ class TestGeneratorParity:
 
     def test_free_run_tokens_identical(self, cpu_engine, voice, reference) -> None:
         """Same law, same seed: exact agreement on every measured token. A
-        mismatch is a logit shift. Against the original dumps this measured
-        exact agreement on all 450 tokens; the streams were re-based in place
-        when the repetition penalty was extended to silence ids (see
-        meta.json's free_run_note), so today this pins generator + sampler
-        stability rather than teacher parity — the teacher-forced KL gate
-        above still carries that."""
+        mismatch is a logit shift. The reference stream comes from the upstream
+        implementation under the same sampler, so this is parity with it, not
+        only stability of this engine (see meta.json's free_run_note)."""
         from loudkit.sampler import LRSamplerV1
 
         for i in ("0", "1", "2"):
@@ -307,6 +304,7 @@ class TestEnrollmentParity:
             str(CKPT),
             name="en_reader1",
             voice_encoder_weights=str(VE_WEIGHTS),
+            studio=False,
         )
 
         np.testing.assert_array_equal(mine.prompt_tokens, voice.prompt_tokens)
@@ -342,7 +340,11 @@ class TestEnrollmentParity:
         np.testing.assert_array_equal(read, clip, "the WAV is not the fixture clip")
 
         mine = loudkit.enroll(
-            str(path), str(CKPT), name="en_reader1", voice_encoder_weights=str(VE_WEIGHTS)
+            str(path),
+            str(CKPT),
+            name="en_reader1",
+            voice_encoder_weights=str(VE_WEIGHTS),
+            studio=False,
         )
         np.testing.assert_array_equal(mine.prompt_tokens, voice.prompt_tokens)
         np.testing.assert_array_equal(mine.cond_prompt_tokens, voice.cond_prompt_tokens)
@@ -374,6 +376,7 @@ class TestEnrollmentRoundTrip:
             str(CKPT),
             name="my-voice",
             voice_encoder_weights=str(VE_WEIGHTS),
+            studio=False,
         )
 
         profile_path = tmp_path / "my-voice.safetensors"

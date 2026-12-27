@@ -29,7 +29,7 @@ client uses the HTTP and TLS implementations linked from your Go standard librar
 ```bash
 mkdir hello && cd hello
 go mod init hello
-go get github.com/loudreader/loudkit/go@v0.1.3
+go get github.com/loudreader/loudkit/go@v0.2.0
 ```
 
 `main.go`:
@@ -89,7 +89,7 @@ The first run downloads the model files into the user cache:
 
 Set `LOUDKIT_CACHE` to use `$LOUDKIT_CACHE/loudreader--loudr-1` instead. The
 Rust, JS and Swift ports use the same directory. Each downloaded file is
-checked against the release's `SHA256SUMS`. `eng.Voices()` lists the 28
+checked against the release's `SHA256SUMS`. `eng.Voices()` lists the 64
 voices. `Close` releases the native runtime's memory, which matters when a
 process loads a second engine.
 
@@ -108,7 +108,7 @@ ids.
 
 ```go
 loudkit.Download(repo, dir)                            // download to a local directory
-loudkit.DownloadWith(repo, dir, loudkit.Fetch{Revision: "v0.1.3", Cloning: true})
+loudkit.DownloadWith(repo, dir, loudkit.Fetch{Revision: "v0.2.0", Cloning: true})
 loudkit.Load(dirOrRepoID)                              // a local directory or a repo id
 eng.Voices()                                           // the voice names in the release
 eng.Voice("joe")                                       // load one voice by name

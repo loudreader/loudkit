@@ -734,8 +734,8 @@ const EXPORT_TOOL = "tools/export_onnx.py";
 // Text preparation and chunk planning run on the host. Both models still
 // accept the graphs exported under earlier host recipes for the same model.
 const COMPATIBLE_GRAPH_EXPORTS = new Map([
-  ["4a2918bb653ce531", ["7cd75498ad4e7531", "b99ab84725b40e91", "f171bcc07df48436", "82c2c12d6e725542"]],
-  ["ccaeab4e92d9edc1", ["e5303ba243087222", "e800f3bbb7eb6b4e", "06d8ccb48891899e", "62d674008ef832fd"]],
+  ["b4d1e0fe95e613d2", ["7cd75498ad4e7531", "b99ab84725b40e91", "f171bcc07df48436", "82c2c12d6e725542", "4a2918bb653ce531"]],
+  ["61453c46cafb6874", ["e5303ba243087222", "e800f3bbb7eb6b4e", "06d8ccb48891899e", "62d674008ef832fd", "ccaeab4e92d9edc1"]],
 ]);
 
 /**

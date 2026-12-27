@@ -133,18 +133,18 @@ ROLE_FILENAMES = {role: name for name, role in ARTIFACT_ROLES.items()}
 # carries their licences and their provenance. Reading it here means the
 # builder and the model card cannot disagree about what the release is.
 ROSTER_PATH = REPO / "docs" / "voices" / "roster" / "provenance.json"
-ROSTER_SIZE = 28
+ROSTER_SIZE = 64
 ROSTER_PER_LANGUAGE = {
     "en": 10,
-    "es": 2,
-    "fr": 2,
-    "de": 2,
-    "it": 2,
-    "pl": 2,
-    "pt": 2,
-    "nl": 2,
-    "sv": 2,
-    "da": 2,
+    "es": 6,
+    "fr": 6,
+    "de": 6,
+    "it": 6,
+    "pl": 6,
+    "pt": 6,
+    "nl": 6,
+    "sv": 6,
+    "da": 6,
 }
 
 

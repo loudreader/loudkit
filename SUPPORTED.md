@@ -1,6 +1,6 @@
 # What loudkit 0.1 supports
 
-loudkit 0.1.3 supports the features below. Each item is *Supported*,
+loudkit 0.2.0 supports the features below. Each item is *Supported*,
 *Supported with stated limits*, *Experimental* or *Out of scope for 0.1*.
 Experimental features ship and work, but they may change, and feedback on them
 is welcome. Out-of-scope items are not attempted in 0.1. Removing an item from
@@ -72,20 +72,23 @@ is welcome. Out-of-scope items are not attempted in 0.1. Removing an item from
 - `ChunkConfig.first_chunk_max_tokens` exists only in Python. Setting it
   changes where the first chunk ends, and so changes the audio. The ports
   refuse a checkpoint that sets it.
-- Text preparation reads units, currency codes and most abbreviations as
+- Text preparation reads most units, currency codes and abbreviations as
   written. It expands the currency signs €, $ and £, and the abbreviations the
-  grammar tables list (for Polish: np., itd., itp., tzn., tzw.). So `2000 zł`
-  is read as "dwa tysiące zł", `12 m²` as "dwanaście m dwa", and a numeric
-  date such as `03/04` digit by digit in English. `loudkit text` prints what
-  will be spoken. Unit and currency reading with number agreement is planned
-  for 0.1.2.
+  grammar tables list (for Polish: np., itd., itp., tzn., tzw.). Polish also
+  reads some units and `zł` with number agreement: `2000 zł` is "dwa tysiące
+  złotych" and `12 m²` is "dwanaście metrów kwadratowych". The other languages
+  leave units as written, and a numeric date such as `03/04` is read digit by
+  digit in English. `loudkit text` prints what
+  will be spoken.
 - `loudkit clone` reads a local WAV or FLAC file. It does not accept URLs, and
-  it does not record, denoise, batch or preview. By default it cuts the prompt
-  at a suitable pause and pads its end with silence. `--no-end-in-silence`
-  keeps the recording as given. `--name` and `--language` are required.
-- Every SDK (Python, Swift, Go, Rust, TypeScript) has an `enroll` call, and it
-  keeps the recording as given. In Python, `end_in_silence=True` applies the
-  same cut and padding as `loudkit clone`; the ports have no such option.
+  it does not record, batch or preview. By default it rebuilds the recording
+  as clean speech on the torch devices, cuts the prompt at a suitable pause and
+  pads its end with silence. `--no-studio` and `--no-end-in-silence` turn these
+  off. `--name` and `--language` are required.
+- Every SDK (Python, Swift, Go, Rust, TypeScript) has an `enroll` call. In
+  the ports it keeps the recording as given. In Python it applies the same
+  clean-up as `loudkit clone`, and `end_in_silence=True` adds the same cut and
+  padding.
   There is no MCP clone tool.
 
 ## Experimental
@@ -161,6 +164,9 @@ deployment examples are the SDK quickstarts and Docker.
 Approximate decimal sizes for the release files; backend weights are included.
 Cloning adds enrollment assets only when requested. Both models ship separate
 synthesis and enrollment checkpoints.
+
+The Torch + cloning column leaves out the studio clean-up model, another 1 GB
+from its authors' repository.
 
 | Model | Torch | Torch + cloning | ONNX | ONNX + cloning | CoreML | CoreML + cloning |
 |---|---:|---:|---:|---:|---:|---:|

@@ -20,7 +20,7 @@ from string import ascii_lowercase
 from typing import Any
 
 from .dates import expand_dates, expand_ordinals
-from .letters import letter_name, spell_acronym, spell_acronyms
+from .letters import letter_name, said_parts, spell_acronym, spell_acronyms
 from .numbers import (
     SCALE_SUFFIX_PATTERN,
     cardinal,
@@ -1045,6 +1045,27 @@ def _respell_phrases(text: str) -> str:
     return out
 
 
+def _said_acronyms(words: list[str], seps: list[str]) -> list[bool]:
+    """Which words are pieces of an acronym already said, "el-el-em" or "aj-ti".
+
+    A Polish ending after it belongs to it: "el-el-em-y". These are Polish as
+    they stand, though "el", "be" and "y" are English words too.
+    """
+    said = [False] * len(words)
+    i = 0
+    while i < len(words):
+        end = i + 1
+        while end < len(words) and seps[end] == "-":
+            end += 1
+        count = said_parts(words[i:end], "pl")
+        if count and i + count < end and words[i + count] in _polish_rules().endings:
+            count += 1
+        for k in range(i, i + count):
+            said[k] = True
+        i += count or 1
+    return said
+
+
 def _respell_words(text: str) -> str:  # noqa: PLR0912, PLR0915, one decision chain,
     # kept diffable against the four ports. Split it here and not there and a
     # divergence stops showing up as a diff, which is how it would be found.
@@ -1076,11 +1097,13 @@ def _respell_words(text: str) -> str:  # noqa: PLR0912, PLR0915, one decision ch
     # in a row read better with the real English lexicon than as four Polish
     # transliterations. Short bursts stay with the lexicon.
     rules = _polish_rules()
+    said = _said_acronyms(words, seps)
     is_english = []
-    for word in words:
+    for k, word in enumerate(words):
         lower = word.lower()
         is_english.append(
-            _spelled_acronym(word) is None
+            not said[k]
+            and _spelled_acronym(word) is None
             and lower not in rules.keep_polish
             and lower not in rules.function_words
             and (_lookup(lower) is not None or lower in PolishLexicon.words())
@@ -1089,6 +1112,10 @@ def _respell_words(text: str) -> str:  # noqa: PLR0912, PLR0915, one decision ch
     out = seps[0]
     i = 0
     while i < len(words):
+        if said[i]:
+            out += words[i] + seps[i + 1]
+            i += 1
+            continue
         # A run of digit groups chained by "." or ",", the collector split "2.5" into
         # two tokens around the point, and "192.168.0.1" into four.
         if _spelled_code_token(words[i]) is not None:

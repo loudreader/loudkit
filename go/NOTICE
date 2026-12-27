@@ -25,7 +25,7 @@ Chatterbox TTS
     the weights they load are derived from Chatterbox's.
 
     Voice profiles
-    The shipped voice profiles are twenty-eight enrollments across ten
+    The shipped voice profiles are sixty-four enrollments across ten
     languages, distributed under voices/ in the Hugging Face model
     repositories. They are enrolled from the recordings catalogued in
     `docs/voices/roster/provenance.json`, which records donor or speaker,
@@ -51,7 +51,9 @@ Chatterbox TTS
         Språkbanken, National Library of Norway:
         https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-17/
         https://huggingface.co/datasets/alexandrainst/nst-da
-        nils, selma (sv); soren, freja (da).
+        https://huggingface.co/datasets/KTH/nst
+        nils, selma, erik, anders, astrid, linnea (sv);
+        soren, freja, mikkel, rasmus, signe, mette (da).
 
     Kyutai tts-voices: CC-BY-4.0
         https://huggingface.co/kyutai/tts-voices
@@ -74,7 +76,11 @@ Chatterbox TTS
 
     Multilingual LibriSpeech: CC-BY-4.0
         https://huggingface.co/datasets/facebook/multilingual_librispeech
-        dante (it). LibriVox-derived; likewise credits the readers.
+        dante, matteo, lorenzo, giulia, silvia (it);
+        marek, tomasz, ewa, zofia (pl); javier, diego, elena, pilar (es);
+        antoine, julien, margot, elise (fr); lukas, stefan, jonas, anja (de);
+        beatriz, rafael, tiago, caio (pt); bram, sander, daan, joost (nl).
+        LibriVox-derived; likewise credits the readers.
 
 Voice encoder (`ve.safetensors`)
     The 5.7 MB utterance voice encoder that drives voice cloning is an export
@@ -109,6 +115,13 @@ Voice encoder (`ve.safetensors`)
         CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
         TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
         SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Studio clean-up (downloaded, not redistributed)
+    Cloning rebuilds the reference recording with Sidon v0.1 (Wataru Nakata and
+    Yuki Saito, MIT), fetched from its authors' repository on first use:
+        https://huggingface.co/sarulab-speech/sidon-v0.1
+    No Sidon code or weights ship in this package. The input features are
+    computed by this project's own code in `python/loudkit/models/restore.py`.
 
 Enrollment architectures
     `python/loudkit/models/enroll.py` reimplements four inference paths whose

@@ -37,6 +37,8 @@ public enum Letters {
     private struct Table {
         let names: [String: String]
         let words: Set<String>
+        /// Acronyms said some other way than their letters: Polish `IT` is *aj-ti*.
+        let spoken: [String: String]
     }
 
     private static let tables: [String: Table] = {
@@ -45,7 +47,8 @@ public enum Letters {
             guard let names = entry["letter_names"] as? [String: String], !names.isEmpty
             else { continue }
             let words = Set((entry["word_acronyms"] as? [String]) ?? [])
-            out[lang] = Table(names: names, words: words)
+            let spoken = (entry["spoken_acronyms"] as? [String: String]) ?? [:]
+            out[lang] = Table(names: names, words: words, spoken: spoken)
         }
         return out
     }()
@@ -85,6 +88,7 @@ public enum Letters {
             // this branch, so the table could grow entries that do nothing.
             return lowered
         }
+        if let said = table.spoken[lowered] { return said }
         if word.count > maxLetters { return nil }
         var names: [String] = []
         for ch in lowered {
@@ -94,6 +98,21 @@ public enum Letters {
         // Hyphens rather than spaces: they keep the letters one prosodic unit,
         // so the model reads a run of names instead of a list of tiny words.
         return names.joined(separator: "-")
+    }
+
+    /// How many leading `parts` are one acronym as `spellAcronym` said it.
+    ///
+    /// `parts` are the pieces of a hyphenated word. An acronym is two or more
+    /// letter names, or one of the spoken forms. Zero means neither.
+    static func saidParts(_ parts: ArraySlice<String>, language: String) -> Int {
+        guard let table = tables[language] else { return 0 }
+        let count = parts.prefix { table.names.values.contains($0) }.count
+        var longest = count >= minLetters ? count : 0
+        for said in table.spoken.values {
+            let pieces = said.components(separatedBy: "-")
+            if pieces.count > longest, parts.starts(with: pieces) { longest = pieces.count }
+        }
+        return longest
     }
 
     /// Every lone acronym in `text`, spelled the way `language` spells it.
@@ -114,8 +133,11 @@ public enum Letters {
 
         let tokens = splitOnNonWord(text)
         let words = tokens.filter { isWordToken($0) }
-        if words.count > 1 && words.allSatisfy({ isAllCapsWord($0) }) {
+        let spoken = tables[language]?.spoken ?? [:]
+        let allKnown = words.allSatisfy { spoken[$0.lowercased()] != nil }
+        if words.count > 1 && words.allSatisfy({ isAllCapsWord($0) }) && !allKnown {
             // The whole text is capitals: someone pasted a shout, or a headline.
+            // Nothing but known acronyms is a list instead: "IT, PR i AI".
             //
             // More than one word, though. A text that is a single capitalised
             // token, `prepared("GPT")`, is an acronym on its own, not a shout:
@@ -130,11 +152,18 @@ public enum Letters {
             return isWordToken(tokens[index]) && isAllCapsWord(tokens[index])
         }
 
+        func isMark(_ index: Int) -> Bool {
+            tokens[index].unicodeScalars.contains { !$0.properties.isWhitespace }
+        }
+
         var out = tokens
         for (i, token) in tokens.enumerated() where isCaps(i) {
-            // Neighbours, skipping the separator token between words.
-            let before = isCaps(i - 2)
-            let after = isCaps(i + 2)
+            // Neighbours, skipping the separator token between words. A mark
+            // between a known acronym and its neighbour makes them a list:
+            // "IT, PR i AI".
+            let known = spoken[token.lowercased()] != nil
+            let before = isCaps(i - 2) && !(known && isMark(i - 1))
+            let after = isCaps(i + 2) && !(known && isMark(i + 1))
             if before || after { continue }  // part of a run: emphasis
             if let said = spellAcronym(token, language: language) { out[i] = said }
         }

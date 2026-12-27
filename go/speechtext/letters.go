@@ -26,6 +26,7 @@
 package speechtext
 
 import (
+	"slices"
 	"strings"
 	"sync"
 	"unicode"
@@ -45,6 +46,8 @@ const (
 type letterTable struct {
 	names map[string]string
 	words map[string]bool
+	// Acronyms said some other way than their letters: Polish IT is aj-ti.
+	spoken map[string]string
 }
 
 var (
@@ -63,7 +66,7 @@ func loadLetterTables() {
 		for _, w := range e.WordAcronyms {
 			words[w] = true
 		}
-		letterTables[lang] = &letterTable{names: e.LetterNames, words: words}
+		letterTables[lang] = &letterTable{names: e.LetterNames, words: words, spoken: e.SpokenAcronyms}
 	}
 }
 
@@ -119,6 +122,9 @@ func SpellAcronym(word, language string) string {
 		// UNESCO, UNICEF and INTERPOL never reach this branch.
 		return lowered
 	}
+	if said, ok := t.spoken[lowered]; ok {
+		return said
+	}
 	if len([]rune(word)) > maxAcronymLetters {
 		return ""
 	}
@@ -133,6 +139,42 @@ func SpellAcronym(word, language string) string {
 	// Hyphens rather than spaces: they keep the letters one prosodic unit, so
 	// the model reads a run of names instead of a list of tiny words.
 	return strings.Join(names, "-")
+}
+
+// saidParts is how many leading parts are one acronym as SpellAcronym said it.
+//
+// parts are the pieces of a hyphenated word. An acronym is two or more letter
+// names, or one of the spoken forms. Zero means neither.
+func saidParts(parts []string, language string) int {
+	t, ok := tables()[language]
+	if !ok {
+		return 0
+	}
+	count := 0
+	for count < len(parts) && t.isName(parts[count]) {
+		count++
+	}
+	longest := 0
+	if count >= minAcronymLetters {
+		longest = count
+	}
+	for _, said := range t.spoken {
+		pieces := strings.Split(said, "-")
+		if len(pieces) > longest && len(pieces) <= len(parts) &&
+			slices.Equal(parts[:len(pieces)], pieces) {
+			longest = len(pieces)
+		}
+	}
+	return longest
+}
+
+func (t *letterTable) isName(part string) bool {
+	for _, name := range t.names {
+		if name == part {
+			return true
+		}
+	}
+	return false
 }
 
 // spellAcronyms spells every lone acronym in text the way language spells it.
@@ -152,17 +194,22 @@ func spellAcronyms(text, language string) string {
 	}
 
 	tokens := splitOnNonWord(text)
-	wordCount, allCaps := 0, true
+	spoken := tables()[language].spoken
+	wordCount, allCaps, allKnown := 0, true, true
 	for _, t := range tokens {
 		if isWordToken(t) {
 			wordCount++
 			if !isAllCapsWord(t) {
 				allCaps = false
 			}
+			if _, known := spoken[unicase.ToLower(t)]; !known {
+				allKnown = false
+			}
 		}
 	}
-	if wordCount > 1 && allCaps {
+	if wordCount > 1 && allCaps && !allKnown {
 		// The whole text is capitals: someone pasted a shout, or a headline.
+		// Nothing but known acronyms is a list instead: "IT, PR i AI".
 		//
 		// More than one word, though. A text that is a single capitalised token
 		// (Prepared("GPT")) is an acronym on its own, not a shout: there is no
@@ -178,14 +225,22 @@ func spellAcronyms(text, language string) string {
 		return isWordToken(tokens[i]) && isAllCapsWord(tokens[i])
 	}
 
+	isMark := func(i int) bool {
+		return strings.ContainsFunc(tokens[i], func(ch rune) bool { return !unicode.IsSpace(ch) })
+	}
+
 	out := make([]string, len(tokens))
 	copy(out, tokens)
 	for i := range tokens {
 		if !isCaps(i) {
 			continue
 		}
-		// Neighbours, skipping the separator token between words.
-		if isCaps(i-2) || isCaps(i+2) {
+		// Neighbours, skipping the separator token between words. A mark between
+		// a known acronym and its neighbour makes them a list: "IT, PR i AI".
+		_, known := spoken[unicase.ToLower(tokens[i])]
+		before := isCaps(i-2) && !(known && isMark(i-1))
+		after := isCaps(i+2) && !(known && isMark(i+1))
+		if before || after {
 			continue // part of a run: emphasis, not an initialism
 		}
 		if said := SpellAcronym(tokens[i], language); said != "" {

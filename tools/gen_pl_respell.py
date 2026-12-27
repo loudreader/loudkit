@@ -27,6 +27,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "tools" / "cmudict.dict"
 PL = ROOT / "tools" / "pl_50k.txt"
+NAMES = ROOT / "tools" / "pl_names.txt"
+# Polish surnames by their ending. CMUdict lists about nine hundred of them with
+# an American reading, and "Lewandowski" came out as "luandofski". The letters
+# v, x, q and the digraph sh are not Polish, so "Swarovski" keeps its reading;
+# the length keeps "Nicki" and "Becka" out.
+SURNAME = re.compile(r"(?=.{6})(?!.*(?:[qvx]|sh))[a-z]+(?:[sc]k[ia]|wicz|cz[ya]k|iak)")
 # Every copy, not just Swift's. This wrote one file and `tools/pack_assets.py`
 # read a different one (`python/loudkit/models/data/`), so the generated lexicon
 # and the packed lexicon were two artefacts with one generator between them:
@@ -126,6 +132,15 @@ def _write_all(payload: str) -> str:
     return digests.pop()
 
 
+def _polish_names():
+    names = set()
+    with open(NAMES, encoding="utf-8") as f:
+        for line in f:
+            if not line.startswith("#"):
+                names.update(line.split())
+    return names
+
+
 def main():
     # Everything this prints is Polish, and the summary below reports the
     # respellings themselves: "ł", "ę", "ż". Python picks the console's
@@ -143,13 +158,11 @@ def main():
     # Polish: respelling it would mangle native text, which is a worse
     # failure than missing an anglicism. OpenSubtitles top-50k carries the
     # inflected forms a lemma list would miss, which is exactly what we need.
-    polish = set()
     with open(PL, encoding="utf-8") as f:
-        for line in f:
-            w = line.split()[0].strip().lower()
-            if w:
-                polish.add(w)
+        polish = {line.split()[0].lower() for line in f}
+    names = _polish_names()
     dropped = 0
+    kept_names = 0
     lex = {}
     all_words = set()
     respell_all = {}
@@ -173,6 +186,14 @@ def main():
             if r is None:
                 continue
             all_words.add(word)
+            # A Polish name is read as written, alone and inside an English
+            # span. It stays in "words", so the span around it is found as
+            # before, and joins "polish", so the stem walk leaves it alone.
+            if word in names or SURNAME.fullmatch(word):
+                kept_names += r != word
+                respell_all[word] = word
+                polish.add(word)
+                continue
             # Rescue from the gate: the Polish list is subtitles and carries
             # English words verbatim ("weekend", "thought"). Orthography that
             # Polish never uses natively marks a word as English even when
@@ -212,7 +233,8 @@ def main():
     )
     digest = _write_all(buf.getvalue())
     print(
-        f"{len(lex)} entries ({dropped} dropped as common Polish) -> "
+        f"{len(lex)} entries ({dropped} dropped as common Polish, "
+        f"{kept_names} as Polish names) -> "
         f"{len(OUTPUTS)} copies, sha256 {digest[:16]}"
     )
     for probe in (

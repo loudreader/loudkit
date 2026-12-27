@@ -1,0 +1,46 @@
+# Polish first names and surnames that CMUdict also lists, one per word.
+# CMUdict gives them an American reading ("Nowak" -> "nołwek"), so the generator
+# leaves them as written. Surnames with a clearly Polish ending (-ski, -cki,
+# -wicz, -czyk, -czak ...) are covered by a rule and need no entry here.
+adam adama ada adela adrian adriana agata agnieszka ala albert albin aldona aleksander aleksandra alfred alicja alina alojzy amelia anastazja andrzej aneta angelika aniela anita anna antoni antonina apolonia arkadiusz artur asia
+barbara bartek bartosz basia beata bernard bianka blanka bogdan boguslaw bogumil bolek bolesław bozena bruno
+celina cezary czeslaw czeslawa
+damian daniel danuta daria dariusz dawid diana dominik dominika dorota
+edmund edward edyta ela elena eliza elwira elzbieta emil emilia ernest eryk eugenia eugeniusz ewa ewelina
+fabian felicja feliks ferdynand filip florian franciszek franek fryderyk
+gabriel gabriela genowefa gosia grazyna grzegorz gustaw
+halina hania hanka hanna helena henryk hieronim hubert
+ida ignacy iga igor ilona inga irena ireneusz iwo iwona iza izabela
+jacek jadwiga jagoda jakub jan janek janina janusz jarek jaroslaw jasiek jerzy joanna jolanta jozef judyta julia julian juliusz jurek justyna
+kaja kalina kamil kamila karol karolina kasia kasper katarzyna kazimierz kinga klara klaudia klemens konrad konstanty kornel kornelia krystian krystyna krzysztof ksawery kuba
+lech lena leon leonard leonid leopold leszek lidia lila liliana lucja lucjan lucyna ludwik lukas lukasz
+maciej magda magdalena maja malgorzata malwina marcel marcelina marcin marek margareta maria marian mariola mariusz marlena marta martyna maryla marzena mateusz matylda maurycy maksymilian michal michalina mieczyslaw mikolaj milena mira miroslaw monika
+natalia natasza nikodem nina norbert
+ola olaf olek olga oliwia oskar otylia
+patrycja patryk paulina pawel piotr pola przemyslaw
+radek radoslaw rafal regina remigiusz renata robert roksana roland roman romana romuald rozalia ryszard
+sabina sandra sara sebastian seweryn slawek slawomir sonia stanislaw stanislawa stasiek stefan stefania sylwester sylwia szczepan szymon
+tadek tadeusz tamara tatiana teodor teresa tola tomasz tomek tosia tymon tymoteusz
+urszula
+wacek waclaw waldek waldemar walenty wanda weronika wiesia wieslaw wiktor wiktoria wilhelm witek witold wlodek wladyslaw wojciech wojtek
+zbigniew zbyszek zdzislaw zenon zofia zosia zuzanna zygmunt zyta
+adamek adamiec bak banas banasik baran baranek bednarek bednarz bielak bielecki bieniek blaszczyk bober bochenek borek borowiec borys brzoza brzozka buczek budzik bujak bukowiec burda
+cebula chudy chudzik chmiel ciesla cieslik cygan cyran czaja czajka czapla czech czekaj czerwonka czyz
+dabek dolata domagala drozd dubiel duda dudek dudka dudziak dudzik dulski dybala dziedzic dziuba
+falkowski fijalkowski filipek florek frankowski furman
+gajda gajek gawel gawlik gawron glowacz golec gorny gorka gorecki gora grabarz grabiec grochowski gruszka gruszecki grzelak grzyb guzik gwozdz
+hajduk hojnacki
+jagiello jagielski janas janczak janik janicki janowicz janus jaros jarosz jasinski jaworek jedynak jedrzejczak jurkiewicz jurczyk
+kaczmarek kaczor kaleta kania karas karpinski kasprzak kasprzyk kawa kawka kazimierczak kedzierski kepa kisiel klimczak klimek klos kmiec kmiecik knapik kobus koc kocur kogut kolasa kolodziej koloda komar konieczny kopec kordas korzeniowski kos kosik kossak kosiorek kostrzewa kot kotula kowal kowalik kowalska koza kozak koziol kozlow krakowiak krawiec krol krolik kruk krupa krzak krzemien ksiazek kubacki kubica kubik kuc kuchta kucharczyk kuczek kudla kujawa kula kulak kulesza kulik kuna kupiec kurek kuros kurzawa kus kwasniewski kwiecien
+lach lasek lasota latos lech lenart lesniak lewandowska lis lipa lorek
+machnik maj majcher majchrzak majka makuch malec malek malik malinowska marciniak marczak markiewicz marszalek matusiak matuszak matysiak mazur mazurek michalak michalek michalik mielczarek mikula mikulec mikolajczyk misiak misiek mroczek mroz mucha musial
+nalepa niemiec niedziela nowak nowaczyk nowicka
+olejniczak olejnik oleksy olszak orlik orzech osiecki owczarek
+pajak paluch panek paprocki pasternak pasek pawlak pawlik pawlowicz piasecki piatek piech piechota pietras pietrzak pietrzyk pilch pilat piotrowicz piskorz plonka pluta polak popiel porebski prus przybyla przybylski przybysz ptak pytel
+rak ratajczak rogala rogowski rosol rusek rusin rybak rybka rzepka
+sadowy sawa sekula serafin sienkiewicz sikora siwek siwiec skiba skora skowron skowronek skrzypek skrzypczak slowik smolen sobczyk sobota sobolewski socha sokol sokolowska sowa soltys sroka stachowiak stachura stanek staniek stasiak stefaniak stepien stelmach sterna strzelecki stolarz strzelczyk suchy surma swiatek szewc szczygiel szczerba szczur szostak szpak szulc szymanek szymaniak szymczyk
+tarnowski tkacz tokarz tomala tomczak tomczyk trojanowski trzaska turek tyszka
+urbaniak urbanek urbanczyk
+walczak walczyk walenta wasik wasiak wegrzyn wieczorek wieczorkowski wilczek wilk witczak witek wlodarczyk wojcik wojtas wojtowicz wolak wolny wojtczak wozniak wrobel wrona wujek
+zajac zajaczkowski zaremba zawada zak zeman zieba zielonka zientek ziemba zimny ziolko zuber zurek zych zyla
+krakow lodz gdansk gdynia katowice poznan lublin bialystok bydgoszcz torun radom kielce opole olsztyn sopot zakopane rzeszow szczecin wroclaw czestochowa gliwice chorzow

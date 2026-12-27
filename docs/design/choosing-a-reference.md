@@ -116,7 +116,9 @@ for you:
 
 `enroller.enroll` takes the sample rate as its second argument and resamples to
 24 kHz itself. It does not set the profile's language: for a voice that is not
-English, set it with `dataclasses.replace` before you save.
+English, set it with `dataclasses.replace` before you save. It enrolls each
+clip as given, without the
+[studio clean-up](../guides/03-cloning-a-voice.md#the-studio-clean-up).
 
 The sweep in the first section is the case this layer exists for: two hundred
 candidates, one enroller, one load of the models.

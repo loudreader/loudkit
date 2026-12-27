@@ -39,7 +39,7 @@ Choose `"loudreader/loudr-1-turbo"` in `lk.load` to use the other model;
 the voice and synthesis calls stay the same. Available backends depend on
 the graphs included in the release. `synthesize` returns audio and never plays it.
 
-The first call downloads the model (747 MB) and the 28 voices into the
+The first call downloads the model (747 MB) and the 64 voices into the
 Hugging Face cache. After that, loudkit runs offline. When the Hub is
 reachable, `lk.load` checks once per process for a newer commit of the release
 and fetches it. A `revision=` that is a full commit hash skips the check.
@@ -55,7 +55,7 @@ see [one waveform for a long passage](02-streaming-and-long-form.md#what-one-wav
 
 ## Voices
 
-`engine.voices()` lists the 28 names. Both model downloads include all 28
+`engine.voices()` lists the 64 names. Both model downloads include all 64
 voices. A voice carries the language it was enrolled in, so no language
 argument is needed:
 
@@ -129,6 +129,9 @@ release, see
 Approximate decimal sizes for the release files; backend weights are included.
 Cloning adds enrollment assets only when requested. Both models ship separate
 synthesis and enrollment checkpoints.
+
+The Torch + cloning column leaves out the studio clean-up model, another 1 GB
+from its authors' repository.
 
 | Model | Torch | Torch + cloning | ONNX | ONNX + cloning | CoreML | CoreML + cloning |
 |---|---:|---:|---:|---:|---:|---:|

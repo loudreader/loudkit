@@ -458,7 +458,7 @@ pub struct TextConfig {
 impl Default for TextConfig {
     fn default() -> Self {
         Self {
-            recipe: "funnel-10".to_string(),
+            recipe: "funnel-11".to_string(),
             grammar: crate::numbers::grammar_digest(),
         }
     }

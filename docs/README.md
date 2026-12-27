@@ -5,7 +5,7 @@ contracts and details, [platforms/](platforms/) covers specific machines, and
 [design/](design/) holds engine notes for contributors.
 
 The [voice gallery](https://loudreader.github.io/loudkit/demo/) plays every
-voice and compares the English voices across both models. [Voices](../VOICES.md)
+voice next to the cleaned recording it was made from. [Voices](../VOICES.md)
 lists the included profiles with their sources and licences.
 
 ## Using loudkit

@@ -197,7 +197,7 @@ class _ConformerLayer(nn.Module):
 
     def forward(self, x: Tensor, pos_emb: Tensor) -> Tensor:
         x = x + self.self_attn(self.norm_mha(x), pos_emb)
-        return x + cast(Tensor, self.feed_forward(self.norm_ff(x)))
+        return cast(Tensor, x + self.feed_forward(self.norm_ff(x)))
 
 
 class _Upsample(nn.Module):

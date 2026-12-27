@@ -22,9 +22,12 @@ exist, so a move breaks the build instead of quietly widening the hole.
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
+
+from loudkit.frontend.speechtext import speech_text
 
 REPO = Path(__file__).resolve().parent.parent
 CANONICAL = REPO / "python" / "loudkit" / "models" / "data" / "pl_en_respell.json"
@@ -50,6 +53,55 @@ def test_binding_copies_match_the_canonical_lexicon() -> None:
             "file — regenerate all copies from tools/gen_pl_respell.py, or "
             "the bindings will read Polish differently from Python"
         )
+
+
+def test_polish_names_keep_their_spelling_in_the_lexicon() -> None:
+    lexicon = json.loads(CANONICAL.read_text(encoding="utf-8"))
+    # "nowak" is on the names list; the surnames come from the ending rule.
+    for name in ("nowak", "lewandowski", "markiewicz", "kowalczyk", "sobczak", "wawrzyniak"):
+        assert name not in lexicon["respell"]
+        assert name in lexicon["polish"]
+        assert lexicon["respellAll"][name] == name
+    # "v" is not a Polish letter, so the same ending here is not a Polish name.
+    assert lexicon["respell"]["swarovski"] == "słarawski"
+
+
+@pytest.mark.parametrize(
+    ("text", "spoken"),
+    [
+        ("Adam Nowak i Anna Kowalska", "Adam Nowak i Anna Kowalska"),
+        (
+            "Spotkałem Nowaka i Lewandowskiego, a potem Kowalczyka z Jackiem.",
+            "Spotkałem Nowaka i Lewandowskiego, a potem Kowalczyka z Jackiem.",
+        ),
+        # Four listed words in a row form an English span, which respells more.
+        (
+            "Jan Kowal, Tomek Sikora, Robert Lewandowski",
+            "Jan Kowal, Tomek Sikora, Robert Lewandowski",
+        ),
+        ("Nowe LLM-y i SMS-y", "Nowe el-el-em-y i es-em-es-y"),
+        ("Te LLM-y są drogie.", "Te el-el-em-y są drogie."),
+        ("BMW", "be-em-wu"),
+        ("To jest BMW dzisiaj.", "To jest be-em-wu dzisiaj."),
+        ("AI, a dział AI-em się chwali.", "ej-aj, a dział ej-aj-em się chwali."),
+        ("Pracuję w IT.", "Pracuję w aj-ti."),
+        ("To jest it, a to pr.", "To jest it, a to pr."),
+        ("To jest LED dzisiaj.", "To jest el-e-de dzisiaj."),
+        ("IT, PR i AI", "aj-ti, pi-ar i ej-aj"),
+        ("Dział IT PR i reszta.", "Dział IT PR i reszta."),
+        # "pi" is part of "pi-ar" and still an English word on its own.
+        ("the value of pi is about three", "da welju aw paj yz abałt tri"),
+        # In a run of four English words the spoken form still holds.
+        ("Nowy PR manager feedback deadline", "Nowy pi-ar menedżer fidbek dedlajn"),
+        ("Kupił kryształy Swarovski.", "Kupił kryształy Słarawski."),
+        (
+            "Zrób download i feedback na deadline'u w weekend",
+            "Zrób dałnloud i fidbek na dedlajnu w łikend",
+        ),
+    ],
+)
+def test_polish_text_reads_names_acronyms_and_anglicisms(text: str, spoken: str) -> None:
+    assert speech_text(text, "pl") == spoken
 
 
 def test_regenerating_the_lexicon_is_reproducible() -> None:

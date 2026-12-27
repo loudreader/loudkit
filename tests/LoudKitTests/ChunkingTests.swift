@@ -195,7 +195,7 @@ final class ChunkingTests: XCTestCase {
     /// nothing, and it is the pin that moves when a *default* changes: the
     /// reference asserts the same value in `tests/test_chunking.py`.
     func testTheDefaultFingerprintMatchesTheReference() {
-        XCTAssertEqual(AlgorithmConfig().fingerprint(), "a894772425517885")
+        XCTAssertEqual(AlgorithmConfig().fingerprint(), "04b9c84a96a32d16")
     }
 
     /// The shipping list must be the one the reference ships, sorted.

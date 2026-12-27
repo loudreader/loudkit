@@ -52,8 +52,8 @@ if TYPE_CHECKING:  # pragma: no cover - annotations only
 def roster_names() -> tuple[str, ...]:
     """The canonical 28 voices, in the order the provenance file lists them.
 
-    Read rather than hard-coded, and checked for shape: 28 voices, ten English
-    voices and two for each of the other nine languages. Without the shape check
+    Read rather than hard-coded, and checked for shape: 64 voices, ten English
+    voices and six for each of the other nine languages. Without the shape check
     a truncated provenance
     file would quietly shrink what ``full-0.1`` requires, which is the same
     class of defect as the profile accepting one arbitrary voice.

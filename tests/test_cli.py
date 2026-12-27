@@ -2113,6 +2113,28 @@ class TestCloneCommand:
         assert code == 0
         assert seen["end_in_silence"] is (flag == [])
 
+    @pytest.mark.parametrize(
+        ("flags", "studio"),
+        [
+            ([], True),
+            (["--no-studio"], False),
+            (["--device", "onnx"], False),
+            (["--device", "onnx", "--studio"], True),
+        ],
+    )
+    def test_the_recording_is_cleaned_unless_told_or_on_a_graph_device(
+        self, recording, fake_ckpt, tmp_path, monkeypatch, flags, studio
+    ) -> None:
+        from loudkit import cli
+
+        seen: dict = {}
+        _fake_enroll(monkeypatch, seen)
+        monkeypatch.setattr(cli, "_require_clone_extras", lambda *_a, **_kw: None)
+        monkeypatch.chdir(tmp_path)
+        argv = ["clone", str(recording), "--checkpoint", str(fake_ckpt), "--name", "mine"]
+        assert cli.main([*argv, "--language", "en", *flags]) == 0
+        assert seen["studio"] is studio
+
     def test_the_profile_it_writes_reads_back(
         self, recording, fake_ckpt, tmp_path, monkeypatch
     ) -> None:
@@ -3166,6 +3188,9 @@ class TestDownloadCommand:
                 (package / "Data" / "model.mlmodel").write_bytes(b"m")
         client = _FakeHubClient(root)
         monkeypatch.setattr(hub_mod, "_hub", lambda: client)
+        monkeypatch.setattr(
+            hub_mod, "resolve_restorer", lambda: (root / "studio-model/e.pt", root)
+        )
         verified: list = []
         monkeypatch.setattr(
             hub_mod, "_verify_sha256sums", lambda r, *, repo=None: verified.append((r, repo))
@@ -3395,6 +3420,8 @@ class TestDownloadCommand:
         # Both files, not just the encoder: torch enrols from the pair.
         assert "enrollment" in out
         assert "loudr-1-enrollment.safetensors" in out
+        # `clone` cleans the recording by default, so preparing for it fetches that model.
+        assert "studio-model" in out
 
     @pytest.mark.parametrize("backend", ["onnx", "coreml"])
     def test_a_graph_backend_never_names_the_torch_encoder(
@@ -3408,6 +3435,7 @@ class TestDownloadCommand:
         assert rc == 0
         out = capsys.readouterr().out
         assert "ve.safetensors" not in out, out
+        assert "studio" not in out, out
         assert f"{backend} graphs" in out, out
 
     @pytest.mark.parametrize("backend", ["onnx", "coreml"])

@@ -93,7 +93,6 @@ def render(voices: list[dict]) -> str:
     # Ten is the number of languages the library can be asked to read, and the
     # number README, SUPPORTED, CHANGELOG and the model card state.
     language_count = len({v["language_id"] for v in voices})
-    english_count = sum(1 for v in voices if v["language_id"] == "en")
 
     out = [
         "# Voices",
@@ -109,15 +108,16 @@ def render(voices: list[dict]) -> str:
         "the seed.",
         "",
         "[Open the voice gallery](https://loudreader.github.io/loudkit/demo/) "
-        "and compare each generated sample with its enrollment reference.",
+        "and compare each generated sample with the cleaned recording behind it.",
         "",
         "Profiles ship under `voices/` in each Hugging Face model repository, "
         "versioned with the checkpoint.",
         "",
         "The reference SHA-256 identifies the original WAV used for enrollment. "
         "Those source WAVs are not redistributed in the model repository. "
-        "`reference.public_preview` names the Opus derivative that the gallery "
-        "plays; it is not the enrolled audio.",
+        "`reference.public_preview` names the recording the gallery plays: the "
+        "same clip after the studio clean-up, which is what the profile was "
+        "enrolled from, as Opus.",
         "",
         "Only English has been evaluated by ear. The other nine languages have "
         "no native-speaker review of their naturalness. Feedback from native "
@@ -145,8 +145,7 @@ def render(voices: list[dict]) -> str:
         'voice = engine.voice("henry")',
         "```",
         "",
-        f"The gallery plays the {english_count} English voices on the same story "
-        "in both models, with seed 7 and matched loudness.",
+        "The gallery plays a short, a medium and a long text in every voice.",
     ]
     out += [
         "",
