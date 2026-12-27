@@ -372,6 +372,10 @@ word, from the `word_acronyms` list of each language:
 The lists are per language because the facts differ by language: Polish reads `LOT`, the
 airline, as a word, and English spells it.
 
+**What is said another way.** `spoken_acronyms` maps an acronym to its spoken
+form where the letter names would be wrong: Polish says `IT` as *aj-ti*. The
+table is optional and only Polish has one.
+
 
 ### `spell_acronyms`
 
