@@ -1032,98 +1032,8 @@ site-search button[data-open-modal]:hover {
 }
 
 /* ------------------------------------------------------------------ *
- * Voice grid
+ * Play button (SamplePlayer); the gallery is in listening-room.css
  * ------------------------------------------------------------------ */
-
-.lk-voices {
-  margin-block: 1.75rem 2.5rem;
-}
-
-.lk-voices-heading {
-  margin: 0 0 0.5rem;
-  font-family: var(--lk-font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--sl-color-white);
-}
-
-.lk-voices-note {
-  margin: 0;
-  font-size: var(--sl-text-sm);
-  color: var(--sl-color-gray-3);
-}
-
-.lk-voice-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-block: 1.1rem 1.25rem;
-}
-
-.lk-voice-filter {
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--lk-border-soft);
-  background: var(--lk-surface);
-  color: var(--sl-color-gray-2);
-  font: inherit;
-  font-size: var(--sl-text-xs);
-  font-weight: 500;
-  line-height: 1.5;
-  cursor: pointer;
-  transition: border-color 0.18s ease, background-color 0.18s ease,
-    color 0.18s ease;
-}
-
-.lk-voice-filter span {
-  color: var(--sl-color-gray-3);
-}
-
-.lk-voice-filter:hover {
-  border-color: var(--sl-color-gray-4);
-}
-
-/* The selected filter is the one strong shape in this block, so it takes the
-   same ink pill the hero CTA uses. */
-.lk-voice-filter[aria-pressed='true'] {
-  background: var(--lk-ink);
-  border-color: var(--lk-ink);
-  color: var(--lk-on-ink);
-}
-
-.lk-voice-filter[aria-pressed='true'] span {
-  color: var(--lk-on-ink);
-  opacity: 0.65;
-}
-
-.lk-voice-grid {
-  display: grid;
-  gap: 0.6rem;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lk-voice {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--lk-border-soft);
-  border-radius: var(--lk-radius-sm);
-  background: var(--lk-surface);
-  transition: border-color 0.2s ease;
-}
-
-.lk-voice:hover {
-  border-color: var(--lk-border);
-}
-
-.lk-voice[hidden] {
-  display: none;
-}
 
 .lk-voice-play {
   flex: none;
@@ -1145,7 +1055,7 @@ site-search button[data-open-modal]:hover {
 }
 
 /* Play is a triangle drawn with a border; stop is a square. One element,
-   two shapes, no icon font and no inline SVG per card. */
+   two shapes, no icon font and no inline SVG. */
 .lk-voice-icon {
   width: 0;
   height: 0;
@@ -1170,42 +1080,7 @@ site-search button[data-open-modal]:hover {
   background: currentColor;
 }
 
-.lk-voice-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-
-
-.lk-voice-body strong {
-  font-family: var(--sl-font-mono);
-  font-size: var(--sl-text-sm);
-  font-weight: 600;
-  color: var(--sl-color-white);
-}
-
-.lk-voice-meta {
-  font-size: var(--sl-text-xs);
-  color: var(--sl-color-gray-3);
-}
-
-.lk-voice-meta i {
-  font-style: normal;
-  color: var(--sl-color-gray-4);
-  padding-inline: 0.2em;
-}
-
-.lk-voices-foot {
-  margin-block-start: 1rem;
-  font-size: var(--sl-text-xs);
-  color: var(--sl-color-gray-3);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .lk-voice,
-  .lk-voice-filter,
   .lk-voice-play {
     transition: none;
   }
@@ -1329,26 +1204,9 @@ site-search button[data-open-modal]:hover {
   max-width: 44rem;
 }
 
-/* Voice gallery: one set of filters and one shared audio player. */
-.lk-voice-tools { display:flex; flex-wrap:wrap; gap:1rem; align-items:end; margin:1rem 0; }
-.lk-voice-tools label { display:grid; gap:.3rem; font-size:.8rem; }
-.lk-voice-tools input, .lk-voice-tools select { font:inherit; color:var(--lk-ink); background:var(--lk-surface); border:1px solid var(--lk-border); border-radius:.4rem; padding:.55rem; }
-.lk-voice-count { font-size:.8rem; padding:.5rem 0; }
-.lk-voices .lk-voice { align-items:flex-start; }
-.lk-voice-description { font-size:.8rem; line-height:1.5; margin:.5rem 0; }
-.lk-voice-body details { font-size:.75rem; margin-top:.6rem; }
-.lk-voice-body summary { cursor:pointer; }
-.lk-voice-body details p { margin:.6rem 0; }
-.lk-voice-code { display:block; overflow-wrap:anywhere; white-space:normal; }
-.lk-voice-copy, .lk-voices .lk-voice-text-button { display:inline-block; width:auto; height:auto; padding:.35rem .5rem; margin:.3rem 0; font:inherit; font-size:.75rem; border:1px solid var(--lk-border); border-radius:.35rem; color:var(--lk-ink); background:var(--lk-surface); cursor:pointer; }
-.lk-voice-copy:focus-visible, .lk-voice-tools :focus-visible { outline:2px solid var(--sl-color-text-accent); outline-offset:3px; }
-
 header a.site-title {
   gap: calc(var(--sl-nav-gap) / 2);
 }
-
-.lk-voice-texts { margin:1rem 0; font-size:.85rem; }
-.lk-voice-texts summary { cursor:pointer; }
 
 /* --- Hero players -------------------------------------------------- */
 
@@ -1404,9 +1262,3 @@ header a.site-title {
   row-gap: 0.15rem;
 }
 
-/* The three demo lengths on a voice card: the shared play button as a pill. */
-.lk-voice-lengths { display:grid; grid-template-columns:repeat(3, auto); justify-content:start; gap:.3rem; margin-block:.35rem .1rem; }
-.lk-voices .lk-voice-length { display:inline-flex; align-items:center; justify-content:center; gap:.3rem; width:auto; height:auto; padding:.35rem .55rem; font:inherit; font-size:.72rem; white-space:nowrap; }
-.lk-voice-length .lk-voice-icon { border-block-width:.28rem; border-inline-start-width:.44rem; }
-.lk-voice-length.is-playing .lk-voice-icon { width:.5rem; height:.5rem; }
-.lk-voice-length time { opacity:.65; font-variant-numeric:tabular-nums; }

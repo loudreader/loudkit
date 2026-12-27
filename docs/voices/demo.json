@@ -99,32 +99,32 @@
  },
  "voices": [
   {
-   "name": "clara",
-   "title": "Clara",
+   "name": "joe",
+   "title": "Joe",
    "language": "English",
    "language_id": "en",
-   "presentation": "feminine",
+   "presentation": "masculine",
    "samples": {
     "short": {
-     "audio": "audio/clara-short.opus",
-     "seconds": 4.52,
+     "audio": "audio/joe-short.opus",
+     "seconds": 4.28,
      "seed": 7,
-     "gain_db": -1.1,
-     "sha256": "de1eaa1e5ad3a7750c8069e786cc269d1d4f7b573a8890fe689e376f1955ff73"
+     "gain_db": 0.2,
+     "sha256": "90c9a94648d65f48364b0e0da7fdbe7bfe85f300e352e29d42724c88c19a2098"
     },
     "mid": {
-     "audio": "audio/clara-mid.opus",
-     "seconds": 12.12,
+     "audio": "audio/joe-mid.opus",
+     "seconds": 11.84,
      "seed": 7,
-     "gain_db": 0.4,
-     "sha256": "fc68307cee746d949ce21e495a813c9c04505c1f11053b91fcaa8793c4cb5075"
+     "gain_db": -0.9,
+     "sha256": "9c63b19519c13ab7c234f72cbe888bd897e068a01250db2a31a9f562480be152"
     },
     "long": {
-     "audio": "audio/clara-long.opus",
-     "seconds": 37.76,
+     "audio": "audio/joe-long.opus",
+     "seconds": 34.0,
      "seed": 7,
-     "gain_db": -0.7,
-     "sha256": "e8f9909bda221798a1ead3e323f5eb9ec832d9a7d7af19d1ee6a2f2403108cce"
+     "gain_db": -0.6,
+     "sha256": "6780918b56d7845cef11fd30106ed876215f7498a42f7f9edddaf3515adf983a"
     }
    }
   },
@@ -159,6 +159,36 @@
    }
   },
   {
+   "name": "clara",
+   "title": "Clara",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/clara-short.opus",
+     "seconds": 4.52,
+     "seed": 7,
+     "gain_db": -1.1,
+     "sha256": "de1eaa1e5ad3a7750c8069e786cc269d1d4f7b573a8890fe689e376f1955ff73"
+    },
+    "mid": {
+     "audio": "audio/clara-mid.opus",
+     "seconds": 12.12,
+     "seed": 7,
+     "gain_db": 0.4,
+     "sha256": "fc68307cee746d949ce21e495a813c9c04505c1f11053b91fcaa8793c4cb5075"
+    },
+    "long": {
+     "audio": "audio/clara-long.opus",
+     "seconds": 37.76,
+     "seed": 7,
+     "gain_db": -0.7,
+     "sha256": "e8f9909bda221798a1ead3e323f5eb9ec832d9a7d7af19d1ee6a2f2403108cce"
+    }
+   }
+  },
+  {
    "name": "henry",
    "title": "Henry",
    "language": "English",
@@ -185,36 +215,6 @@
      "seed": 7,
      "gain_db": -1.0,
      "sha256": "7cfe0be9859108a41cbcf7d660c50aafafd5f3f25338159bab1457dc93e479f9"
-    }
-   }
-  },
-  {
-   "name": "joe",
-   "title": "Joe",
-   "language": "English",
-   "language_id": "en",
-   "presentation": "masculine",
-   "samples": {
-    "short": {
-     "audio": "audio/joe-short.opus",
-     "seconds": 4.28,
-     "seed": 7,
-     "gain_db": 0.2,
-     "sha256": "90c9a94648d65f48364b0e0da7fdbe7bfe85f300e352e29d42724c88c19a2098"
-    },
-    "mid": {
-     "audio": "audio/joe-mid.opus",
-     "seconds": 11.84,
-     "seed": 7,
-     "gain_db": -0.9,
-     "sha256": "9c63b19519c13ab7c234f72cbe888bd897e068a01250db2a31a9f562480be152"
-    },
-    "long": {
-     "audio": "audio/joe-long.opus",
-     "seconds": 34.0,
-     "seed": 7,
-     "gain_db": -0.6,
-     "sha256": "6780918b56d7845cef11fd30106ed876215f7498a42f7f9edddaf3515adf983a"
     }
    }
   },

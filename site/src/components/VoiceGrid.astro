@@ -1,10 +1,22 @@
 ---
+/*
+  The voice gallery: a wall of covers, and one player that takes on the cover
+  of the selected voice. Everything about a voice (its text, its line of code,
+  its source) is shown once, in the player.
+
+  A cover and a list row are the same button, laid out by the stylesheet. On a
+  narrow screen the player is a slim bar that opens to the full player.
+*/
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import '../styles/listening-room.css';
 import roster from '../../../docs/voices/roster/provenance.json';
 import comparisons from '../../../docs/voices/preview/catalog.json';
 import demo from '../../../docs/voices/demo.json';
+import { order, palette } from '../lib/voice-cover';
+import peaks from '../data/voice-peaks.json';
 
-interface Props { heading?: string; note?: string; sourcesBelow?: boolean }
-const { heading, note } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const languageOrder = ['en', 'es', 'fr', 'de', 'it', 'pl', 'pt', 'nl', 'sv', 'da'];
 // Paths in the roster are relative to docs/voices/roster/; its audio is served from /voices/.
@@ -14,104 +26,133 @@ const demoAudio = import.meta.env.PUBLIC_DEMO_AUDIO ?? 'https://huggingface.co/s
 const lengths = [['short', 'Short'], ['mid', 'Medium'], ['long', 'Long']] as const;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
 const profileUrl = (name: string) => `https://huggingface.co/loudreader/loudr-1/resolve/main/voices/${name}.safetensors`;
-const all = roster;
-const voices = all.map(v => {
-  const extra = comparisons.find(c => c.name === v.name);
-  const source = v.source;
+const hash = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
+// An outline is only drawn for the exact recording it was measured from.
+const outline = (peak: { sha: string; bars: string }, sha: string) => (sha.startsWith(peak.sha) ? peak.bars : '');
+
+const voices = roster.map((v) => {
+  const extra = comparisons.find((c) => c.name === v.name);
+  const samples = demo.voices.find((d) => d.name === v.name)!.samples;
+  const measured = peaks[v.name as keyof typeof peaks];
+  const preview = v.reference.public_preview;
   return {
     name: v.name,
+    cover: `${base}/demo/covers/${v.name}.svg`,
+    ...palette(v.name),
     title: extra?.display_name ?? v.name.charAt(0).toUpperCase() + v.name.slice(1),
-    language: v.language, languageId: v.language_id,
+    language: v.language,
+    languageId: v.language_id,
+    // Portuguese has two: the row says which, the group heading says Portuguese.
+    variant: v.language.match(/\((.+)\)/)?.[1] ?? '',
     presentation: v.gender === 'F' ? 'feminine' : 'masculine',
-    description: extra?.description ?? `${v.language} voice from ${source.name}.`,
-    samples: demo.voices.find(d => d.name === v.name)!.samples,
-    reference: rosterAudio(v.reference.public_preview),
+    description: extra?.description ?? '',
+    samples: Object.fromEntries(lengths.map(([id]) => [id, { src: demoAudio + samples[id].audio, seconds: samples[id].seconds, bars: outline(measured[id], samples[id].sha256) }])),
+    reference: { src: rosterAudio(preview), seconds: measured.source.seconds, bars: outline(measured.source, hash(path.resolve('../docs/voices/roster', preview))) },
     profile: profileUrl(v.name),
     use: `voice = engine.voice("${v.name}")`,
-    source,
+    source: { name: v.source.name, url: v.source.url, license: v.source.license },
   };
-}).sort((a, b) => {
-  const rank = (id: string) => languageOrder.includes(id) ? languageOrder.indexOf(id) : languageOrder.length;
-  return rank(a.languageId) - rank(b.languageId) || a.title.localeCompare(b.title);
-});
-const languages = [...new Map(voices.map(v => [v.languageId, v.languageId === 'pt' ? 'Portuguese' : v.language])).entries()];
+}).sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+const languages = languageOrder.map((id) => ({
+  id,
+  label: demo.languages.find((l) => l.id === id)!.name,
+  voices: voices.filter((v) => v.languageId === id),
+}));
+const first = voices[0];
+const colours = (v: { paper: string; ink: string; night: string; lit: string; unlit: string }) => `--paper:${v.paper};--ink:${v.ink};--night:${v.night};--lit:${v.lit};--unlit:${v.unlit}`;
+const data = JSON.stringify({ voices, texts: demo.texts }).replaceAll('<', '\\u003c');
 ---
-<div class="lk-voices not-content">
-  {heading && <h2 class="lk-voices-heading">{heading}</h2>}
-  {note && <p class="lk-voices-note">{note}</p>}
-  <div class="lk-voice-filters" role="group" aria-label="Filter voices by language">
-    <button type="button" class="lk-voice-filter" data-filter="all" aria-pressed="true">All <span>{voices.length}</span></button>
-    {languages.map(([id, label]) => <button type="button" class="lk-voice-filter" data-filter={id} aria-pressed="false">{label}</button>)}
-  </div>
-  <div class="lk-voice-tools">
-    <label>Find a voice <input type="search" class="lk-voice-search" placeholder="Name or language" /></label>
-    <label>Voice presentation <select class="lk-voice-presentation"><option value="all">All voices</option><option value="masculine">Masculine</option><option value="feminine">Feminine</option></select></label>
-    <span class="lk-voice-count" role="status">{voices.length} voices</span>
-  </div>
-  <details class="lk-voice-texts">
-    <summary>What the voices read</summary>
-    {demo.languages.map(l => (
-      <div data-text-lang={l.id} hidden={l.id !== 'en'}>
-        {lengths.map(([id, label]) => <p lang={l.id}><strong lang="en">{label}.</strong> {demo.texts[l.id as keyof typeof demo.texts][id]}</p>)}
+<p class="lk-room-docs not-content"><a href={`${base}/overview/`}>Documentation</a></p>
+<div class="lk-room not-content" data-room data-view="covers">
+  <section class="lk-player" aria-label="Player" data-player style={colours(first)}>
+    <div class="lk-stage">
+      <button type="button" class="lk-close" data-close aria-label="Close player"><i aria-hidden="true" /></button>
+      <h2 class="lk-stage-name" data-name>{first.title}</h2>
+      <p class="lk-stage-meta" data-meta>{first.language}, {first.presentation}. {first.description}</p>
+      <div class="lk-art"><img class="lk-drawing" src={first.cover} alt="" width="408" height="284" data-drawing /></div>
+
+      <div class="lk-stage-wave" data-wave>
+        <svg class="lk-wave" viewBox="0 0 96 100" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+        <svg class="lk-wave lk-wave-played" viewBox="0 0 96 100" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+        <input type="range" min="0" max="1000" value="0" step="10" aria-label="Position in the recording" data-seek />
       </div>
-    ))}
-  </details>
-  <ul class="lk-voice-grid">
-    {voices.map(v => (
-      <li class="lk-voice" data-lang={v.languageId} data-presentation={v.presentation} data-search={`${v.title} ${v.name} ${v.language}`.toLowerCase()}>
-        <div class="lk-voice-body">
-          <strong>{v.title}</strong>
-          <span class="lk-voice-meta">{v.language} · {v.presentation}</span>
-          <p class="lk-voice-description">{v.description}</p>
-          <div class="lk-voice-lengths">
-            {lengths.map(([id, label]) => <button type="button" class="lk-voice-play lk-voice-length" data-src={demoAudio + v.samples[id].audio} data-name={v.title} aria-label={`Play ${v.title}, ${label.toLowerCase()}`}><span class="lk-voice-icon" aria-hidden="true" />{label}<time>{clock(v.samples[id].seconds)}</time></button>)}
-          </div>
-          <details>
-            <summary>Use this voice · source</summary>
-            <p><code>{v.name}</code></p>
-            <p><a href={v.profile} download>Download {v.title} profile</a></p>
-            <code class="lk-voice-code">{v.use}</code>
-            <button type="button" class="lk-voice-copy" data-copy={v.use}>Copy Python line</button>
-            <p><a href={v.source.url}>{v.source.name}</a> · {v.source.license}</p>
-            <button type="button" class="lk-voice-play lk-voice-text-button" data-src={v.reference} data-name={`${v.title} reference`} aria-label={`Play the cleaned recording behind ${v.title}`}>Hear the cleaned recording</button>
-          </details>
-        </div>
-      </li>
-    ))}
-  </ul>
-  <p class="lk-voices-foot">Every voice reads a short, a medium and a long text with loudr-1, at matched loudness. Voice names are product aliases; presentation labels describe the selected sound, not verified donor gender. <a href={`${base}/voices/`}>Sources, licences and usage</a>.</p>
+      <p class="lk-stage-status" role="status" data-status></p>
+      <div class="lk-stage-clock">
+        <span data-elapsed>0:00</span>
+        <span data-duration>{clock(first.samples.short.seconds)}</span>
+      </div>
+
+      <button type="button" class="lk-room-step" data-step="-1" aria-label="Previous voice"><i aria-hidden="true" /></button>
+      <button type="button" class="lk-room-play" data-play aria-label={`Play ${first.title}`}><i aria-hidden="true" /></button>
+      <button type="button" class="lk-room-step" data-step="1" aria-label="Next voice"><i aria-hidden="true" /></button>
+      <div class="lk-room-lengths" role="group" aria-label="Length of the text">
+        {lengths.map(([id, label]) => <button type="button" data-length={id} aria-pressed={String(id === 'short')}>{label}</button>)}
+      </div>
+
+      <p class="lk-stage-text" data-text data-size="short" lang="en">{demo.texts.en.short}</p>
+      <button type="button" class="lk-open" data-open aria-expanded="false" aria-label={`Open player, ${first.title}`} />
+    </div>
+
+    <dl class="lk-facts">
+      <div>
+        <dt>Python</dt>
+        <dd class="lk-facts-code"><code data-use>{first.use}</code><button type="button" class="lk-room-button" data-copy>Copy</button></dd>
+      </div>
+      <div>
+        <dt>Profile</dt>
+        <dd><a href={first.profile} download data-profile>Download {first.title} profile</a></dd>
+      </div>
+      <div>
+        <dt>Source</dt>
+        <dd>
+          <a href={first.source.url} data-source>{first.source.name}</a>, licence <span data-licence>{first.source.license}</span><br />
+          <button type="button" class="lk-room-button" data-reference aria-pressed="false">Hear the cleaned recording</button>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="lk-browse">
+    <div class="lk-room-languages" role="group" aria-label="Filter voices by language">
+      <button type="button" data-filter="all" aria-pressed="true">All {voices.length}</button>
+      {languages.map((l) => <button type="button" data-filter={l.id} aria-pressed="false">{l.label}</button>)}
+    </div>
+    <div class="lk-room-tools">
+      <input type="search" placeholder="Find by name" aria-label="Find a voice by name or language" autocomplete="off" spellcheck="false" data-search-input />
+      <div class="lk-segment" role="group" aria-label="Voice presentation">
+        {[['all', 'Both'], ['feminine', 'Feminine'], ['masculine', 'Masculine']].map(([id, label]) => <button type="button" data-presentation-filter={id} aria-pressed={String(id === 'all')}>{label}</button>)}
+      </div>
+      <div class="lk-segment lk-views" role="group" aria-label="Show voices as">
+        {[['covers', 'Covers'], ['list', 'List']].map(([id, label]) => <button type="button" data-show={id} aria-pressed={String(id === 'covers')}>{label}</button>)}
+      </div>
+    </div>
+    <p class="lk-room-hint"><span role="status" data-count>{voices.length} voices</span><span class="lk-room-keys">Play one, then step with the arrow keys</span></p>
+    <p class="lk-room-empty" data-empty hidden>No voice matches. Clear the search, or show both presentations.</p>
+    <div class="lk-wall">
+      {languages.map((l) => (
+        <section data-group={l.id}>
+          <h3 data-group-name>{l.label}</h3>
+          <ul role="list">
+            {l.voices.map((v) => (
+              <li>
+                <button type="button" class="lk-row" style={colours(v)} data-voice={v.name} data-lang={v.languageId} data-presentation={v.presentation} data-search={`${v.title} ${v.name} ${v.language}`.toLowerCase()} tabindex={v === first ? 0 : -1} aria-current={v === first ? 'true' : undefined}>
+                  <i aria-hidden="true" />
+                  <strong>{v.title}</strong>
+                  <span class="lk-row-kind"><span class="lk-row-language">{l.label}{v.variant && ` (${v.variant})`}, </span><span class="lk-row-variant">{v.variant && `${v.variant}, `}</span>{v.presentation}</span>
+                  <img class="lk-drawing" src={v.cover} alt="" width="408" height="284" loading={order.indexOf(v.name) < 6 ? 'eager' : 'lazy'} decoding="async" />
+                  <span class="lk-row-wave" aria-hidden="true"><svg class="lk-wave" viewBox="0 0 48 100" preserveAspectRatio="none"><path /></svg></span>
+                  <span class="lk-row-time" data-row-time>{clock(v.samples.short.seconds)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+  <script type="application/json" data-voices set:html={data} />
 </div>
+<p class="lk-room-foot not-content">Every voice reads a short, a medium and a long text with loudr-1, at matched loudness. Voice names are product aliases; presentation labels describe the selected sound, not verified donor gender. The loudness of the cleaned recording shapes the lines of a cover; its colours are decoration. <a href={`${base}/voices/`}>Sources, licences and usage</a>.</p>
 <script>
-  import '../scripts/voice-player.ts';
-  function filterVoices(root: Element) {
-    const language = root.querySelector<HTMLButtonElement>('.lk-voice-filter[aria-pressed="true"]')?.dataset.filter ?? 'all';
-    const query = root.querySelector<HTMLInputElement>('.lk-voice-search')!.value.trim().toLowerCase();
-    const presentation = root.querySelector<HTMLSelectElement>('.lk-voice-presentation')!.value;
-    let visible = 0;
-    root.querySelectorAll<HTMLElement>('.lk-voice').forEach(card => {
-      card.hidden = (language !== 'all' && card.dataset.lang !== language) || (presentation !== 'all' && card.dataset.presentation !== presentation) || !card.dataset.search!.includes(query);
-      if (!card.hidden) visible++;
-    });
-    root.querySelector('.lk-voice-count')!.textContent = visible ? `${visible} ${visible === 1 ? 'voice' : 'voices'}` : 'No matching voices';
-  }
-  document.addEventListener('click', async event => {
-    const target = event.target as HTMLElement | null;
-    const button = target?.closest<HTMLButtonElement>('.lk-voice-filter');
-    if (button) {
-      const root = button.closest('.lk-voices')!;
-      root.querySelectorAll('.lk-voice-filter').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-      const lang = button.dataset.filter === 'all' ? 'en' : button.dataset.filter;
-      root.querySelectorAll<HTMLElement>('[data-text-lang]').forEach(d => { d.hidden = d.dataset.textLang !== lang; });
-      filterVoices(root);
-    }
-    const copy = target?.closest<HTMLButtonElement>('.lk-voice-copy');
-    if (copy) {
-      try { await navigator.clipboard.writeText(copy.dataset.copy!); copy.textContent = 'Copied'; }
-      catch { copy.textContent = 'Select and copy the line above'; }
-    }
-  });
-  document.addEventListener('input', event => {
-    const target = event.target as HTMLElement;
-    if (target.matches('.lk-voice-search, .lk-voice-presentation')) filterVoices(target.closest('.lk-voices')!);
-  });
+  import '../scripts/listening-room.ts';
 </script>
