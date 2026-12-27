@@ -9,7 +9,7 @@ PyTorch or ONNX Runtime.
 `Package.swift` is at the repository root.
 
 ```swift
-.package(url: "https://github.com/loudreader/loudkit", from: "0.1.3")
+.package(url: "https://github.com/loudreader/loudkit", from: "0.2.0")
 ```
 
 For an existing app, also add the `LoudKit` product to its target. For a new
@@ -24,7 +24,7 @@ let package = Package(
     name: "Hello",
     platforms: [.macOS(.v14)],
     dependencies: [
-        .package(url: "https://github.com/loudreader/loudkit", from: "0.1.3")
+        .package(url: "https://github.com/loudreader/loudkit", from: "0.2.0")
     ],
     targets: [
         .executableTarget(name: "Hello", dependencies: [
@@ -55,7 +55,7 @@ application's Caches directory on iOS. Set `LOUDKIT_CACHE` to use
 `$LOUDKIT_CACHE/loudreader--loudr-1` instead. The Go, Rust and JS ports use
 the same directory. Each downloaded file is checked against the release's
 `SHA256SUMS`. Later runs reuse the cache and fetch only the files that changed
-when the repo's `main` branch moves. `engine.voiceNames` lists the 28 voices.
+when the repo's `main` branch moves. `engine.voiceNames` lists the 64 voices.
 
 The examples on this page need loudkit 0.1.2. To run the example from a
 repository checkout, run `swift run Hello`.
@@ -69,7 +69,7 @@ accepts a local release directory.
 
 ```swift
 let dir = try await LoudKit.download(
-    repo: "loudreader/loudr-1", to: URL(fileURLWithPath: "loudr-1"), revision: "v0.1.3")
+    repo: "loudreader/loudr-1", to: URL(fileURLWithPath: "loudr-1"), revision: "v0.2.0")
 let engine = try Engine.load(bundle: dir)
 ```
 

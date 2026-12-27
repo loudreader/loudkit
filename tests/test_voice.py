@@ -275,7 +275,7 @@ class TestTheProfileCarriesItsOwnLanguage:
         repo = Path(__file__).resolve().parents[1]
         provenance = repo / "docs" / "voices" / "roster" / "provenance.json"
         voices = _json.loads(provenance.read_text(encoding="utf-8"))
-        assert len(voices) == 28, f"roster holds {len(voices)} voices, expected 28"
+        assert len(voices) == 64, f"roster holds {len(voices)} voices, expected 64"
 
         known_licences = {"CC0-1.0", "CC-BY-4.0"}
         incomplete = []

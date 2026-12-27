@@ -34,7 +34,7 @@ The first run downloads the model files into
 application's Caches directory on iOS. Set `LOUDKIT_CACHE` to use
 `$LOUDKIT_CACHE/loudreader--loudr-1` instead. The Go, Rust and JS ports use
 the same directory. Each downloaded file is checked against the release's
-`SHA256SUMS`. `engine.voiceNames` lists the 28 voices.
+`SHA256SUMS`. `engine.voiceNames` lists the 64 voices.
 
 The examples on this page need loudkit 0.1.1. To run the example from a
 repository checkout, run `swift run Hello`. `swift/Examples/Hello/main.swift`

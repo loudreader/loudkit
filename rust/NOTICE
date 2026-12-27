@@ -25,7 +25,7 @@ Chatterbox TTS
     the weights they load are derived from Chatterbox's.
 
     Voice profiles
-    The shipped voice profiles are twenty-eight enrollments across ten
+    The shipped voice profiles are sixty-four enrollments across ten
     languages, distributed under voices/ in the Hugging Face model
     repositories. They are enrolled from the recordings catalogued in
     `docs/voices/roster/provenance.json`, which records donor or speaker,

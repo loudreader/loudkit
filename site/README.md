@@ -85,15 +85,15 @@ but it appears in the sidebar only after you add it to `astro.config.mjs`.
 
 ## The voice gallery
 
-`src/components/VoiceGrid.astro` shows the 28 included voices on the Demo page,
+`src/components/VoiceGrid.astro` shows the 64 included voices on the Demo page,
 with language and presentation filters and a name search. It reads
-`docs/voices/roster/provenance.json` at build time and joins the comparison
-data from `docs/voices/preview/catalog.json` by voice name, so the site holds
-no copy of either. The Voices page lists sources and licences and links to the
+`docs/voices/roster/provenance.json` at build time and joins the display names
+and descriptions from `docs/voices/preview/catalog.json` by voice name, so the
+site holds no copy of either. The Voices page lists sources and licences and links to the
 Demo for playback.
 
-`catalog.json` adds matched loudr-1 and loudr-1-turbo samples for the ten
-English voices, and downloadable profile files for eight of them.
+`catalog.json` also records the samples and profiles that the 0.1 releases used
+for the ten English voices. The gallery does not play them.
 `tools/build_voices_md.py` generates `VOICES.md` from the roster.
 
 The sync step copies `docs/voices/roster/audio/` into `public/voices/` and

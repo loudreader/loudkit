@@ -4,7 +4,7 @@ Notable changes, in the format [Keep a Changelog](https://keepachangelog.com)
 describes. [docs/reference/COMPATIBILITY.md](docs/reference/COMPATIBILITY.md)
 defines versioning and what counts as a breaking change.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-27
 
 The base algorithm fingerprint moves from `4a2918bb653ce531` to
 `b4d1e0fe95e613d2`. The turbo fingerprint moves from `ccaeab4e92d9edc1` to
@@ -16,6 +16,15 @@ build that produced it.
 
 ### Changed
 
+- **New weights for loudr-1 and loudr-1-turbo.** Both generators and both
+  acoustic models were trained further on 423 speakers in ten languages. The
+  architecture, the size and the speed stay the same. On our panel of ten
+  languages the word error rate is 3.15% for loudr-1 and 3.48% for
+  loudr-1-turbo, and cloned voices follow the reference more closely. The same
+  text, voice and seed give a different reading than with the earlier weights.
+- **The catalogue grows from 28 to 64 voices**, ten in English and six in each
+  of the other nine languages. All profiles come from cleaned recordings.
+  The names of the earlier voices stay, but their profiles are new.
 - **`loudkit clone` and `lk.enroll` rebuild the recording as clean speech before
   enrolling it**, with the third-party Sidon model, so hum and room noise no
   longer end up in the voice. The same recording gives a different profile than

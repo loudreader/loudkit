@@ -1508,7 +1508,7 @@ def test_the_roster_is_28_voices_with_ten_english(
     """
     module = _builder()
     names = module.verify.roster_names()
-    assert len(names) == module.ROSTER_SIZE == 28
+    assert len(names) == module.ROSTER_SIZE == 64
     assert len(set(names)) == len(names)
 
     entries = json.loads(module.ROSTER_PATH.read_text(encoding="utf-8"))

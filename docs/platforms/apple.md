@@ -41,7 +41,7 @@ loudr-1/
   loudr-1.safetensors           # synthesis checkpoint, 747 MB
   manifest.json                 # human-readable mirror
   tokenizer.json
-  voices/                       # all 28 profiles, always fetched
+  voices/                       # all 64 profiles, always fetched
   coreml/
     export.json                 # export record: source checkpoint, tool versions
     flow_encoder.mlpackage      # fp32, CPU

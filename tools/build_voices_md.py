@@ -93,7 +93,6 @@ def render(voices: list[dict]) -> str:
     # Ten is the number of languages the library can be asked to read, and the
     # number README, SUPPORTED, CHANGELOG and the model card state.
     language_count = len({v["language_id"] for v in voices})
-    english_count = sum(1 for v in voices if v["language_id"] == "en")
 
     out = [
         "# Voices",
@@ -145,8 +144,7 @@ def render(voices: list[dict]) -> str:
         'voice = engine.voice("henry")',
         "```",
         "",
-        f"The gallery plays the {english_count} English voices on the same story "
-        "in both models, with seed 7 and matched loudness.",
+        "The gallery plays every voice with loudr-1 and seed 7.",
     ]
     out += [
         "",

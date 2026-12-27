@@ -26,7 +26,7 @@ language:
 
 # loudr-1-turbo
 
-**The faster of the two loudkit models, with the same 28 voices, ten languages
+**The faster of the two loudkit models, with the same 64 voices, ten languages
 and API as loudr-1.**
 
 loudr-1-turbo produces audio differently from
@@ -83,7 +83,7 @@ A voice profile enrolled with either model works with both models.
 
 ## Backends
 
-Version 0.1.1 supports both models in Python, Swift, Go, Rust and TypeScript.
+Version 0.2.0 supports both models in Python, Swift, Go, Rust and TypeScript.
 Python offers PyTorch, ONNX Runtime and CoreML; Swift uses its native token
 generator with CoreML rendering, and Go, Rust and TypeScript use ONNX Runtime.
 
@@ -98,7 +98,7 @@ Choose `--for torch` or `--for coreml` for another backend. Add
 profile does not require enrollment assets. Prepare the chosen set once to
 use it offline.
 
-Approximate decimal download sizes for 0.1.1, with the backend weights
+Approximate decimal download sizes for 0.2.0, with the backend weights
 included:
 
 | Model | Torch | Torch + cloning | ONNX | ONNX + cloning | CoreML | CoreML + cloning |
@@ -117,7 +117,7 @@ files come only with `--with-cloning`.
 | `loudr-1-enrollment.safetensors` and `ve.safetensors` | PyTorch enrollment |
 | `onnx/` | synthesis and enrollment through ONNX Runtime |
 | `coreml/` | synthesis and enrollment through CoreML |
-| `voices/` | 28 portable voice profiles |
+| `voices/` | 64 portable voice profiles |
 | `tokenizer.json` | text processing |
 | `samples/` | audio generated with this model |
 
@@ -127,7 +127,7 @@ checksums are in the bundle's `release.json` and `SHA256SUMS`.
 
 ## Listen
 
-These samples use this model and seed 7.
+Both samples were made with this model.
 
 **Joe**
 
@@ -137,9 +137,25 @@ These samples use this model and seed 7.
 
 <audio controls src="https://huggingface.co/loudreader/loudr-1-turbo/resolve/main/samples/kathleen.opus"></audio>
 
+## Measured quality
+
+Both models read 100 sentences in three voices in each of the ten languages,
+three times, and speech recognition scored the result. Similarity compares the
+speech with the reference recording by speaker embedding (higher is closer).
+
+| Model | Word error rate | Speaker similarity |
+|---|---:|---:|
+| loudr-1 | 3.15% | 0.746 |
+| loudr-1-turbo | 3.48% | 0.743 |
+| Chatterbox Multilingual, which they were distilled from | 4.06% | 0.768 |
+
+The recordings of 40 English volunteers were followed less closely than by
+Chatterbox Multilingual: similarity was 0.10 lower for loudr-1 and 0.08 lower
+for loudr-1-turbo. No listening test with people has been run.
+
 ## Voices and consent
 
-The 28 profiles are the same files loudr-1 ships: ten for English and two
+The 64 profiles are the same files loudr-1 ships: ten for English and six
 each for Spanish, French, German, Italian, Polish, Portuguese, Dutch, Swedish
 and Danish. They were built from recordings donated for speech technology or
 from CC0 and CC-BY speech corpora. No audio without a stated licence ships
@@ -151,8 +167,9 @@ records the source, licence and consent basis for every profile.
 
 loudr-1-turbo is derived from loudr-1, which is derived from
 [Chatterbox](https://github.com/resemble-ai/chatterbox), released by Resemble
-AI under the MIT licence. The token generator is a smaller model, distilled
-from loudr-1's token generator to emit two tokens per forward pass. The
+AI under the MIT licence. The token generator starts from twelve of the
+sixteen layers of loudr-1's generator and is trained to match Chatterbox
+while it emits two tokens per forward pass. The
 renderer is loudr-1's renderer, distilled to run in one step. The licence
 chain is the same as loudr-1's and is recorded in
 [NOTICE](https://huggingface.co/loudreader/loudr-1-turbo/blob/main/NOTICE).
@@ -194,8 +211,15 @@ system and must not be used for deceptive impersonation.
 
 ## Training data
 
-The original Chatterbox training data is controlled by Resemble AI and is not
-documented by this project. The shipped voice profiles use recordings made or
+Chatterbox Multilingual read all of the training text. The text came mostly
+from Project Gutenberg and Wikipedia. The first part of the training used eight
+voices. The second used 582,000 sentences in ten languages, in the voices of
+423 further readers from Multilingual LibriSpeech, LibriTTS-R and the NST
+corpora for Danish and Swedish. Only the readings that passed the checks were
+used for training.
+
+Resemble AI controls the training data of Chatterbox itself, and this project
+does not document it. The shipped voice profiles use recordings made or
 released for speech-technology use; their sources and licences are listed in
 the public roster.
 

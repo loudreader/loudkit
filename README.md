@@ -14,7 +14,7 @@
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/loudreader/loudkit/blob/main/notebooks/loudkit_quickstart.ipynb)
 [![loudkit MCP server score on Glama](https://glama.ai/mcp/servers/loudreader/loudkit/badges/score.svg)](https://glama.ai/mcp/servers/loudreader/loudkit)
 
-loudkit has 28 voices in ten languages, clones a voice from about ten seconds
+loudkit has 64 voices in ten languages, clones a voice from about ten seconds
 of audio, and has native SDKs for Python, Swift, Go, Rust and TypeScript. After
 the first model download it runs offline. It needs no account, sends no
 telemetry and has no usage fees.
@@ -35,7 +35,7 @@ pip install "loudkit[torch,audio,hub]"
 loudkit speak --voice joe "Hello from loudkit." --play
 ```
 
-The first run downloads the 747 MB model and the 28 voices. After that, it runs
+The first run downloads the 747 MB model and the 64 voices. After that, it runs
 offline. `speak` writes `out.wav` by default, and `--play` plays it with the
 system player. Use `-o hello.wav` to choose the file name. Other English voices
 work the same way, for example `--voice kathleen` or `--voice henry`. A voice
@@ -52,7 +52,7 @@ voice = engine.voice("joe")
 engine.synthesize("Hello from loudkit.", voice, seed=7).save("hello.wav")
 ```
 
-`engine.voices()` lists the 28 names. All 28 voices are in both model downloads
+`engine.voices()` lists the 64 names. All 64 voices are in both model downloads
 and load by name. `synthesize` splits long text into chunks and returns one
 waveform. `engine.stream(...)` yields the same audio chunk by chunk, so
 playback can start early.
@@ -63,10 +63,10 @@ next.
 ## Swift, Go, Rust and TypeScript
 
 Each port loads the model by name. The first call downloads and verifies it,
-and later calls run offline. The snippets need version 0.1.3 of each package.
+and later calls run offline. The snippets need version 0.2.0 of each package.
 
 **Swift** (CoreML, macOS 14 or iOS 17). Add
-`.package(url: "https://github.com/loudreader/loudkit", from: "0.1.3")` to
+`.package(url: "https://github.com/loudreader/loudkit", from: "0.2.0")` to
 `Package.swift`. [Guide](https://github.com/loudreader/loudkit/blob/main/docs/guides/10-swift.md).
 
 ```swift
@@ -77,7 +77,7 @@ let voice = try engine.voice(named: "joe")
 try engine.synthesize("Hello from loudkit.", voice: voice, seed: 7).saveWav("hello.wav")
 ```
 
-**Go** (ONNX Runtime). `go get github.com/loudreader/loudkit/go@v0.1.3`.
+**Go** (ONNX Runtime). `go get github.com/loudreader/loudkit/go@v0.2.0`.
 [Guide](https://github.com/loudreader/loudkit/blob/main/docs/guides/08-go.md).
 
 ```go
@@ -91,7 +91,7 @@ if err != nil { log.Fatal(err) }
 if err := res.SaveWav("hello.wav"); err != nil { log.Fatal(err) }
 ```
 
-**Rust** (ONNX Runtime). `cargo add loudkit@0.1.3`.
+**Rust** (ONNX Runtime). `cargo add loudkit@0.2.0`.
 [Guide](https://github.com/loudreader/loudkit/blob/main/docs/guides/09-rust.md).
 
 ```rust
@@ -103,7 +103,7 @@ let options = Options { seed: 7, ..Default::default() };
 engine.synthesize("Hello from loudkit.", &voice, &options)?.save_wav("hello.wav")?;
 ```
 
-**TypeScript** (ONNX Runtime, Node 20). `npm install loudkit@0.1.3`.
+**TypeScript** (ONNX Runtime, Node 20). `npm install loudkit@0.2.0`.
 [Guide](https://github.com/loudreader/loudkit/blob/main/docs/guides/07-js-ts.md).
 
 ```typescript
@@ -131,9 +131,9 @@ Select the model with the string you pass to `load`. See
 ## Voices
 
 [The voice gallery](https://loudreader.github.io/loudkit/demo/) plays all
-28 voices next to the recording each was enrolled from. The ten languages are
+64 voices next to the recording each was enrolled from. The ten languages are
 English, Spanish, French, German, Italian, Polish, Portuguese, Dutch, Swedish
-and Danish. English has ten voices, and each other language has two.
+and Danish. English has ten voices, and each other language has six.
 [VOICES.md](https://github.com/loudreader/loudkit/blob/main/VOICES.md) records
 the source, licence and consent basis of each voice. The voices come from
 recordings donated for speech technology, or from CC0 and CC-BY corpora.

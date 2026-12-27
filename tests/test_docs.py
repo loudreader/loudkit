@@ -324,7 +324,7 @@ def test_published_voice_profile_digests_match_the_roster() -> None:
         from .assets import skip_or_fail
 
         skip_or_fail("no voice profiles under LOUDKIT_ASSET_ROOT/voices")
-    assert len(profiles) == 28, f"expected 28 voice profiles, found {len(profiles)}"
+    assert len(profiles) == 64, f"expected 64 voice profiles, found {len(profiles)}"
 
     provenance = REPO / "docs" / "voices" / "roster" / "provenance.json"
     voices = _json.loads(provenance.read_text(encoding="utf-8"))
@@ -344,7 +344,7 @@ def test_public_docs_quote_the_measured_voice_profile_size() -> None:
         from .assets import skip_or_fail
 
         skip_or_fail("no voice profiles under LOUDKIT_ASSET_ROOT/voices")
-    assert len(profiles) == 28
+    assert len(profiles) == 64
     average = sum(path.stat().st_size for path in profiles) / len(profiles)
     assert 100_000 <= average <= 200_000
 

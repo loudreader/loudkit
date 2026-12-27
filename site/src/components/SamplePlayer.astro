@@ -1,5 +1,5 @@
 ---
-// The landing page and gallery share the same recorded sample metadata.
+// The landing page and the gallery play the same roster samples.
 import rosterJson from '../../../docs/voices/roster/provenance.json';
 import previewJson from '../../../docs/voices/preview/catalog.json';
 
@@ -23,13 +23,11 @@ const roster = rosterJson as Array<{
 }>;
 
 const preview = previewJson.find((v) => v.name === wanted);
-const entry = preview ?? roster.find((v) => v.name === wanted);
+const entry = roster.find((v) => v.name === wanted);
 if (!entry) throw new Error(`SamplePlayer: no voice named "${wanted}" in the roster`);
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const audio = preview
-  ? `${base}/voices/preview/${preview.sample.short.audio}`
-  : `${base}/voices/${roster.find((v) => v.name === wanted)!.sample.audio.split('/').pop()}`;
+const audio = `${base}/voices/${entry.sample.audio.split('/').pop()}`;
 const displayName = preview?.display_name ?? entry.name;
 // The roster's `gender` field is the perceived presentation of the voice; the
 // gallery shows the same words.
@@ -37,7 +35,7 @@ const presentation = entry.gender === 'F' ? 'feminine' : 'masculine';
 
 // "Alice's Adventures in Wonderland (Lewis Carroll) — public domain" is the
 // roster's shape. The page wants the title alone.
-const work = preview ? '' : roster.find((v) => v.name === wanted)!.sample.work.split(/\s*[(—]/)[0].trim();
+const work = entry.sample.work.split(/\s*[(—]/)[0].trim();
 ---
 
 <div class="lk-sample not-content">
@@ -55,7 +53,7 @@ const work = preview ? '' : roster.find((v) => v.name === wanted)!.sample.work.s
     <span class="lk-sample-meta">
       {entry.language} <i>&middot;</i> {presentation}
     </span>
-    {line && !preview && <p class="lk-sample-line">Reads a public-domain sentence from {work}.</p>}
+    {line && <p class="lk-sample-line">Reads a public-domain sentence from {work}.</p>}
   </div>
 </div>
 
