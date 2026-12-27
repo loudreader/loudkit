@@ -51,7 +51,9 @@ Chatterbox TTS
         Språkbanken, National Library of Norway:
         https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-17/
         https://huggingface.co/datasets/alexandrainst/nst-da
-        nils, selma (sv); soren, freja (da).
+        https://huggingface.co/datasets/KTH/nst
+        nils, selma, erik, anders, astrid, linnea (sv);
+        soren, freja, mikkel, rasmus, signe, mette (da).
 
     Kyutai tts-voices: CC-BY-4.0
         https://huggingface.co/kyutai/tts-voices
@@ -74,7 +76,11 @@ Chatterbox TTS
 
     Multilingual LibriSpeech: CC-BY-4.0
         https://huggingface.co/datasets/facebook/multilingual_librispeech
-        dante (it). LibriVox-derived; likewise credits the readers.
+        dante, matteo, lorenzo, giulia, silvia (it);
+        marek, tomasz, ewa, zofia (pl); javier, diego, elena, pilar (es);
+        antoine, julien, margot, elise (fr); lukas, stefan, jonas, anja (de);
+        beatriz, rafael, tiago, caio (pt); bram, sander, daan, joost (nl).
+        LibriVox-derived; likewise credits the readers.
 
 Voice encoder (`ve.safetensors`)
     The 5.7 MB utterance voice encoder that drives voice cloning is an export

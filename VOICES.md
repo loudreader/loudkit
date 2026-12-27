@@ -2,11 +2,11 @@
 
 loudkit ships 64 voices in 10 languages. Each profile is enrolled with loudkit's own pipeline from a recording made or released for speech-technology use: personal donations recorded for TTS, and CC0 or CC-BY corpora whose terms allow it. The table below names the source and licence of each voice. [docs/voices/roster/provenance.json](docs/voices/roster/provenance.json) records the rest: the donor, the consent basis, the reference construction, the SHA-256 of each profile, reference and sample, and the seed.
 
-[Open the voice gallery](https://loudreader.github.io/loudkit/demo/) and compare each generated sample with its enrollment reference.
+[Open the voice gallery](https://loudreader.github.io/loudkit/demo/) and compare each generated sample with the cleaned recording behind it.
 
 Profiles ship under `voices/` in each Hugging Face model repository, versioned with the checkpoint.
 
-The reference SHA-256 identifies the original WAV used for enrollment. Those source WAVs are not redistributed in the model repository. `reference.public_preview` names the Opus derivative that the gallery plays; it is not the enrolled audio.
+The reference SHA-256 identifies the original WAV used for enrollment. Those source WAVs are not redistributed in the model repository. `reference.public_preview` names the recording the gallery plays: the same clip after the studio clean-up, which is what the profile was enrolled from, as Opus.
 
 Only English has been evaluated by ear. The other nine languages have no native-speaker review of their naturalness. Feedback from native speakers is welcome.
 

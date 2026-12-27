@@ -73,7 +73,7 @@ const languages = [...new Map(voices.map(v => [v.languageId, v.languageId === 'p
             <code class="lk-voice-code">{v.use}</code>
             <button type="button" class="lk-voice-copy" data-copy={v.use}>Copy Python line</button>
             <p><a href={v.source.url}>{v.source.name}</a> · {v.source.license}</p>
-            <button type="button" class="lk-voice-play lk-voice-text-button" data-src={v.reference} data-name={`${v.title} reference`} aria-label={`Play enrollment reference for ${v.title}`}>Hear original recording</button>
+            <button type="button" class="lk-voice-play lk-voice-text-button" data-src={v.reference} data-name={`${v.title} reference`} aria-label={`Play the cleaned recording behind ${v.title}`}>Hear the cleaned recording</button>
           </details>
         </div>
       </li>

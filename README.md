@@ -29,6 +29,23 @@ engine. loudkit is licensed under Apache-2.0.
 [Paper](https://github.com/loudreader/loudkit/blob/main/paper/loudR.pdf) |
 [Documentation](https://loudreader.github.io/loudkit/)
 
+## New in 0.2.0
+
+- **New weights** for loudr-1 and loudr-1-turbo: fewer reading errors, and
+  cloned voices sound closer to the speaker. Size and speed stay the same.
+- **64 voices** instead of 28: ten in English, six in each other language.
+- **Studio clean-up when cloning.** Python removes hum and room noise from a
+  recording before it makes the voice.
+- **Better Polish**: names and acronyms such as AI, IT and PR read correctly.
+- A [demo page](https://loudreader.github.io/loudkit/demo/) with three
+  recordings per voice, and the
+  [paper](https://github.com/loudreader/loudkit/blob/main/paper/loudR.pdf).
+
+The same text, voice and seed sound different than in 0.1. To keep the earlier
+weights, load them with `revision="v0.1.3"`. The
+[changelog](https://github.com/loudreader/loudkit/blob/main/CHANGELOG.md) lists
+every change.
+
 ## Quickstart
 
 ```bash

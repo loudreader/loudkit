@@ -18,7 +18,8 @@
       "public_preview": "audio/refs/darkman.opus",
       "sha256": "d228db9d17b1ddb4ba450f16a6b8650bb0a8550521b78a914cb9e573cd24d576",
       "duration_s": 9.78,
-      "construction": "concatenated donation clips, 120 ms gaps"
+      "construction": "concatenated donation clips, 120 ms gaps",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/darkman.safetensors",
@@ -65,7 +66,8 @@
       "public_preview": "audio/refs/gosia.opus",
       "sha256": "02c1d09db8b097c66dd8705747a6ef138596f5f91c3213b1cd430ae75ca2279a",
       "duration_s": 10.86,
-      "construction": "concatenated long donation clips, 120 ms gaps"
+      "construction": "concatenated long donation clips, 120 ms gaps",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/gosia.safetensors",
@@ -112,7 +114,8 @@
       "public_preview": "audio/refs/joe.opus",
       "sha256": "591c8d6a5799a4266d029762dc0f671ac9f0455382aeef1e763ca206d6fdd164",
       "duration_s": 10.99,
-      "construction": "concatenated donation clips, 120 ms gaps"
+      "construction": "concatenated donation clips, 120 ms gaps",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/joe.safetensors",
@@ -159,7 +162,8 @@
       "public_preview": "audio/refs/kathleen.opus",
       "sha256": "f43a24359a333e1f723c5f10d7dc799ec5880abf2b5b9321a7d5f8c7064d6f73",
       "duration_s": 11.0,
-      "construction": "concatenated donation clips; prompt texts from the CMU ARCTIC prompt list (public-domain Gutenberg novels), recording is kathleen's own CC0 donation"
+      "construction": "concatenated donation clips; prompt texts from the CMU ARCTIC prompt list (public-domain Gutenberg novels), recording is kathleen's own CC0 donation",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/kathleen.safetensors",
@@ -206,7 +210,8 @@
       "public_preview": "audio/refs/thorsten.opus",
       "sha256": "37805d1136f727f7530e714b772c23224ae1c6f6931ea5b78399cf286694de3e",
       "duration_s": 6.37,
-      "construction": "single continuous clip"
+      "construction": "single continuous clip",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/thorsten.safetensors",
@@ -253,7 +258,8 @@
       "public_preview": "audio/refs/kerstin.opus",
       "sha256": "34d7c0db776bcda98e56bc130ced840debe0b12a73f4b03c556b30fc356db187",
       "duration_s": 9.79,
-      "construction": "single continuous clip"
+      "construction": "single continuous clip",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/kerstin.safetensors",
@@ -300,7 +306,8 @@
       "public_preview": "audio/refs/henri.opus",
       "sha256": "9185f21daf7bcbb9a53ea06b059438ea83b7315ef4f852d69d56afc562061fc0",
       "duration_s": 6.56,
-      "construction": "pre-cut enhanced 10 s reference"
+      "construction": "pre-cut enhanced 10 s reference",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/henri.safetensors",
@@ -347,7 +354,8 @@
       "public_preview": "audio/refs/colette.opus",
       "sha256": "324d657ffdc1d1651e9da4ad57258b1c54ee429b437f909ac29130e78cee21a9",
       "duration_s": 7.24,
-      "construction": "pre-cut enhanced 10 s reference"
+      "construction": "pre-cut enhanced 10 s reference",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/colette.safetensors",
@@ -394,7 +402,8 @@
       "public_preview": "audio/refs/pim.opus",
       "sha256": "b7428579a45f688ebf6602fd94e6a92dfe34b20cf34e7aae3c73fb73b2182d29",
       "duration_s": 11.0,
-      "construction": "concatenated donation clips, 120 ms gaps"
+      "construction": "concatenated donation clips, 120 ms gaps",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/pim.safetensors",
@@ -441,7 +450,8 @@
       "public_preview": "audio/refs/nathalie.opus",
       "sha256": "bc09a866b18264d555a35522e3319ff820914f59a8c3dd8687c01ee16203e5fd",
       "duration_s": 10.8,
-      "construction": "concatenated donation clips, 120 ms gaps"
+      "construction": "concatenated donation clips, 120 ms gaps",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/nathalie.safetensors",
@@ -488,7 +498,8 @@
       "public_preview": "audio/refs/dave.opus",
       "sha256": "9e30010eafeb37abb20a9976e17bfa3d313f779d5703bba9a536791916b162d6",
       "duration_s": 11.0,
-      "construction": "concatenated donation clips, 120 ms gaps"
+      "construction": "concatenated donation clips, 120 ms gaps",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/dave.safetensors",
@@ -535,7 +546,8 @@
       "public_preview": "audio/refs/carmen.opus",
       "sha256": "ec9a38e7c13420543a004c4db665af8fb1b66a952f18edeb98d0099a14f186e3",
       "duration_s": 14.37,
-      "construction": "single continuous clip"
+      "construction": "single continuous clip",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/carmen.safetensors",
@@ -582,7 +594,8 @@
       "public_preview": "audio/refs/dante.opus",
       "sha256": "df142e760a870aaf53d71e945fcafbdfb2c5bcf14676c4c8b90ded229b9a48fe",
       "duration_s": 14.0,
-      "construction": "single continuous clip"
+      "construction": "single continuous clip",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/dante.safetensors",
@@ -629,7 +642,8 @@
       "public_preview": "audio/refs/paola.opus",
       "sha256": "424e0cecda21fa34c5a05fb5f6bc029949f0485ac91e7fd45afc7645ff4cdbb9",
       "duration_s": 11.0,
-      "construction": "single continuous clip"
+      "construction": "single continuous clip",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/paola.safetensors",
@@ -676,7 +690,8 @@
       "public_preview": "audio/refs/tugao.opus",
       "sha256": "d6b40a71decdc9e9a560442f0c0e78f412b4d94365c9bddcb3e215ca4f452118",
       "duration_s": 9.78,
-      "construction": "concatenated donation clips, 120 ms gaps"
+      "construction": "concatenated donation clips, 120 ms gaps",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/tugao.safetensors",
@@ -723,7 +738,8 @@
       "public_preview": "audio/refs/ines.opus",
       "sha256": "59f2fde8e98c8183e995e2576128ac4bbb186c08f677c1ac6daf2cd359bba7f4",
       "duration_s": 10.44,
-      "construction": "single continuous clip"
+      "construction": "single continuous clip",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/ines.safetensors",
@@ -771,7 +787,8 @@
       "public_preview": "audio/refs/nils.opus",
       "sha256": "26680c82a976fe2d6f3202a97b50499274f1f0c36d329cbe6cdd6c3ebac1f0f0",
       "duration_s": 11.0,
-      "construction": "single continuous clip"
+      "construction": "single continuous clip",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/nils.safetensors",
@@ -818,7 +835,8 @@
       "public_preview": "audio/refs/selma.opus",
       "sha256": "775d4db5a95ac9fea95b1f9b8d6a5b1917a3aefd466e153962ad195d83ed51d0",
       "duration_s": 8.53,
-      "construction": "single continuous clip"
+      "construction": "single continuous clip",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/selma.safetensors",
@@ -865,7 +883,8 @@
       "public_preview": "audio/refs/soren.opus",
       "sha256": "a0d7510fa2de66b8bf656c5f2ff93ddf462878ce31799860ca242bcad64487fb",
       "duration_s": 7.38,
-      "construction": "single continuous clip, close mic"
+      "construction": "single continuous clip, close mic",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/soren.safetensors",
@@ -912,7 +931,8 @@
       "public_preview": "audio/refs/freja.opus",
       "sha256": "078baf737c9acc6f567dd87a8b3eca897becb0e83d9209279bf8314830d2678a",
       "duration_s": 8.78,
-      "construction": "single continuous clip, close mic"
+      "construction": "single continuous clip, close mic",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/freja.safetensors",
@@ -960,9 +980,10 @@
     "reference": {
       "source_filename": "oliver.wav",
       "published_in_model_repo": false,
-      "public_preview": "../preview/audio/oliver-reference.opus",
+      "public_preview": "audio/refs/oliver.opus",
       "sha256": "4bd75d0ef0ad3f4e82ac075eab2a132651d2463f83bec210edeeccaf69294886",
-      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence."
+      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence.",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/oliver.safetensors",
@@ -1010,9 +1031,10 @@
     "reference": {
       "source_filename": "henry.wav",
       "published_in_model_repo": false,
-      "public_preview": "../preview/audio/henry-reference.opus",
+      "public_preview": "audio/refs/henry.opus",
       "sha256": "328d1e3ad60a208df41b297401df2e2e9f12b15a75b3d24f3bc1f220b24d6eb5",
-      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence."
+      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence.",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/henry.safetensors",
@@ -1060,9 +1082,10 @@
     "reference": {
       "source_filename": "miles.wav",
       "published_in_model_repo": false,
-      "public_preview": "../preview/audio/miles-reference.opus",
+      "public_preview": "audio/refs/miles.opus",
       "sha256": "b768f4f59d9ad2ccd2c944ae4179240cfa7aebe1f38cdaacec52a3fb27e31541",
-      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence."
+      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence.",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/miles.safetensors",
@@ -1110,9 +1133,10 @@
     "reference": {
       "source_filename": "oscar.wav",
       "published_in_model_repo": false,
-      "public_preview": "../preview/audio/oscar-reference.opus",
+      "public_preview": "audio/refs/oscar.opus",
       "sha256": "560caaa6193190b021811e1b0d9dcfddd1b96f7d3f75c71c098823531c305213",
-      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence."
+      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence.",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/oscar.safetensors",
@@ -1160,9 +1184,10 @@
     "reference": {
       "source_filename": "clara.wav",
       "published_in_model_repo": false,
-      "public_preview": "../preview/audio/clara-reference.opus",
+      "public_preview": "audio/refs/clara.opus",
       "sha256": "3177c7f139851b85ab78886701bd957e07eb4fcb45a507c17310cbc977747d70",
-      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence."
+      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence.",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/clara.safetensors",
@@ -1210,9 +1235,10 @@
     "reference": {
       "source_filename": "emma.wav",
       "published_in_model_repo": false,
-      "public_preview": "../preview/audio/emma-reference.opus",
+      "public_preview": "audio/refs/emma.opus",
       "sha256": "0933f6959eaff9b81a06b99ba4b4388ff069d1813f159fb9a24a6fb73bf89afb",
-      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence."
+      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence.",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/emma.safetensors",
@@ -1260,9 +1286,10 @@
     "reference": {
       "source_filename": "lucy.wav",
       "published_in_model_repo": false,
-      "public_preview": "../preview/audio/lucy-reference.opus",
+      "public_preview": "audio/refs/lucy.opus",
       "sha256": "50184ec3a337a1aed0e3dd59a09eac77819694ca308f2a2a3facff6db9b10a59",
-      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence."
+      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence.",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/lucy.safetensors",
@@ -1310,9 +1337,10 @@
     "reference": {
       "source_filename": "sophie.wav",
       "published_in_model_repo": false,
-      "public_preview": "../preview/audio/sophie-reference.opus",
+      "public_preview": "audio/refs/sophie.opus",
       "sha256": "439585cc5c981882a87f1b32f95dbc2c1225d145a4cf861ca36483decbc4c2a8",
-      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence."
+      "construction": "Pinned source recording; prompt cut at a pause before ten seconds, followed by 0.4 s silence.",
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/sophie.safetensors",
@@ -1370,7 +1398,8 @@
           "split": "9_hours",
           "sha256": "fccb4aa4493d9ed4da1978235a3739c1a93fe895582e2f5bca3b29ee923e3cb6"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/marek.safetensors",
@@ -1429,7 +1458,8 @@
           "split": "1_hours",
           "sha256": "fdda729272497e6d5b08003d542aa086de7a65deceebe47aba5e7863ccebef4e"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/tomasz.safetensors",
@@ -1488,7 +1518,8 @@
           "split": "dev",
           "sha256": "ff1c2711231095380e63061405e2edf9f9de886d7a169e8e277d310b71e078cc"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/ewa.safetensors",
@@ -1547,7 +1578,8 @@
           "split": "1_hours",
           "sha256": "f8adbc7b630b8c2e6d809b133647555907fb6796691290a508bbfa150343d2bf"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/zofia.safetensors",
@@ -1606,7 +1638,8 @@
           "split": "dev",
           "sha256": "fb6231a03cc1c7211856febbe5d62995f431183046ec780009c8c902aa032eb9"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/javier.safetensors",
@@ -1665,7 +1698,8 @@
           "split": "9_hours",
           "sha256": "fa8f0007aa93ce9208149f1da23b77568ccbd93a32b879af06b196590e81ab85"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/diego.safetensors",
@@ -1724,7 +1758,8 @@
           "split": "dev",
           "sha256": "feb9ad576b8fda4bc1b959e0436a8f5d18393104c38714c748b5bfda2f0f1cb4"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/elena.safetensors",
@@ -1783,7 +1818,8 @@
           "split": "train",
           "sha256": "ffb47cfdd20a2f282684c45ab68fa16b3b535533fe80fc710f13a038a2a7a69a"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/pilar.safetensors",
@@ -1842,7 +1878,8 @@
           "split": "test",
           "sha256": "fc8f9ce996342614d44a00a1b69276ea2961088426f8882eb88cd67c066998af"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/antoine.safetensors",
@@ -1901,7 +1938,8 @@
           "split": "9_hours",
           "sha256": "fcdc9bad74f6dc0adea39ed3ad6eb87219fa191f36eafa84bbec8c0977f93b83"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/julien.safetensors",
@@ -1960,7 +1998,8 @@
           "split": "train",
           "sha256": "c8134174f47b34e91dbf62703afbf9fabd6b840715d9d62caf3ef9e18cde8f3d"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/margot.safetensors",
@@ -2019,7 +2058,8 @@
           "split": "1_hours",
           "sha256": "fde844e28fc6a9c26f399e286aef58fdd8dc8b6c461221738c889faa81a6d2b8"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/elise.safetensors",
@@ -2078,7 +2118,8 @@
           "split": "test",
           "sha256": "fdc917e8449f4264a01b1fb6e0f0a236d6a8016e9200ce80ff36241b8356d4e3"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/lukas.safetensors",
@@ -2137,7 +2178,8 @@
           "split": "9_hours",
           "sha256": "fe745796964f17c680c7c99105bffee7ceb76dc8696ca1230301ad413da22dcd"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/stefan.safetensors",
@@ -2196,7 +2238,8 @@
           "split": "9_hours",
           "sha256": "f5d83c9156f55d2b4ea05fe2189c3a4bb0d052a61998fad721e092f3dd0c1449"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/jonas.safetensors",
@@ -2255,7 +2298,8 @@
           "split": "test",
           "sha256": "fe1c25c0362b3f684f3e8e0a6fe47c8a6e670fbeed7ea446cece17b0b79901a9"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/anja.safetensors",
@@ -2314,7 +2358,8 @@
           "split": "train",
           "sha256": "ff63ec153124d461e8c1feaf5476889b37ce544d08fffcb54accfb059a82c2bc"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/matteo.safetensors",
@@ -2373,7 +2418,8 @@
           "split": "9_hours",
           "sha256": "fac6c533afafcaf8b117a53d1685099b24be0e246f7fcf8aecea47f5c17dfe8e"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/lorenzo.safetensors",
@@ -2432,7 +2478,8 @@
           "split": "9_hours",
           "sha256": "fc91c3cd31bb57aa528b1ef2cfbc31b495729c19bd2bd8bec7bac6c6d407d20b"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/giulia.safetensors",
@@ -2491,7 +2538,8 @@
           "split": "test",
           "sha256": "fdf52a12909392616045e2cdd7332d312f93df1a2397ce7f7de0111e2f70a57f"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/silvia.safetensors",
@@ -2550,7 +2598,8 @@
           "split": "9_hours",
           "sha256": "f7a120794a10a135bb7ef76088904018a23fdd07de8b6b6226d6b55dd8bd0361"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/rafael.safetensors",
@@ -2610,7 +2659,8 @@
           "split": "train",
           "sha256": "a0fd170ad0d6b3f1eb03e93fc7172ad52d1ea57301e02268b5c184b3e0efad2f"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/tiago.safetensors",
@@ -2670,7 +2720,8 @@
           "split": "1_hours",
           "sha256": "f7ca0170b599fb7a764b7419e92c4d3fb444e7987860ead2497b16a1b44d1e7f"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/beatriz.safetensors",
@@ -2730,7 +2781,8 @@
           "split": "9_hours",
           "sha256": "f1b6b09e83b042d31c99e444b614fed4241f319d5195ef3f03b4db8626358274"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/caio.safetensors",
@@ -2790,7 +2842,8 @@
           "split": "1_hours",
           "sha256": "f58116e4270d7212d1e4a3fc72308e1b621d7e9d65139e51b1b85b7a1db7f69f"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/bram.safetensors",
@@ -2849,7 +2902,8 @@
           "split": "1_hours",
           "sha256": "fcf0f7212c9cf638ca0ec6b7819129fea5ab9006ba8bf560830e22772b027316"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/sander.safetensors",
@@ -2908,7 +2962,8 @@
           "split": "test",
           "sha256": "ffd0fb3c5f733db43d4fa2cb5f7744aa0a537cff312b94e537c4bfa4646bb19e"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/daan.safetensors",
@@ -2967,7 +3022,8 @@
           "split": "dev",
           "sha256": "ffe2cfe5c9059d5342450f637db8caae15fb8945e4f0d64964e1d59580f596cd"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/joost.safetensors",
@@ -3023,7 +3079,8 @@
           "shard": "KTH/nst/train/data-00084-of-00101.arrow",
           "sha256": "dfb280315e0796bb42b9e76550ed123c8918472ac6050b3a734198e3df00d158"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/erik.safetensors",
@@ -3079,7 +3136,8 @@
           "shard": "KTH/nst/train/data-00054-of-00101.arrow",
           "sha256": "f4898d880d855e9aaacecdabb681e6ae3be020530427405396386e53be8983b4"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/anders.safetensors",
@@ -3136,7 +3194,8 @@
           "shard": "KTH/nst/train/data-00054-of-00101.arrow",
           "sha256": "fd126454b905f8442345def3a348a21565ee3426301de195157e1cf563868d50"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/astrid.safetensors",
@@ -3192,7 +3251,8 @@
           "shard": "KTH/nst/train/data-00034-of-00101.arrow",
           "sha256": "d989f5a855bb5d5263873224a3f68e0bd82bf885d62c3444f28b3113c2a3d05e"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/linnea.safetensors",
@@ -3248,7 +3308,8 @@
           "shard": "alexandrainst/nst-da/data/train-00038-of-00111-3ab7573e0b7802bd.parquet",
           "sha256": "eee65e986c7af6f3566947509c0eb1c917ed07813b9a3078ba70323687d53e6d"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/mikkel.safetensors",
@@ -3304,7 +3365,8 @@
           "shard": "alexandrainst/nst-da/data/train-00038-of-00111-3ab7573e0b7802bd.parquet",
           "sha256": "93022bbef0afbf793186c1cb469230ebf75f69c43e15e8eed982ec610378c7b5"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/rasmus.safetensors",
@@ -3360,7 +3422,8 @@
           "shard": "alexandrainst/nst-da/data/train-00005-of-00111-603e2829cce85f51.parquet",
           "sha256": "fd9849688cc0e14311ea8ed5f6b0e63de29dfc5e70f4bf6f2bdc14e894f8cb93"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/signe.safetensors",
@@ -3416,7 +3479,8 @@
           "shard": "alexandrainst/nst-da/data/train-00060-of-00111-16f280166a62d2aa.parquet",
           "sha256": "ed27ff7ba358f8947037bef596724b85382375d2b1441d42c88a8d4bb20cd66d"
         }
-      ]
+      ],
+      "public_preview_is": "the clip after studio cleaning"
     },
     "profile": {
       "hf_path": "voices/mette.safetensors",
