@@ -129,96 +129,6 @@
    }
   },
   {
-   "name": "emma",
-   "title": "Emma",
-   "language": "English",
-   "language_id": "en",
-   "presentation": "feminine",
-   "samples": {
-    "short": {
-     "audio": "audio/emma-short.opus",
-     "seconds": 4.72,
-     "seed": 7,
-     "gain_db": -1.4,
-     "sha256": "3c459ab20ff537a3be3611ac6cec1022319be0d4f96c473b44d55b2555147796"
-    },
-    "mid": {
-     "audio": "audio/emma-mid.opus",
-     "seconds": 12.6,
-     "seed": 7,
-     "gain_db": -1.0,
-     "sha256": "6f4a62850ce3828d767edda35c07ed9b6cab705335fca673fa38ca17f1935c8c"
-    },
-    "long": {
-     "audio": "audio/emma-long.opus",
-     "seconds": 41.32,
-     "seed": 7,
-     "gain_db": -0.8,
-     "sha256": "fbfcc319840b29458d336fedf47e5069f858c14aed2d2871bd1f23257bd77844"
-    }
-   }
-  },
-  {
-   "name": "clara",
-   "title": "Clara",
-   "language": "English",
-   "language_id": "en",
-   "presentation": "feminine",
-   "samples": {
-    "short": {
-     "audio": "audio/clara-short.opus",
-     "seconds": 4.52,
-     "seed": 7,
-     "gain_db": -1.1,
-     "sha256": "de1eaa1e5ad3a7750c8069e786cc269d1d4f7b573a8890fe689e376f1955ff73"
-    },
-    "mid": {
-     "audio": "audio/clara-mid.opus",
-     "seconds": 12.12,
-     "seed": 7,
-     "gain_db": 0.4,
-     "sha256": "fc68307cee746d949ce21e495a813c9c04505c1f11053b91fcaa8793c4cb5075"
-    },
-    "long": {
-     "audio": "audio/clara-long.opus",
-     "seconds": 37.76,
-     "seed": 7,
-     "gain_db": -0.7,
-     "sha256": "e8f9909bda221798a1ead3e323f5eb9ec832d9a7d7af19d1ee6a2f2403108cce"
-    }
-   }
-  },
-  {
-   "name": "henry",
-   "title": "Henry",
-   "language": "English",
-   "language_id": "en",
-   "presentation": "masculine",
-   "samples": {
-    "short": {
-     "audio": "audio/henry-short.opus",
-     "seconds": 4.4,
-     "seed": 7,
-     "gain_db": -0.8,
-     "sha256": "7181db128f3a4926268a9330163e957608a7c97464cfea1772cea5e796a1cad1"
-    },
-    "mid": {
-     "audio": "audio/henry-mid.opus",
-     "seconds": 11.96,
-     "seed": 7,
-     "gain_db": -0.4,
-     "sha256": "323bc5aa60cd8c6b1cce6dee65be70e5cdd199a8efbeb0378753be11b43ad4f3"
-    },
-    "long": {
-     "audio": "audio/henry-long.opus",
-     "seconds": 38.88,
-     "seed": 7,
-     "gain_db": -1.0,
-     "sha256": "7cfe0be9859108a41cbcf7d660c50aafafd5f3f25338159bab1457dc93e479f9"
-    }
-   }
-  },
-  {
    "name": "kathleen",
    "title": "Kathleen",
    "language": "English",
@@ -275,6 +185,96 @@
      "seed": 7,
      "gain_db": -0.1,
      "sha256": "d41bbe3e8cda9d51d432ea05342da5392acce6c8002b9918b8604ab140354fba"
+    }
+   }
+  },
+  {
+   "name": "clara",
+   "title": "Clara",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/clara-short.opus",
+     "seconds": 4.52,
+     "seed": 7,
+     "gain_db": -1.1,
+     "sha256": "de1eaa1e5ad3a7750c8069e786cc269d1d4f7b573a8890fe689e376f1955ff73"
+    },
+    "mid": {
+     "audio": "audio/clara-mid.opus",
+     "seconds": 12.12,
+     "seed": 7,
+     "gain_db": 0.4,
+     "sha256": "fc68307cee746d949ce21e495a813c9c04505c1f11053b91fcaa8793c4cb5075"
+    },
+    "long": {
+     "audio": "audio/clara-long.opus",
+     "seconds": 37.76,
+     "seed": 7,
+     "gain_db": -0.7,
+     "sha256": "e8f9909bda221798a1ead3e323f5eb9ec832d9a7d7af19d1ee6a2f2403108cce"
+    }
+   }
+  },
+  {
+   "name": "emma",
+   "title": "Emma",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/emma-short.opus",
+     "seconds": 4.72,
+     "seed": 7,
+     "gain_db": -1.4,
+     "sha256": "3c459ab20ff537a3be3611ac6cec1022319be0d4f96c473b44d55b2555147796"
+    },
+    "mid": {
+     "audio": "audio/emma-mid.opus",
+     "seconds": 12.6,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "6f4a62850ce3828d767edda35c07ed9b6cab705335fca673fa38ca17f1935c8c"
+    },
+    "long": {
+     "audio": "audio/emma-long.opus",
+     "seconds": 41.32,
+     "seed": 7,
+     "gain_db": -0.8,
+     "sha256": "fbfcc319840b29458d336fedf47e5069f858c14aed2d2871bd1f23257bd77844"
+    }
+   }
+  },
+  {
+   "name": "henry",
+   "title": "Henry",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/henry-short.opus",
+     "seconds": 4.4,
+     "seed": 7,
+     "gain_db": -0.8,
+     "sha256": "7181db128f3a4926268a9330163e957608a7c97464cfea1772cea5e796a1cad1"
+    },
+    "mid": {
+     "audio": "audio/henry-mid.opus",
+     "seconds": 11.96,
+     "seed": 7,
+     "gain_db": -0.4,
+     "sha256": "323bc5aa60cd8c6b1cce6dee65be70e5cdd199a8efbeb0378753be11b43ad4f3"
+    },
+    "long": {
+     "audio": "audio/henry-long.opus",
+     "seconds": 38.88,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "7cfe0be9859108a41cbcf7d660c50aafafd5f3f25338159bab1457dc93e479f9"
     }
    }
   },

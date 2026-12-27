@@ -16,6 +16,7 @@ import comparisons from '../../../docs/voices/preview/catalog.json';
 import demo from '../../../docs/voices/demo.json';
 import { order, palette } from '../lib/voice-cover';
 import peaks from '../data/voice-peaks.json';
+import timbre from '../data/voice-timbre.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const languageOrder = ['en', 'es', 'fr', 'de', 'it', 'pl', 'pt', 'nl', 'sv', 'da'];
@@ -45,7 +46,7 @@ const voices = roster.map((v) => {
     // Portuguese has two: the row says which, the group heading says Portuguese.
     variant: v.language.match(/\((.+)\)/)?.[1] ?? '',
     presentation: v.gender === 'F' ? 'feminine' : 'masculine',
-    description: extra?.description ?? '',
+    timbre: timbre[v.name as keyof typeof timbre],
     samples: Object.fromEntries(lengths.map(([id]) => [id, { src: demoAudio + samples[id].audio, seconds: samples[id].seconds, bars: outline(measured[id], samples[id].sha256) }])),
     reference: { src: rosterAudio(preview), seconds: measured.source.seconds, bars: outline(measured.source, hash(path.resolve('../docs/voices/roster', preview))) },
     profile: profileUrl(v.name),
@@ -68,7 +69,7 @@ const data = JSON.stringify({ voices, texts: demo.texts }).replaceAll('<', '\\u0
     <div class="lk-stage">
       <button type="button" class="lk-close" data-close aria-label="Close player"><i aria-hidden="true" /></button>
       <h2 class="lk-stage-name" data-name>{first.title}</h2>
-      <p class="lk-stage-meta" data-meta>{first.language}, {first.presentation}. {first.description}</p>
+      <p class="lk-stage-meta" data-meta>{first.timbre}. {first.language}, {first.presentation}.</p>
       <div class="lk-art"><img class="lk-drawing" src={first.cover} alt="" width="408" height="284" data-drawing /></div>
 
       <div class="lk-stage-wave" data-wave>
@@ -118,7 +119,7 @@ const data = JSON.stringify({ voices, texts: demo.texts }).replaceAll('<', '\\u0
       {languages.map((l) => <button type="button" data-filter={l.id} aria-pressed="false">{l.label}</button>)}
     </div>
     <div class="lk-room-tools">
-      <input type="search" placeholder="Find by name" aria-label="Find a voice by name or language" autocomplete="off" spellcheck="false" data-search-input />
+      <input type="search" placeholder="Name or sound, like warm" aria-label="Find a voice by name, sound or language" autocomplete="off" spellcheck="false" data-search-input />
       <div class="lk-segment" role="group" aria-label="Voice presentation">
         {[['all', 'Both'], ['feminine', 'Feminine'], ['masculine', 'Masculine']].map(([id, label]) => <button type="button" data-presentation-filter={id} aria-pressed={String(id === 'all')}>{label}</button>)}
       </div>
@@ -135,9 +136,10 @@ const data = JSON.stringify({ voices, texts: demo.texts }).replaceAll('<', '\\u0
           <ul role="list">
             {l.voices.map((v) => (
               <li>
-                <button type="button" class="lk-row" style={colours(v)} data-voice={v.name} data-lang={v.languageId} data-presentation={v.presentation} data-search={`${v.title} ${v.name} ${v.language}`.toLowerCase()} tabindex={v === first ? 0 : -1} aria-current={v === first ? 'true' : undefined}>
+                <button type="button" class="lk-row" style={colours(v)} data-voice={v.name} data-lang={v.languageId} data-presentation={v.presentation} data-search={`${v.title} ${v.name} ${v.language} ${v.timbre}`.toLowerCase()} tabindex={v === first ? 0 : -1} aria-current={v === first ? 'true' : undefined}>
                   <i aria-hidden="true" />
                   <strong>{v.title}</strong>
+                  <span class="lk-row-timbre">{v.timbre}</span>
                   <span class="lk-row-kind"><span class="lk-row-language">{l.label}{v.variant && ` (${v.variant})`}, </span><span class="lk-row-variant">{v.variant && `${v.variant}, `}</span>{v.presentation}</span>
                   <img class="lk-drawing" src={v.cover} alt="" width="408" height="284" loading={order.indexOf(v.name) < 6 ? 'eager' : 'lazy'} decoding="async" />
                   <span class="lk-row-wave" aria-hidden="true"><svg class="lk-wave" viewBox="0 0 48 100" preserveAspectRatio="none"><path /></svg></span>
@@ -152,7 +154,7 @@ const data = JSON.stringify({ voices, texts: demo.texts }).replaceAll('<', '\\u0
   </div>
   <script type="application/json" data-voices set:html={data} />
 </div>
-<p class="lk-room-foot not-content">Every voice reads a short, a medium and a long text with loudr-1, at matched loudness. Voice names are product aliases; presentation labels describe the selected sound, not verified donor gender. The loudness of the cleaned recording shapes the lines of a cover; its colours are decoration. <a href={`${base}/voices/`}>Sources, licences and usage</a>.</p>
+<p class="lk-room-foot not-content">Every voice reads a short, a medium and a long text with loudr-1, at matched loudness. Voice names are product aliases; the words for a voice describe how it sounds in these recordings, and feminine or masculine is not verified donor gender. The loudness of the cleaned recording shapes the lines of a cover; its colours are decoration. <a href={`${base}/voices/`}>Sources, licences and usage</a>.</p>
 <script>
   import '../scripts/listening-room.ts';
 </script>
