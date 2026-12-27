@@ -92,6 +92,11 @@ and descriptions from `docs/voices/preview/catalog.json` by voice name, so the
 site holds no copy of either. The Voices page lists sources and licences and links to the
 Demo for playback.
 
+The play buttons use `docs/voices/demo.json`: a short, a medium and a long
+recording per voice, with the text of each. The audio is hosted in the Hugging
+Face Space `loudreader/voices`, which plays the same recordings. Set
+`PUBLIC_DEMO_AUDIO` to another base URL to build against a local copy.
+
 `catalog.json` also records the samples and profiles that the 0.1 releases used
 for the ten English voices. The gallery does not play them.
 `tools/build_voices_md.py` generates `VOICES.md` from the roster.

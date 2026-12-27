@@ -1,0 +1,2022 @@
+{
+ "model": "loudr-1",
+ "checkpoint_sha256": "9ec32aa1664e64b538d73324f70e2475fb67f4bcc0955ec3116e0b8b7c9a74de",
+ "algorithm_fingerprint": "b4d1e0fe95e613d2",
+ "backend": "torch",
+ "languages": [
+  {
+   "id": "en",
+   "name": "English"
+  },
+  {
+   "id": "es",
+   "name": "Spanish"
+  },
+  {
+   "id": "fr",
+   "name": "French"
+  },
+  {
+   "id": "de",
+   "name": "German"
+  },
+  {
+   "id": "it",
+   "name": "Italian"
+  },
+  {
+   "id": "pl",
+   "name": "Polish"
+  },
+  {
+   "id": "pt",
+   "name": "Portuguese"
+  },
+  {
+   "id": "nl",
+   "name": "Dutch"
+  },
+  {
+   "id": "sv",
+   "name": "Swedish"
+  },
+  {
+   "id": "da",
+   "name": "Danish"
+  }
+ ],
+ "texts": {
+  "en": {
+   "short": "Good morning. The coffee is ready, and the day is all yours.",
+   "mid": "Our cat has a simple plan for every day. First she sleeps on the sofa. Then she sleeps on the chair. And in the evening, when everyone sits down to work, she sleeps on the keyboard.",
+   "long": "On Saturday, Mia decided to bake a cake without a recipe. How hard could it be? She used six eggs, a lot of butter, and far too much confidence. After ten minutes, the kitchen smelled wonderful. After twenty, the cake began to lean to one side, like a small, tired tower. Her brother looked at it for a long time. “Is it supposed to do that?” he asked. “Of course,” said Mia. “It is a modern cake.” They ate it on the balcony, straight from the tin, while the sun went down behind the roofs. It was crooked, a little burnt at the edges, and the best cake of the whole summer."
+  },
+  "pl": {
+   "short": "Dzień dobry. Kawa już gotowa, a cały dzień należy do ciebie.",
+   "mid": "Nasza kotka ma prosty plan na każdy dzień. Najpierw śpi na kanapie. Potem śpi na krześle. A wieczorem, kiedy wszyscy siadają do pracy, śpi na klawiaturze.",
+   "long": "W sobotę Maja postanowiła upiec ciasto bez przepisu. Przecież to nie może być trudne. Wzięła sześć jajek, dużo masła i o wiele za dużo pewności siebie. Po dziesięciu minutach w kuchni pachniało cudownie. Po dwudziestu ciasto zaczęło przechylać się na bok, jak mała, zmęczona wieża. Brat patrzył na nie bardzo długo. „Czy ono ma tak wyglądać?”, zapytał. „Oczywiście”, powiedziała Maja. „To jest nowoczesne ciasto”. Zjedli je na balkonie, prosto z blachy, kiedy słońce chowało się za dachami. Było krzywe, trochę przypalone na brzegach i najlepsze w całe lato."
+  },
+  "de": {
+   "short": "Guten Morgen. Der Kaffee ist fertig, und der Tag gehört ganz dir.",
+   "mid": "Unsere Katze hat jeden Tag einen einfachen Plan. Zuerst schläft sie auf dem Sofa. Dann schläft sie auf dem Stuhl. Und am Abend, wenn sich alle an die Arbeit setzen, schläft sie auf der Tastatur.",
+   "long": "Am Samstag wollte Mia einen Kuchen ohne Rezept backen. Wie schwer kann das schon sein? Sie nahm sechs Eier, viel Butter und viel zu viel Selbstvertrauen. Nach zehn Minuten duftete die Küche wunderbar. Nach zwanzig Minuten neigte sich der Kuchen zur Seite, wie ein kleiner, müder Turm. Ihr Bruder sah ihn lange an. „Soll der so aussehen?“, fragte er. „Natürlich“, sagte Mia. „Das ist ein moderner Kuchen.“ Sie aßen ihn auf dem Balkon, direkt aus der Form, während die Sonne hinter den Dächern verschwand. Er war schief, am Rand ein wenig verbrannt und der beste Kuchen des ganzen Sommers."
+  },
+  "fr": {
+   "short": "Bonjour. Le café est prêt, et la journée est à toi.",
+   "mid": "Notre chatte a un plan très simple pour chaque journée. D'abord, elle dort sur le canapé. Ensuite, elle dort sur la chaise. Et le soir, quand tout le monde se met au travail, elle dort sur le clavier.",
+   "long": "Samedi, Mia a décidé de faire un gâteau sans recette. Ce ne devait pas être si difficile. Elle a pris six œufs, beaucoup de beurre et beaucoup trop de confiance. Au bout de dix minutes, la cuisine sentait merveilleusement bon. Au bout de vingt minutes, le gâteau a commencé à pencher, comme une petite tour fatiguée. Son frère l'a regardé longtemps. « C'est normal, ça ? » a-t-il demandé. « Bien sûr », a répondu Mia. « C'est un gâteau moderne. » Ils l'ont mangé sur le balcon, directement dans le moule, pendant que le soleil se couchait derrière les toits. Il était de travers, un peu brûlé sur les bords, et c'était le meilleur gâteau de tout l'été."
+  },
+  "es": {
+   "short": "Buenos días. El café está listo y el día es todo tuyo.",
+   "mid": "Nuestra gata tiene un plan muy sencillo para cada día. Primero duerme en el sofá. Después duerme en la silla. Y por la noche, cuando todos se sientan a trabajar, duerme sobre el teclado.",
+   "long": "El sábado, Mía decidió hacer un pastel sin receta. ¿Qué tan difícil podía ser? Usó seis huevos, mucha mantequilla y demasiada confianza. A los diez minutos, la cocina olía de maravilla. A los veinte, el pastel empezó a inclinarse hacia un lado, como una torre pequeña y cansada. Su hermano lo miró durante un buen rato. «¿Tiene que quedar así?», preguntó. «Claro», dijo Mía. «Es un pastel moderno». Se lo comieron en el balcón, directamente del molde, mientras el sol se escondía detrás de los tejados. Estaba torcido, un poco quemado por los bordes, y fue el mejor pastel de todo el verano."
+  },
+  "it": {
+   "short": "Buongiorno. Il caffè è pronto e la giornata è tutta tua.",
+   "mid": "La nostra gatta ha un piano molto semplice per ogni giornata. Prima dorme sul divano. Poi dorme sulla sedia. E la sera, quando tutti si mettono a lavorare, dorme sulla tastiera.",
+   "long": "Sabato Mia ha deciso di fare una torta senza ricetta. Quanto poteva essere difficile? Ha usato sei uova, molto burro e decisamente troppa sicurezza. Dopo dieci minuti la cucina aveva un profumo meraviglioso. Dopo venti, la torta ha cominciato a pendere da un lato, come una piccola torre stanca. Suo fratello l'ha guardata a lungo. «Deve essere così?», ha chiesto. «Certo», ha risposto Mia. «È una torta moderna». L'hanno mangiata sul balcone, direttamente dalla teglia, mentre il sole scendeva dietro i tetti. Era storta, un po' bruciata sui bordi, ed era la torta più buona di tutta l'estate."
+  },
+  "pt": {
+   "short": "Bom dia. O café está pronto, e o dia é todo seu.",
+   "mid": "A nossa gata tem um plano muito simples para cada dia. Primeiro, dorme no sofá. Depois, dorme na cadeira. E à noite, quando todos se sentam para trabalhar, dorme em cima do teclado.",
+   "long": "No sábado, a Mia decidiu fazer um bolo sem receita. Não podia ser assim tão difícil. Usou seis ovos, muita manteiga e confiança a mais. Depois de dez minutos, a cozinha cheirava muito bem. Depois de vinte, o bolo começou a inclinar-se para um lado, como uma torre pequena e cansada. O irmão olhou para ele durante muito tempo. “É mesmo para ficar assim?”, perguntou. “Claro”, disse a Mia. “É um bolo moderno.” Comeram o bolo na varanda, diretamente da forma, enquanto o sol se escondia atrás dos telhados. Estava torto, um pouco queimado nas bordas, e foi o melhor bolo de todo o verão."
+  },
+  "nl": {
+   "short": "Goedemorgen. De koffie is klaar, en de dag is helemaal van jou.",
+   "mid": "Onze kat heeft elke dag een eenvoudig plan. Eerst slaapt ze op de bank. Daarna slaapt ze op de stoel. En 's avonds, als iedereen aan het werk gaat, slaapt ze op het toetsenbord.",
+   "long": "Op zaterdag besloot Mia een taart te bakken zonder recept. Hoe moeilijk kon het zijn? Ze gebruikte zes eieren, veel boter en veel te veel zelfvertrouwen. Na tien minuten rook de keuken heerlijk. Na twintig minuten begon de taart naar één kant te hellen, als een kleine, vermoeide toren. Haar broer keek er lang naar. “Hoort dat zo?”, vroeg hij. “Natuurlijk”, zei Mia. “Het is een moderne taart.” Ze aten hem op het balkon, zo uit de vorm, terwijl de zon achter de daken verdween. Hij was scheef, een beetje aangebrand aan de randen, en de lekkerste taart van de hele zomer."
+  },
+  "sv": {
+   "short": "God morgon. Kaffet är klart, och hela dagen är din.",
+   "mid": "Vår katt har en enkel plan för varje dag. Först sover hon i soffan. Sedan sover hon på stolen. Och på kvällen, när alla sätter sig för att arbeta, sover hon på tangentbordet.",
+   "long": "På lördagen bestämde sig Mia för att baka en kaka utan recept. Hur svårt kunde det vara? Hon tog sex ägg, mycket smör och alldeles för mycket självförtroende. Efter tio minuter luktade det underbart i köket. Efter tjugo började kakan luta åt ena sidan, som ett litet, trött torn. Hennes bror tittade på den länge. ”Ska den se ut så där?” frågade han. ”Självklart”, sa Mia. ”Det är en modern kaka.” De åt den på balkongen, direkt ur formen, medan solen gick ner bakom taken. Den var sned, lite bränd i kanterna, och den godaste kakan på hela sommaren."
+  },
+  "da": {
+   "short": "Godmorgen. Kaffen er klar, og hele dagen er din.",
+   "mid": "Vores kat har en enkel plan for hver dag. Først sover hun på sofaen. Så sover hun på stolen. Og om aftenen, når alle sætter sig for at arbejde, sover hun på tastaturet.",
+   "long": "Om lørdagen besluttede Mia at bage en kage uden opskrift. Hvor svært kunne det være? Hun brugte seks æg, meget smør og alt for meget selvtillid. Efter ti minutter duftede der vidunderligt i køkkenet. Efter tyve begyndte kagen at hælde til den ene side, som et lille, træt tårn. Hendes bror kiggede længe på den. “Skal den se sådan ud?” spurgte han. “Selvfølgelig,” sagde Mia. “Det er en moderne kage.” De spiste den på altanen, direkte fra formen, mens solen gik ned bag tagene. Den var skæv, lidt brændt i kanterne, og den bedste kage hele sommeren."
+  }
+ },
+ "voices": [
+  {
+   "name": "clara",
+   "title": "Clara",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/clara-short.opus",
+     "seconds": 4.52,
+     "seed": 7,
+     "gain_db": -1.1,
+     "sha256": "de1eaa1e5ad3a7750c8069e786cc269d1d4f7b573a8890fe689e376f1955ff73"
+    },
+    "mid": {
+     "audio": "audio/clara-mid.opus",
+     "seconds": 12.12,
+     "seed": 7,
+     "gain_db": 0.4,
+     "sha256": "fc68307cee746d949ce21e495a813c9c04505c1f11053b91fcaa8793c4cb5075"
+    },
+    "long": {
+     "audio": "audio/clara-long.opus",
+     "seconds": 37.76,
+     "seed": 7,
+     "gain_db": -0.7,
+     "sha256": "e8f9909bda221798a1ead3e323f5eb9ec832d9a7d7af19d1ee6a2f2403108cce"
+    }
+   }
+  },
+  {
+   "name": "emma",
+   "title": "Emma",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/emma-short.opus",
+     "seconds": 4.72,
+     "seed": 7,
+     "gain_db": -1.4,
+     "sha256": "3c459ab20ff537a3be3611ac6cec1022319be0d4f96c473b44d55b2555147796"
+    },
+    "mid": {
+     "audio": "audio/emma-mid.opus",
+     "seconds": 12.6,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "6f4a62850ce3828d767edda35c07ed9b6cab705335fca673fa38ca17f1935c8c"
+    },
+    "long": {
+     "audio": "audio/emma-long.opus",
+     "seconds": 41.32,
+     "seed": 7,
+     "gain_db": -0.8,
+     "sha256": "fbfcc319840b29458d336fedf47e5069f858c14aed2d2871bd1f23257bd77844"
+    }
+   }
+  },
+  {
+   "name": "henry",
+   "title": "Henry",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/henry-short.opus",
+     "seconds": 4.4,
+     "seed": 7,
+     "gain_db": -0.8,
+     "sha256": "7181db128f3a4926268a9330163e957608a7c97464cfea1772cea5e796a1cad1"
+    },
+    "mid": {
+     "audio": "audio/henry-mid.opus",
+     "seconds": 11.96,
+     "seed": 7,
+     "gain_db": -0.4,
+     "sha256": "323bc5aa60cd8c6b1cce6dee65be70e5cdd199a8efbeb0378753be11b43ad4f3"
+    },
+    "long": {
+     "audio": "audio/henry-long.opus",
+     "seconds": 38.88,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "7cfe0be9859108a41cbcf7d660c50aafafd5f3f25338159bab1457dc93e479f9"
+    }
+   }
+  },
+  {
+   "name": "joe",
+   "title": "Joe",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/joe-short.opus",
+     "seconds": 4.28,
+     "seed": 7,
+     "gain_db": 0.2,
+     "sha256": "90c9a94648d65f48364b0e0da7fdbe7bfe85f300e352e29d42724c88c19a2098"
+    },
+    "mid": {
+     "audio": "audio/joe-mid.opus",
+     "seconds": 11.84,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "9c63b19519c13ab7c234f72cbe888bd897e068a01250db2a31a9f562480be152"
+    },
+    "long": {
+     "audio": "audio/joe-long.opus",
+     "seconds": 34.0,
+     "seed": 7,
+     "gain_db": -0.6,
+     "sha256": "6780918b56d7845cef11fd30106ed876215f7498a42f7f9edddaf3515adf983a"
+    }
+   }
+  },
+  {
+   "name": "kathleen",
+   "title": "Kathleen",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/kathleen-short.opus",
+     "seconds": 4.04,
+     "seed": 7,
+     "gain_db": 1.0,
+     "sha256": "4847196c66f07a5e2ed69bd89b0536e94509b22a9ac4ebf87a3650a6ea8125c3"
+    },
+    "mid": {
+     "audio": "audio/kathleen-mid.opus",
+     "seconds": 12.08,
+     "seed": 7,
+     "gain_db": 1.5,
+     "sha256": "7703057f442ce29a3c2ffa1d34561b33c26c83255dc9d8ab5b956f9d5b4a484c"
+    },
+    "long": {
+     "audio": "audio/kathleen-long.opus",
+     "seconds": 35.0,
+     "seed": 7,
+     "gain_db": 0.4,
+     "sha256": "be8a1d0ba0bef299cb74a43e1042c594b8a25fce9922105b4efe6d9e193e1b43"
+    }
+   }
+  },
+  {
+   "name": "lucy",
+   "title": "Lucy",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/lucy-short.opus",
+     "seconds": 3.68,
+     "seed": 7,
+     "gain_db": 0.7,
+     "sha256": "6e4c07e23fabe6ea98432d79fb1d4139e2d248b6fd62a204c5d1b3497dbb595a"
+    },
+    "mid": {
+     "audio": "audio/lucy-mid.opus",
+     "seconds": 10.4,
+     "seed": 7,
+     "gain_db": -0.7,
+     "sha256": "b6fec3551d5f358e80ed846a8d26312492ee6e0f1892129ddde1bbe3d225f99e"
+    },
+    "long": {
+     "audio": "audio/lucy-long.opus",
+     "seconds": 32.32,
+     "seed": 7,
+     "gain_db": -0.1,
+     "sha256": "d41bbe3e8cda9d51d432ea05342da5392acce6c8002b9918b8604ab140354fba"
+    }
+   }
+  },
+  {
+   "name": "miles",
+   "title": "Miles",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/miles-short.opus",
+     "seconds": 4.16,
+     "seed": 7,
+     "gain_db": 0.8,
+     "sha256": "63ebb4d39c14e1884d54a2c2ecb09fc8d2c828b2fae774240e7649d38ceb8b95"
+    },
+    "mid": {
+     "audio": "audio/miles-mid.opus",
+     "seconds": 12.08,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "e8dd90642510d078339a0c501c77c73003f5cfd1b83a2029390ddec2f78009db"
+    },
+    "long": {
+     "audio": "audio/miles-long.opus",
+     "seconds": 37.08,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "03757010ae1b4da9d208ca22d0d6afc99c5fafc35ec24d626158ffaff926972f"
+    }
+   }
+  },
+  {
+   "name": "oliver",
+   "title": "Oliver",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/oliver-short.opus",
+     "seconds": 5.32,
+     "seed": 7,
+     "gain_db": -0.1,
+     "sha256": "2b77d146faff344556507b2cdf8b83f70263d854b3d9b73993ff73e8ca3260c9"
+    },
+    "mid": {
+     "audio": "audio/oliver-mid.opus",
+     "seconds": 13.88,
+     "seed": 7,
+     "gain_db": 1.1,
+     "sha256": "03fd852edc2e3c2a14a67b8210b19b4b9b374fe0b7fab957942d8101fea84070"
+    },
+    "long": {
+     "audio": "audio/oliver-long.opus",
+     "seconds": 42.04,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "46b2166eb7420e34c998984de2767d898b4c68e53a43f5d26c5d29e44c9eda59"
+    }
+   }
+  },
+  {
+   "name": "oscar",
+   "title": "Oscar",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/oscar-short.opus",
+     "seconds": 5.0,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "3ee41be198c67d6681256584d70a37205412d7cc29e9d572a9882a735739f9c7"
+    },
+    "mid": {
+     "audio": "audio/oscar-mid.opus",
+     "seconds": 12.16,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "b795f636b7a1d3ea6232b6432dcad86b13357b352a39d7edc354e7d219a3b81f"
+    },
+    "long": {
+     "audio": "audio/oscar-long.opus",
+     "seconds": 41.72,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "19d1df3a7d4bb1547fa83bb213f5f233c31b9d507e855d2b24eaa7f315ebb278"
+    }
+   }
+  },
+  {
+   "name": "sophie",
+   "title": "Sophie",
+   "language": "English",
+   "language_id": "en",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/sophie-short.opus",
+     "seconds": 3.68,
+     "seed": 7,
+     "gain_db": -0.6,
+     "sha256": "b938e49f26de290d6890dbc531567f08822856c29dc7af507652e2ac10c7acce"
+    },
+    "mid": {
+     "audio": "audio/sophie-mid.opus",
+     "seconds": 10.64,
+     "seed": 7,
+     "gain_db": 0.2,
+     "sha256": "b603ae44c6e12ea1ecde5176f81d353bd1dc0bde18b473f28c8b6793a0f963c5"
+    },
+    "long": {
+     "audio": "audio/sophie-long.opus",
+     "seconds": 35.2,
+     "seed": 7,
+     "gain_db": -0.1,
+     "sha256": "669c311137334e9f2df9a25cd114c62cf8fa60caed4f79e49fa0ce8e5906c3f2"
+    }
+   }
+  },
+  {
+   "name": "carmen",
+   "title": "Carmen",
+   "language": "Spanish",
+   "language_id": "es",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/carmen-short.opus",
+     "seconds": 5.0,
+     "seed": 7,
+     "gain_db": -0.8,
+     "sha256": "6ffc16ac4f77499968366b3024e5a7a2817277e47e3cd142202552d7b0bebfee"
+    },
+    "mid": {
+     "audio": "audio/carmen-mid.opus",
+     "seconds": 12.36,
+     "seed": 7,
+     "gain_db": -0.5,
+     "sha256": "1e58b53c4e6e68e7f8ec6e84041fdd62348ce1136271345c06ec895303325e67"
+    },
+    "long": {
+     "audio": "audio/carmen-long.opus",
+     "seconds": 40.12,
+     "seed": 7,
+     "gain_db": -1.1,
+     "sha256": "33ff89ccd05b6011b7614724db4efd7aa5182c36bb9a465b64831a693ae1199a"
+    }
+   }
+  },
+  {
+   "name": "dave",
+   "title": "Dave",
+   "language": "Spanish",
+   "language_id": "es",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/dave-short.opus",
+     "seconds": 5.12,
+     "seed": 7,
+     "gain_db": -0.2,
+     "sha256": "83b209c785ce564797dab06bf9e5d9225d1e07c5d8b0931765c3c305313d16c0"
+    },
+    "mid": {
+     "audio": "audio/dave-mid.opus",
+     "seconds": 12.32,
+     "seed": 7,
+     "gain_db": -0.7,
+     "sha256": "b615c320db260817b17b796947363a5115e6453fecdc78c5b2e1a519807044cb"
+    },
+    "long": {
+     "audio": "audio/dave-long.opus",
+     "seconds": 38.8,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "21fbe06ca306506f3f0b4341f3839ab6d08fc4b3aa37210354051b7943207d65"
+    }
+   }
+  },
+  {
+   "name": "diego",
+   "title": "Diego",
+   "language": "Spanish",
+   "language_id": "es",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/diego-short.opus",
+     "seconds": 4.88,
+     "seed": 7,
+     "gain_db": -0.7,
+     "sha256": "b220064cd8bb4a6e3d4bbc86f2396b650026b05fb85f1066ad51b82559c52d62"
+    },
+    "mid": {
+     "audio": "audio/diego-mid.opus",
+     "seconds": 13.2,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "84f16a56be9196e8a678d68731dd5dabd204ad064366511d958a38e5a7f18bbe"
+    },
+    "long": {
+     "audio": "audio/diego-long.opus",
+     "seconds": 41.04,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "ed765e854c67fbc5f9f5ec78222a9f716b93d5047affc1b8621b6354e337cb9a"
+    }
+   }
+  },
+  {
+   "name": "elena",
+   "title": "Elena",
+   "language": "Spanish",
+   "language_id": "es",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/elena-short.opus",
+     "seconds": 4.84,
+     "seed": 7,
+     "gain_db": 0.5,
+     "sha256": "bec9a45ec44c7592a738f309b0d6991eafef1701d21affc5bc48334cf09b908c"
+    },
+    "mid": {
+     "audio": "audio/elena-mid.opus",
+     "seconds": 12.12,
+     "seed": 7,
+     "gain_db": -0.6,
+     "sha256": "a32146d2fdaf39dca1d852c49031764968b7270d052e1f884189d4ab61eea09e"
+    },
+    "long": {
+     "audio": "audio/elena-long.opus",
+     "seconds": 37.68,
+     "seed": 7,
+     "gain_db": -0.4,
+     "sha256": "ff5d5a48a1caa8fff54907a87cd4514c1706174b8f2b63f02e261e1120bfa643"
+    }
+   }
+  },
+  {
+   "name": "javier",
+   "title": "Javier",
+   "language": "Spanish",
+   "language_id": "es",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/javier-short.opus",
+     "seconds": 4.84,
+     "seed": 7,
+     "gain_db": 0.8,
+     "sha256": "fc103c649078171e2ee6e582af8f864ee64c8102f17128e218e8b59c43fe6377"
+    },
+    "mid": {
+     "audio": "audio/javier-mid.opus",
+     "seconds": 12.08,
+     "seed": 7,
+     "gain_db": 1.2,
+     "sha256": "42dd80bc02ec7664ea314fe79ab4b42d0b0e6e9a6b0eaada3fc7d61b2401d5c8"
+    },
+    "long": {
+     "audio": "audio/javier-long.opus",
+     "seconds": 42.64,
+     "seed": 7,
+     "gain_db": -0.8,
+     "sha256": "43f56b7a790d5dbf1602a73379d8c0f7a9c3ab8c5a74fd0fd947280c77c24020"
+    }
+   }
+  },
+  {
+   "name": "pilar",
+   "title": "Pilar",
+   "language": "Spanish",
+   "language_id": "es",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/pilar-short.opus",
+     "seconds": 4.84,
+     "seed": 7,
+     "gain_db": 0.1,
+     "sha256": "25522bfc784137be9bc8dd410a07c376ec0e33831de999415232df49f13685aa"
+    },
+    "mid": {
+     "audio": "audio/pilar-mid.opus",
+     "seconds": 13.32,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "566872b43aba70d51d11c1644b20c9f88d275e8a8bc7ba53f67824bd0aeb45f2"
+    },
+    "long": {
+     "audio": "audio/pilar-long.opus",
+     "seconds": 41.12,
+     "seed": 7,
+     "gain_db": -1.1,
+     "sha256": "e60c718df9f474d1c7ed1d5a42e1831690aab673943a9575041fbdcf489e574c"
+    }
+   }
+  },
+  {
+   "name": "antoine",
+   "title": "Antoine",
+   "language": "French",
+   "language_id": "fr",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/antoine-short.opus",
+     "seconds": 3.76,
+     "seed": 7,
+     "gain_db": 1.5,
+     "sha256": "35d928d909bed4c2ed084bc37c2ecc82e7f77d63c9403984b68ac7b10130c706"
+    },
+    "mid": {
+     "audio": "audio/antoine-mid.opus",
+     "seconds": 13.96,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "3ca82bfd3a241d926663edfcbeee41680096595bb0143349dc8911e87c7a557d"
+    },
+    "long": {
+     "audio": "audio/antoine-long.opus",
+     "seconds": 37.12,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "e9bd03e59e26c1bea9e5e16c639fcf6960596bfd3232341d77044bc8b33dfae0"
+    }
+   }
+  },
+  {
+   "name": "colette",
+   "title": "Colette",
+   "language": "French",
+   "language_id": "fr",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/colette-short.opus",
+     "seconds": 4.08,
+     "seed": 7,
+     "gain_db": -1.1,
+     "sha256": "fc0e7bc10a0e454ce0ae1d778faebcda1e28910f78a18bfef4762b189c0a892f"
+    },
+    "mid": {
+     "audio": "audio/colette-mid.opus",
+     "seconds": 12.04,
+     "seed": 7,
+     "gain_db": -1.5,
+     "sha256": "e0e15622f0a09b98aa2fa7b2c4c20247cf0561e4f3bd7990050709db004b1f8c"
+    },
+    "long": {
+     "audio": "audio/colette-long.opus",
+     "seconds": 39.56,
+     "seed": 7,
+     "gain_db": -1.3,
+     "sha256": "a524204468f798e64ba8d1194ccf1f68d733ae1b806cad678c376abead1e0343"
+    }
+   }
+  },
+  {
+   "name": "elise",
+   "title": "Elise",
+   "language": "French",
+   "language_id": "fr",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/elise-short.opus",
+     "seconds": 4.04,
+     "seed": 7,
+     "gain_db": 1.5,
+     "sha256": "021ab1f6499cd4adaf75724a5e2c4a550ae6fb65ce212e84ff718abc0ef92349"
+    },
+    "mid": {
+     "audio": "audio/elise-mid.opus",
+     "seconds": 11.28,
+     "seed": 7,
+     "gain_db": 0.7,
+     "sha256": "89ba0b7b16719718a05b35a5625eb7eca6e630b40c4e940c56c4c851d8ebf07a"
+    },
+    "long": {
+     "audio": "audio/elise-long.opus",
+     "seconds": 36.52,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "40be1d851659cff3b034e7589deb4a94eb029f5a87c7a52d6d446683be7d20b4"
+    }
+   }
+  },
+  {
+   "name": "henri",
+   "title": "Henri",
+   "language": "French",
+   "language_id": "fr",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/henri-short.opus",
+     "seconds": 4.2,
+     "seed": 7,
+     "gain_db": 3.5,
+     "sha256": "fe00bbda2f6fe4a8e5a1672818305aca9ea255bed487ea8ac89a1ad06f540ed2"
+    },
+    "mid": {
+     "audio": "audio/henri-mid.opus",
+     "seconds": 12.24,
+     "seed": 7,
+     "gain_db": -0.2,
+     "sha256": "e83f6a69d38b27bd2b95cc1ba7de81229adfa9601a175463b782f736c8792714"
+    },
+    "long": {
+     "audio": "audio/henri-long.opus",
+     "seconds": 38.28,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "ad4dbfc38b7484219f84831ff9adcf3e77e0ca5683567e8cf3bcddd385ff7819"
+    }
+   }
+  },
+  {
+   "name": "julien",
+   "title": "Julien",
+   "language": "French",
+   "language_id": "fr",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/julien-short.opus",
+     "seconds": 4.52,
+     "seed": 7,
+     "gain_db": 2.3,
+     "sha256": "97e60bcc35632865590c7456b8a98ac0f249606e26edfc0e73681ac511d0b889"
+    },
+    "mid": {
+     "audio": "audio/julien-mid.opus",
+     "seconds": 13.28,
+     "seed": 7,
+     "gain_db": 0.4,
+     "sha256": "b0489e2fa74599722d23d9710fb110d42c39a29a4a7c7d8a45744cfdb07a2753"
+    },
+    "long": {
+     "audio": "audio/julien-long.opus",
+     "seconds": 46.08,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "b3698545eda319bb9a718289a675e294de1b47ddf2bcde99cabb55fb25ce88b9"
+    }
+   }
+  },
+  {
+   "name": "margot",
+   "title": "Margot",
+   "language": "French",
+   "language_id": "fr",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/margot-short.opus",
+     "seconds": 4.28,
+     "seed": 7,
+     "gain_db": -0.5,
+     "sha256": "de988b8ca6e3320b635c6a5f64fc8cd4cadcbd7de3aaddca90652f4dd61c8113"
+    },
+    "mid": {
+     "audio": "audio/margot-mid.opus",
+     "seconds": 12.68,
+     "seed": 7,
+     "gain_db": 0.4,
+     "sha256": "9092118024717dd371b47c40b0803cc8abab358ebecfca91bfe38c54b4d2da79"
+    },
+    "long": {
+     "audio": "audio/margot-long.opus",
+     "seconds": 39.48,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "86f1e61e6ad922118abda33003f80058e9a8a91d4affe5443523ae4aaa912aad"
+    }
+   }
+  },
+  {
+   "name": "anja",
+   "title": "Anja",
+   "language": "German",
+   "language_id": "de",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/anja-short.opus",
+     "seconds": 4.64,
+     "seed": 7,
+     "gain_db": 1.8,
+     "sha256": "1a3734bdf43c00518f85ef377e3442a8c9ad00d31fdaca609e50d5506cc155a9"
+    },
+    "mid": {
+     "audio": "audio/anja-mid.opus",
+     "seconds": 12.12,
+     "seed": 7,
+     "gain_db": -0.4,
+     "sha256": "50f4ddc07e02f0cb2fa8b97edca18c700175616e564aa791ab16d041c0c95a93"
+    },
+    "long": {
+     "audio": "audio/anja-long.opus",
+     "seconds": 35.6,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "e163b16d2c1764f25108fbfc26f97d8f6b3fa23905b10dc591bd7ee689820d3a"
+    }
+   }
+  },
+  {
+   "name": "jonas",
+   "title": "Jonas",
+   "language": "German",
+   "language_id": "de",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/jonas-short.opus",
+     "seconds": 5.52,
+     "seed": 7,
+     "gain_db": -0.2,
+     "sha256": "922f41fcbe0229bc23b63cc732bd410305defe84131e7b8a622d7182b641aca2"
+    },
+    "mid": {
+     "audio": "audio/jonas-mid.opus",
+     "seconds": 12.0,
+     "seed": 7,
+     "gain_db": 0.3,
+     "sha256": "74762d9a516498210799ca68fa35f8c53c9cf70548e2e42c84024ca8a2a26f63"
+    },
+    "long": {
+     "audio": "audio/jonas-long.opus",
+     "seconds": 40.44,
+     "seed": 7,
+     "gain_db": 0.1,
+     "sha256": "d79ed32bc70a46361d2f946286f23ca743c7e037b62ac11a28442730359fb2ea"
+    }
+   }
+  },
+  {
+   "name": "kerstin",
+   "title": "Kerstin",
+   "language": "German",
+   "language_id": "de",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/kerstin-short.opus",
+     "seconds": 4.92,
+     "seed": 7,
+     "gain_db": 1.5,
+     "sha256": "275413e84f17b9196a7c9c266d8a92c517554b5f4e47400654a79f448a92eb3e"
+    },
+    "mid": {
+     "audio": "audio/kerstin-mid.opus",
+     "seconds": 12.48,
+     "seed": 7,
+     "gain_db": 0.9,
+     "sha256": "8dd7191fa227cd3c412f5fdef3c2cc926a0bbf89f6c33fe735c53dcb5ec34ae9"
+    },
+    "long": {
+     "audio": "audio/kerstin-long.opus",
+     "seconds": 39.92,
+     "seed": 7,
+     "gain_db": 0.0,
+     "sha256": "73948ee4da3fb36558052e8bcb8890d8e263759d6e2cd9ba8222e4c66f0f203d"
+    }
+   }
+  },
+  {
+   "name": "lukas",
+   "title": "Lukas",
+   "language": "German",
+   "language_id": "de",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/lukas-short.opus",
+     "seconds": 5.56,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "b5bbb1841d6701e1dd35f0a3ddb294d37843563e0a2b1d1373ebff17a9dd2d9a"
+    },
+    "mid": {
+     "audio": "audio/lukas-mid.opus",
+     "seconds": 13.56,
+     "seed": 7,
+     "gain_db": -1.1,
+     "sha256": "19f6bbdbba0b26dee9dea3563e123af7c1e64b0f8a8490283274fe0aad621864"
+    },
+    "long": {
+     "audio": "audio/lukas-long.opus",
+     "seconds": 43.32,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "82929d328c7b7054b3c86e824b0d93719f3e7f5fd2f88c4e520ea8cb82afcf42"
+    }
+   }
+  },
+  {
+   "name": "stefan",
+   "title": "Stefan",
+   "language": "German",
+   "language_id": "de",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/stefan-short.opus",
+     "seconds": 6.68,
+     "seed": 7,
+     "gain_db": -1.9,
+     "sha256": "817a1555bc449ba34836bb03a494f58bc36781df219f4c53bd4ada8206d36f78"
+    },
+    "mid": {
+     "audio": "audio/stefan-mid.opus",
+     "seconds": 14.0,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "abec2136e2c99e349079a3c745e3617cef84db3774bd748764d2340b7fd46f4a"
+    },
+    "long": {
+     "audio": "audio/stefan-long.opus",
+     "seconds": 41.6,
+     "seed": 8,
+     "gain_db": -1.0,
+     "sha256": "531b862d9978b4182b7cc99997c88b24601a907c4386e18af0645bded3001b0f"
+    }
+   }
+  },
+  {
+   "name": "thorsten",
+   "title": "Thorsten",
+   "language": "German",
+   "language_id": "de",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/thorsten-short.opus",
+     "seconds": 4.96,
+     "seed": 7,
+     "gain_db": 0.1,
+     "sha256": "5e1cb74904ee75194c89946c2f108ddfef304d4d2fef50e1e50eea57a455ae9c"
+    },
+    "mid": {
+     "audio": "audio/thorsten-mid.opus",
+     "seconds": 11.12,
+     "seed": 7,
+     "gain_db": 1.6,
+     "sha256": "0a91436ca5143430737f4ddfc7249fca118a4d9cbc8de8de021cdc581fc70719"
+    },
+    "long": {
+     "audio": "audio/thorsten-long.opus",
+     "seconds": 37.36,
+     "seed": 7,
+     "gain_db": -0.7,
+     "sha256": "c0836632947666d9f89b52dff5ac3981e29444f42898bde22b552b419fc47a87"
+    }
+   }
+  },
+  {
+   "name": "dante",
+   "title": "Dante",
+   "language": "Italian",
+   "language_id": "it",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/dante-short.opus",
+     "seconds": 5.0,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "762202e293f02d288857556298e7e1d994b6a090eac675225815d97bfc17b0a0"
+    },
+    "mid": {
+     "audio": "audio/dante-mid.opus",
+     "seconds": 12.72,
+     "seed": 7,
+     "gain_db": -0.8,
+     "sha256": "045201116e43a535c81e6a704c4bb1f9fd94e65277fc63717e517ab81a0b2998"
+    },
+    "long": {
+     "audio": "audio/dante-long.opus",
+     "seconds": 41.88,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "459af6fd3c9566ac3964d1885776c5e4d2450d9cc410cebe9d40745436a8df4a"
+    }
+   }
+  },
+  {
+   "name": "giulia",
+   "title": "Giulia",
+   "language": "Italian",
+   "language_id": "it",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/giulia-short.opus",
+     "seconds": 4.28,
+     "seed": 7,
+     "gain_db": 1.6,
+     "sha256": "5abb09bb8010cb0c57493e42bf1f7dbc1cd8e45e354d3c7ee7ab09482d65b201"
+    },
+    "mid": {
+     "audio": "audio/giulia-mid.opus",
+     "seconds": 11.52,
+     "seed": 7,
+     "gain_db": -0.5,
+     "sha256": "782b86fb18ddaa6acf128a4fe3926a1c50bc0366f91851a8d53698e3e8a162af"
+    },
+    "long": {
+     "audio": "audio/giulia-long.opus",
+     "seconds": 36.16,
+     "seed": 7,
+     "gain_db": -1.3,
+     "sha256": "7e5051b6f7651e64f3122ac3dce731b7415b2d8b8a065dff0fb5ccc6e2ae7f7e"
+    }
+   }
+  },
+  {
+   "name": "lorenzo",
+   "title": "Lorenzo",
+   "language": "Italian",
+   "language_id": "it",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/lorenzo-short.opus",
+     "seconds": 4.88,
+     "seed": 7,
+     "gain_db": -1.4,
+     "sha256": "fd7ba85f24a3b32e41e1c3db3ae75fbbe90212669f9c501bf5fa7ade393ce5f2"
+    },
+    "mid": {
+     "audio": "audio/lorenzo-mid.opus",
+     "seconds": 11.88,
+     "seed": 7,
+     "gain_db": -1.7,
+     "sha256": "40eeacf37b23a95dff6cf1c2eaaa3549847c77756e37f2fe285aa9be92104360"
+    },
+    "long": {
+     "audio": "audio/lorenzo-long.opus",
+     "seconds": 39.08,
+     "seed": 7,
+     "gain_db": -1.6,
+     "sha256": "3293ce04e02c44bb104513ef9cc4fbee0497cd0845dac450dabb19fcf5d173eb"
+    }
+   }
+  },
+  {
+   "name": "matteo",
+   "title": "Matteo",
+   "language": "Italian",
+   "language_id": "it",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/matteo-short.opus",
+     "seconds": 5.88,
+     "seed": 7,
+     "gain_db": -0.3,
+     "sha256": "ef004a7461f4cbc357f153931c9e8e4f354d83adcf3b36989eb3ff810b4e18f5"
+    },
+    "mid": {
+     "audio": "audio/matteo-mid.opus",
+     "seconds": 12.88,
+     "seed": 7,
+     "gain_db": -1.9,
+     "sha256": "bc80c9ad149909b7b34cdfd67167a482a9f282ab33d1d29387836270708e4435"
+    },
+    "long": {
+     "audio": "audio/matteo-long.opus",
+     "seconds": 41.76,
+     "seed": 7,
+     "gain_db": -2.0,
+     "sha256": "8acf67e6777d1509a1452231b150330b6e8fdf13a42f95bb826e4227981836dd"
+    }
+   }
+  },
+  {
+   "name": "paola",
+   "title": "Paola",
+   "language": "Italian",
+   "language_id": "it",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/paola-short.opus",
+     "seconds": 4.16,
+     "seed": 7,
+     "gain_db": 1.1,
+     "sha256": "7c707f2823b9d9f9a52504a75d6f8670359322e3afa9e69a338a6cf3fe803ab6"
+    },
+    "mid": {
+     "audio": "audio/paola-mid.opus",
+     "seconds": 11.24,
+     "seed": 7,
+     "gain_db": 0.7,
+     "sha256": "7bb9284c69fb3f9138fc290986cb95b54d4f418f13ab27a7358c64089c6c1ab8"
+    },
+    "long": {
+     "audio": "audio/paola-long.opus",
+     "seconds": 36.6,
+     "seed": 7,
+     "gain_db": 0.9,
+     "sha256": "6f43a46034f62c67a60d8a8a98af80637b05f163dce32d51b8c76f5c68a41911"
+    }
+   }
+  },
+  {
+   "name": "silvia",
+   "title": "Silvia",
+   "language": "Italian",
+   "language_id": "it",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/silvia-short.opus",
+     "seconds": 5.24,
+     "seed": 7,
+     "gain_db": -0.4,
+     "sha256": "f6666b2a0462b77afad629cb82e17000c0322fa49cdbc879f6583c531ad3fee1"
+    },
+    "mid": {
+     "audio": "audio/silvia-mid.opus",
+     "seconds": 12.76,
+     "seed": 7,
+     "gain_db": -0.7,
+     "sha256": "2d493f9c804fc13674a7cdd59b08a8978e622e1e225518fe4f88baeea26d78f1"
+    },
+    "long": {
+     "audio": "audio/silvia-long.opus",
+     "seconds": 42.28,
+     "seed": 7,
+     "gain_db": -0.1,
+     "sha256": "5f24c4098ddea58f36fb182368b1fc844e36fdfcc8929306fb2d6857dab96d81"
+    }
+   }
+  },
+  {
+   "name": "darkman",
+   "title": "Darkman",
+   "language": "Polish",
+   "language_id": "pl",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/darkman-short.opus",
+     "seconds": 4.44,
+     "seed": 7,
+     "gain_db": -0.2,
+     "sha256": "a7915a92eaf3518b2b03f02aa2cedb22f9872b3eee7e0e33180123592bdfc362"
+    },
+    "mid": {
+     "audio": "audio/darkman-mid.opus",
+     "seconds": 10.04,
+     "seed": 7,
+     "gain_db": 1.6,
+     "sha256": "bfd27b28f4395c1e3cdea032b85bd85552bb78aecb81ae222dd5743b05416886"
+    },
+    "long": {
+     "audio": "audio/darkman-long.opus",
+     "seconds": 34.44,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "026524413cb60f0c2f0df3011d842a21ea2534cb0671fd33aaa4c3aad2d79e00"
+    }
+   }
+  },
+  {
+   "name": "ewa",
+   "title": "Ewa",
+   "language": "Polish",
+   "language_id": "pl",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/ewa-short.opus",
+     "seconds": 4.96,
+     "seed": 7,
+     "gain_db": 0.2,
+     "sha256": "d7ddc5054633442567573dd7255409546f03b727dadbc2dc76ff7634ef4fef0f"
+    },
+    "mid": {
+     "audio": "audio/ewa-mid.opus",
+     "seconds": 12.16,
+     "seed": 7,
+     "gain_db": -0.6,
+     "sha256": "742030d20de17bef693312f89b95625726ee4c57a480050944cfa38dbd18b761"
+    },
+    "long": {
+     "audio": "audio/ewa-long.opus",
+     "seconds": 39.12,
+     "seed": 7,
+     "gain_db": -0.5,
+     "sha256": "8a35773f00465f973d2f1bc1e4b063dd1281ba8418110237a2b82a205a94f423"
+    }
+   }
+  },
+  {
+   "name": "gosia",
+   "title": "Gosia",
+   "language": "Polish",
+   "language_id": "pl",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/gosia-short.opus",
+     "seconds": 4.36,
+     "seed": 7,
+     "gain_db": 1.4,
+     "sha256": "47ba229c9c1b6772f24cf93b26bfbaa552b227f18d23432425ccec73b63f6bc6"
+    },
+    "mid": {
+     "audio": "audio/gosia-mid.opus",
+     "seconds": 10.44,
+     "seed": 7,
+     "gain_db": 3.5,
+     "sha256": "a85192da79bff385e4d3d67b1394034862c2786ef5adb77b65241c2240a187f1"
+    },
+    "long": {
+     "audio": "audio/gosia-long.opus",
+     "seconds": 37.0,
+     "seed": 7,
+     "gain_db": -0.8,
+     "sha256": "2ac64a9002e0e4ab637822e5fa81c3242f4e935b03218b5c2bda0dfb85385e5d"
+    }
+   }
+  },
+  {
+   "name": "marek",
+   "title": "Marek",
+   "language": "Polish",
+   "language_id": "pl",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/marek-short.opus",
+     "seconds": 4.4,
+     "seed": 7,
+     "gain_db": 0.3,
+     "sha256": "9b1c0a2aa2edbd30fe52e763e0ee5514cd12c3a52c08a91f72b90bd96fd1f52f"
+    },
+    "mid": {
+     "audio": "audio/marek-mid.opus",
+     "seconds": 11.2,
+     "seed": 7,
+     "gain_db": 2.3,
+     "sha256": "3315107f113229689a34cbed520202ae80a6eaa81d6c46fd5f6a436233f45fbd"
+    },
+    "long": {
+     "audio": "audio/marek-long.opus",
+     "seconds": 37.36,
+     "seed": 7,
+     "gain_db": -0.5,
+     "sha256": "5d7f44406928560e77a011632a9f8361611434a2c046d3bdbeb43923294adca4"
+    }
+   }
+  },
+  {
+   "name": "tomasz",
+   "title": "Tomasz",
+   "language": "Polish",
+   "language_id": "pl",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/tomasz-short.opus",
+     "seconds": 3.92,
+     "seed": 7,
+     "gain_db": 2.2,
+     "sha256": "c0c26e6fe4396867f12cab05b05cee170203eedb1ab5ca59bf0e174e1f010f18"
+    },
+    "mid": {
+     "audio": "audio/tomasz-mid.opus",
+     "seconds": 10.52,
+     "seed": 7,
+     "gain_db": -0.2,
+     "sha256": "0b91b41d7a4a5396836149b0b84517d6ddcb9f3ec6830ae8e50136c5f2f97e82"
+    },
+    "long": {
+     "audio": "audio/tomasz-long.opus",
+     "seconds": 35.04,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "69d7e6d1a0d15aaee7370af71e7b889e39e7b1eeedad1a7d16a1c2e5d0da4980"
+    }
+   }
+  },
+  {
+   "name": "zofia",
+   "title": "Zofia",
+   "language": "Polish",
+   "language_id": "pl",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/zofia-short.opus",
+     "seconds": 4.72,
+     "seed": 7,
+     "gain_db": -0.4,
+     "sha256": "fd92124bfdcd647ba1abcc2c25f05d9f203dbeda0922ee676af9e1a1085dbf99"
+    },
+    "mid": {
+     "audio": "audio/zofia-mid.opus",
+     "seconds": 12.52,
+     "seed": 7,
+     "gain_db": -0.1,
+     "sha256": "3adacaf79b4955c7fca0221c6d09f9d221a705a0f601da49ee157a71a09a26e3"
+    },
+    "long": {
+     "audio": "audio/zofia-long.opus",
+     "seconds": 41.2,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "8d5c3d70de6f584ce5e05257b267d1dce228eb6847a63c1d95202e9d35ee50e8"
+    }
+   }
+  },
+  {
+   "name": "beatriz",
+   "title": "Beatriz",
+   "language": "Portuguese (European)",
+   "language_id": "pt",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/beatriz-short.opus",
+     "seconds": 5.04,
+     "seed": 7,
+     "gain_db": -0.2,
+     "sha256": "e10502d9ff0b8abe19ac9ef17a1d2a19faacb6f3750c75a1d30643ff5e0fae04"
+    },
+    "mid": {
+     "audio": "audio/beatriz-mid.opus",
+     "seconds": 15.92,
+     "seed": 7,
+     "gain_db": -1.2,
+     "sha256": "38ce738d5f5f3912780722e1be92d8ae45132e53571cb0cd34489fdef56398ec"
+    },
+    "long": {
+     "audio": "audio/beatriz-long.opus",
+     "seconds": 45.68,
+     "seed": 7,
+     "gain_db": -0.8,
+     "sha256": "5e2da12cb386d3e6878785906b9a2fb353511ac66365817450baeefa460c9990"
+    }
+   }
+  },
+  {
+   "name": "caio",
+   "title": "Caio",
+   "language": "Portuguese (Brazilian)",
+   "language_id": "pt",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/caio-short.opus",
+     "seconds": 4.2,
+     "seed": 7,
+     "gain_db": 0.4,
+     "sha256": "ba1b193d7e6cf46f562dca95aa6c0d5a0a8778806356b32860ccfedf76604fcf"
+    },
+    "mid": {
+     "audio": "audio/caio-mid.opus",
+     "seconds": 12.64,
+     "seed": 7,
+     "gain_db": -1.8,
+     "sha256": "ecc9e182a45c68969ea949ca2bf5e1c44ca0118b393d4a921cd2d385ba8f6e8c"
+    },
+    "long": {
+     "audio": "audio/caio-long.opus",
+     "seconds": 40.04,
+     "seed": 7,
+     "gain_db": -1.4,
+     "sha256": "214dcf5be37d43d3dff72feb9958dcea19620efd1a37b1b78846aed6644ab106"
+    }
+   }
+  },
+  {
+   "name": "ines",
+   "title": "Ines",
+   "language": "Portuguese (Brazilian)",
+   "language_id": "pt",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/ines-short.opus",
+     "seconds": 4.12,
+     "seed": 7,
+     "gain_db": 2.1,
+     "sha256": "848bd7d8f4584ec140677d365ab7cae2d8a5e36eb1e4c08fc89a4cc03331601f"
+    },
+    "mid": {
+     "audio": "audio/ines-mid.opus",
+     "seconds": 12.76,
+     "seed": 7,
+     "gain_db": 0.9,
+     "sha256": "567783254404a1fa4a3243f707461a27b9fa55b92a7b85aada7310b32988a15b"
+    },
+    "long": {
+     "audio": "audio/ines-long.opus",
+     "seconds": 40.2,
+     "seed": 7,
+     "gain_db": 0.4,
+     "sha256": "17d379e5c4267b1207abe45384453cc212c335fafb64bf57a05c9d77ae6e4d2a"
+    }
+   }
+  },
+  {
+   "name": "rafael",
+   "title": "Rafael",
+   "language": "Portuguese (Brazilian)",
+   "language_id": "pt",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/rafael-short.opus",
+     "seconds": 4.56,
+     "seed": 7,
+     "gain_db": -0.2,
+     "sha256": "79a7a7b88b1a55d26b63e29d781a67764c5122816b66e405fe4ef9fd67e52f68"
+    },
+    "mid": {
+     "audio": "audio/rafael-mid.opus",
+     "seconds": 14.28,
+     "seed": 7,
+     "gain_db": -1.4,
+     "sha256": "4a9ea764291d66d2dedbb46b7a7bc58013893af5d64ea99de495353ce24bcb42"
+    },
+    "long": {
+     "audio": "audio/rafael-long.opus",
+     "seconds": 41.68,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "4b62213fbce83581254cc39cdccba7f85bc946cad6865bc3632e22b7ee7ebc26"
+    }
+   }
+  },
+  {
+   "name": "tiago",
+   "title": "Tiago",
+   "language": "Portuguese (Brazilian)",
+   "language_id": "pt",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/tiago-short.opus",
+     "seconds": 4.52,
+     "seed": 7,
+     "gain_db": 0.3,
+     "sha256": "c40f159d8d1f428e3b1f2771be7c4e2a5b5aa9456e1344344339be9ef548a3c4"
+    },
+    "mid": {
+     "audio": "audio/tiago-mid.opus",
+     "seconds": 13.76,
+     "seed": 7,
+     "gain_db": -1.1,
+     "sha256": "7b8705b8551e06290213110018cce87bb36e408c043e90f29fa2c6559e13a2c5"
+    },
+    "long": {
+     "audio": "audio/tiago-long.opus",
+     "seconds": 41.4,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "6d61826e87ef7b76d2a0fe89a04ed08ebb14560cf7d055b4bc2f1cbd6c464bf7"
+    }
+   }
+  },
+  {
+   "name": "tugao",
+   "title": "Tugao",
+   "language": "Portuguese (European)",
+   "language_id": "pt",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/tugao-short.opus",
+     "seconds": 3.72,
+     "seed": 7,
+     "gain_db": -0.6,
+     "sha256": "89218960e5b0af60cbed668e492dbf508803d80142a37a11b35abc544ea4ccec"
+    },
+    "mid": {
+     "audio": "audio/tugao-mid.opus",
+     "seconds": 11.44,
+     "seed": 7,
+     "gain_db": -1.1,
+     "sha256": "4d57ba234a54644925eff6bc1035e803ebe83ded1ee82e4f7aaaae6454f4232f"
+    },
+    "long": {
+     "audio": "audio/tugao-long.opus",
+     "seconds": 37.92,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "7fca0164b53c2e1f4c6a1b9594c508553f759422934ff2390f19284d277e308e"
+    }
+   }
+  },
+  {
+   "name": "bram",
+   "title": "Bram",
+   "language": "Dutch",
+   "language_id": "nl",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/bram-short.opus",
+     "seconds": 6.16,
+     "seed": 7,
+     "gain_db": -0.7,
+     "sha256": "afb486c8b1af8ba3aacc31167df442241848bfe9dbde3c5433a448d7dd510455"
+    },
+    "mid": {
+     "audio": "audio/bram-mid.opus",
+     "seconds": 13.72,
+     "seed": 7,
+     "gain_db": -0.4,
+     "sha256": "948eec2448e252bd9ad71b20a03fc3a855dae4dc556a7f9fb7fd02d0f88b02ab"
+    },
+    "long": {
+     "audio": "audio/bram-long.opus",
+     "seconds": 37.0,
+     "seed": 7,
+     "gain_db": -0.8,
+     "sha256": "826aeb295b8a9eba3af14312dd76f7e9465f4a1765fee1dcecd904a1a3e411a9"
+    }
+   }
+  },
+  {
+   "name": "daan",
+   "title": "Daan",
+   "language": "Dutch",
+   "language_id": "nl",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/daan-short.opus",
+     "seconds": 4.56,
+     "seed": 7,
+     "gain_db": 1.6,
+     "sha256": "eb7017d581ce710c23d5bba079cb044a2b31c8c5e14ffec2af3f21b852a0c961"
+    },
+    "mid": {
+     "audio": "audio/daan-mid.opus",
+     "seconds": 12.08,
+     "seed": 7,
+     "gain_db": -0.3,
+     "sha256": "38bc21ea002f9a23cb7eff8268205cef608521378feb029fe8ec96745d07ab30"
+    },
+    "long": {
+     "audio": "audio/daan-long.opus",
+     "seconds": 33.44,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "8934b054b25744d8ed9ebdb240e40b9068a1021cca04fa245e5b5e3f49266626"
+    }
+   }
+  },
+  {
+   "name": "joost",
+   "title": "Joost",
+   "language": "Dutch",
+   "language_id": "nl",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/joost-short.opus",
+     "seconds": 4.6,
+     "seed": 7,
+     "gain_db": 1.8,
+     "sha256": "6c98e051f939c486db29199b84caca407f2dbb967eb8b6c5e504571f96ff4997"
+    },
+    "mid": {
+     "audio": "audio/joost-mid.opus",
+     "seconds": 9.88,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "dc2d34e1e211c30b29cd0ed7dcbbb5fe0de7d1df67360a4e267448d4165a89bb"
+    },
+    "long": {
+     "audio": "audio/joost-long.opus",
+     "seconds": 35.0,
+     "seed": 7,
+     "gain_db": 1.0,
+     "sha256": "6cebb6f72d21ec1cbf08c3e40adf837e8995b25d10f8fc0a1f833ddd1c40539b"
+    }
+   }
+  },
+  {
+   "name": "nathalie",
+   "title": "Nathalie",
+   "language": "Dutch",
+   "language_id": "nl",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/nathalie-short.opus",
+     "seconds": 5.16,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "22da488c96972f9be76c5ca589e50bafcd58f4c1ba85bce8fb346359341a2291"
+    },
+    "mid": {
+     "audio": "audio/nathalie-mid.opus",
+     "seconds": 12.36,
+     "seed": 7,
+     "gain_db": -0.6,
+     "sha256": "c9e6dfa00171f3eac8baebc65e950de66b42e83e2f2b4fe32f0e1db707470f94"
+    },
+    "long": {
+     "audio": "audio/nathalie-long.opus",
+     "seconds": 36.32,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "20b79b5f843e2f44e9ea6982af526d6669c6267034d8b0d2f77e86aaa8462fa3"
+    }
+   }
+  },
+  {
+   "name": "pim",
+   "title": "Pim",
+   "language": "Dutch",
+   "language_id": "nl",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/pim-short.opus",
+     "seconds": 4.16,
+     "seed": 7,
+     "gain_db": 0.3,
+     "sha256": "e523e281c3718bc8b482c45a6f79f6bf05c37dc1322ba68b1ad84ee548b1d249"
+    },
+    "mid": {
+     "audio": "audio/pim-mid.opus",
+     "seconds": 11.2,
+     "seed": 7,
+     "gain_db": -0.3,
+     "sha256": "f68df456157e3915e23d09185f6d2e39a05870405dee41a3ac34d757fca46ff2"
+    },
+    "long": {
+     "audio": "audio/pim-long.opus",
+     "seconds": 35.72,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "b40506ab4aecc9c6197b055623efc26391d143d064441906b4791cb479af2c6f"
+    }
+   }
+  },
+  {
+   "name": "sander",
+   "title": "Sander",
+   "language": "Dutch",
+   "language_id": "nl",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/sander-short.opus",
+     "seconds": 4.36,
+     "seed": 7,
+     "gain_db": -0.6,
+     "sha256": "46c711340ae1cc31ce0d633b3b174775b7be9ab6e09fa5dd48ebc56f7cc43f3c"
+    },
+    "mid": {
+     "audio": "audio/sander-mid.opus",
+     "seconds": 10.64,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "df0b45c69a99e4fc99129c289b11ca9a3f134b116569bace0ebbd47fd2284a8c"
+    },
+    "long": {
+     "audio": "audio/sander-long.opus",
+     "seconds": 33.72,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "ba08a2274b856adfc69deff7485f290aed599669eb3997e90421f0fbb2e041e1"
+    }
+   }
+  },
+  {
+   "name": "anders",
+   "title": "Anders",
+   "language": "Swedish",
+   "language_id": "sv",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/anders-short.opus",
+     "seconds": 3.8,
+     "seed": 7,
+     "gain_db": -0.1,
+     "sha256": "0b0d36f71fdd0e4fe481c7b8c2fb1bb936d4c290dbd7407562f41b4997d50b3b"
+    },
+    "mid": {
+     "audio": "audio/anders-mid.opus",
+     "seconds": 10.72,
+     "seed": 7,
+     "gain_db": 0.3,
+     "sha256": "458ef55d3b7ff443bfa3ca5965d5b134afd5d37f9ec6ac6648af5c6703ea66f4"
+    },
+    "long": {
+     "audio": "audio/anders-long.opus",
+     "seconds": 39.96,
+     "seed": 7,
+     "gain_db": -0.3,
+     "sha256": "172583a9626bf1faff3d5cf2c72dd1c1ee82f5ba76d6dfb50f429cb1bd7323c8"
+    }
+   }
+  },
+  {
+   "name": "astrid",
+   "title": "Astrid",
+   "language": "Swedish",
+   "language_id": "sv",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/astrid-short.opus",
+     "seconds": 4.2,
+     "seed": 7,
+     "gain_db": 2.0,
+     "sha256": "d572f43425b3ae9013f406274c1ed88d1bd78d51e60b722bf22a02e254231610"
+    },
+    "mid": {
+     "audio": "audio/astrid-mid.opus",
+     "seconds": 13.16,
+     "seed": 7,
+     "gain_db": 1.2,
+     "sha256": "600df3f31262a46f0d5f5a17e00443baed8721768a72d65a7b37d648e228e08b"
+    },
+    "long": {
+     "audio": "audio/astrid-long.opus",
+     "seconds": 43.08,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "12fafe7933183d75b9d1c782e5c47b4b834ffff12cfeda76c07e6bf0fe74d1d5"
+    }
+   }
+  },
+  {
+   "name": "erik",
+   "title": "Erik",
+   "language": "Swedish",
+   "language_id": "sv",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/erik-short.opus",
+     "seconds": 4.4,
+     "seed": 7,
+     "gain_db": 2.3,
+     "sha256": "1a0550af5684f32f6b5499cd588684fe1fb09b09fefaceb1b7ea36f623c494ac"
+    },
+    "mid": {
+     "audio": "audio/erik-mid.opus",
+     "seconds": 12.92,
+     "seed": 7,
+     "gain_db": 1.6,
+     "sha256": "7eb5cf2b5b7a478df4e992f40c13c65a473e84f3b341f8aa61e86ddfe9cd5e1d"
+    },
+    "long": {
+     "audio": "audio/erik-long.opus",
+     "seconds": 39.4,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "336571665aaeb684d425083493e88f9ddccb7c2951d2faad020d117762af7c14"
+    }
+   }
+  },
+  {
+   "name": "linnea",
+   "title": "Linnea",
+   "language": "Swedish",
+   "language_id": "sv",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/linnea-short.opus",
+     "seconds": 4.16,
+     "seed": 7,
+     "gain_db": 2.8,
+     "sha256": "2b819d67844873e6bdf0db68ba21ac6126e7c902cdce387cd80b28130f69e1fc"
+    },
+    "mid": {
+     "audio": "audio/linnea-mid.opus",
+     "seconds": 12.36,
+     "seed": 7,
+     "gain_db": 1.8,
+     "sha256": "118857744563bdba1f76c809c1def71482dd0dd7b5b40a3f2e68624751c10d77"
+    },
+    "long": {
+     "audio": "audio/linnea-long.opus",
+     "seconds": 39.76,
+     "seed": 7,
+     "gain_db": 0.3,
+     "sha256": "04acd205da4676aaed74d7e3320a0f54b030962371051f0259212aa62e2b1c4a"
+    }
+   }
+  },
+  {
+   "name": "nils",
+   "title": "Nils",
+   "language": "Swedish",
+   "language_id": "sv",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/nils-short.opus",
+     "seconds": 4.36,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "ee1d6b3262b775ccc4a775fd70145383f6c3259dd5e48dd1efb1f0b3fbe3dd5e"
+    },
+    "mid": {
+     "audio": "audio/nils-mid.opus",
+     "seconds": 11.6,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "498d94590baf65153685310c61eca69a520d5ccc5e0d9a92fce166234125f827"
+    },
+    "long": {
+     "audio": "audio/nils-long.opus",
+     "seconds": 39.4,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "4c55206f828895f9cf3e4eaf3958456cf23c4f18af237065c5574c278b99847a"
+    }
+   }
+  },
+  {
+   "name": "selma",
+   "title": "Selma",
+   "language": "Swedish",
+   "language_id": "sv",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/selma-short.opus",
+     "seconds": 4.12,
+     "seed": 7,
+     "gain_db": 1.0,
+     "sha256": "230add8646d9091bc8300b439f019f6d4be11cfb75041d7be079ff842eeb9286"
+    },
+    "mid": {
+     "audio": "audio/selma-mid.opus",
+     "seconds": 11.48,
+     "seed": 7,
+     "gain_db": 0.7,
+     "sha256": "c473465169a45e52b3a1d381e72709ad23535120c1e347863456b3e486a048d3"
+    },
+    "long": {
+     "audio": "audio/selma-long.opus",
+     "seconds": 36.64,
+     "seed": 7,
+     "gain_db": 0.5,
+     "sha256": "783303a2c0b7516ae8f82c510dc4c0401df72fb383a2e04401ef751c4660086c"
+    }
+   }
+  },
+  {
+   "name": "freja",
+   "title": "Freja",
+   "language": "Danish",
+   "language_id": "da",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/freja-short.opus",
+     "seconds": 3.28,
+     "seed": 7,
+     "gain_db": 1.2,
+     "sha256": "f921231c18fcc7e69a5620f7965c868ee2b183c3b20a9962f1005107a66b6e15"
+    },
+    "mid": {
+     "audio": "audio/freja-mid.opus",
+     "seconds": 10.32,
+     "seed": 7,
+     "gain_db": -0.7,
+     "sha256": "c117ef7e41201cc31d428a585f64ac8367a40b0837d9c19b8e5090cff5039188"
+    },
+    "long": {
+     "audio": "audio/freja-long.opus",
+     "seconds": 34.04,
+     "seed": 7,
+     "gain_db": -0.5,
+     "sha256": "0027698da42a6dcaffe6f0ad5dbd1973aace4f60c105951ec62298aa6d79d3ef"
+    }
+   }
+  },
+  {
+   "name": "mette",
+   "title": "Mette",
+   "language": "Danish",
+   "language_id": "da",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/mette-short.opus",
+     "seconds": 3.72,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "78cf5f364866c8a4da1917241882333168c15afdd7f5d673bea56e46ce3eaee5"
+    },
+    "mid": {
+     "audio": "audio/mette-mid.opus",
+     "seconds": 10.92,
+     "seed": 7,
+     "gain_db": 0.4,
+     "sha256": "ad355baa6f89233fe4077c21b543a766a5fd963e2bb1ee3f4b8d7507ed3dbe26"
+    },
+    "long": {
+     "audio": "audio/mette-long.opus",
+     "seconds": 35.96,
+     "seed": 7,
+     "gain_db": -0.8,
+     "sha256": "63eaf42128466838e09d0ef4ac0fbdb8b652b5ba086932c0431f1cf486f173bf"
+    }
+   }
+  },
+  {
+   "name": "mikkel",
+   "title": "Mikkel",
+   "language": "Danish",
+   "language_id": "da",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/mikkel-short.opus",
+     "seconds": 4.28,
+     "seed": 7,
+     "gain_db": 2.1,
+     "sha256": "ffd625663f8ee14eac1aaf4aea4daf2b781fcc3bca782234ea576dc63c758f90"
+    },
+    "mid": {
+     "audio": "audio/mikkel-mid.opus",
+     "seconds": 12.88,
+     "seed": 7,
+     "gain_db": -0.1,
+     "sha256": "a3ee8ed2f200557054e242ba9371dd2cc6ca33bea67c79c9b3c9c553eb3d7d54"
+    },
+    "long": {
+     "audio": "audio/mikkel-long.opus",
+     "seconds": 39.52,
+     "seed": 7,
+     "gain_db": 0.5,
+     "sha256": "1bde47b1c44eeed5baeb275269ed7bba755655c204b880a8a1e03621e3960923"
+    }
+   }
+  },
+  {
+   "name": "rasmus",
+   "title": "Rasmus",
+   "language": "Danish",
+   "language_id": "da",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/rasmus-short.opus",
+     "seconds": 3.72,
+     "seed": 7,
+     "gain_db": -0.7,
+     "sha256": "3f2c31a7b7ea7f711c192c715d0b551336897fb425295bd1adfe7ca424c57dd3"
+    },
+    "mid": {
+     "audio": "audio/rasmus-mid.opus",
+     "seconds": 9.72,
+     "seed": 7,
+     "gain_db": 0.1,
+     "sha256": "9e85563249e5ba7b0f40a3d591cb4f9eac6f20a479586dea3c0794b316b62305"
+    },
+    "long": {
+     "audio": "audio/rasmus-long.opus",
+     "seconds": 31.76,
+     "seed": 7,
+     "gain_db": 1.7,
+     "sha256": "f46e33f396584a502c938bc0fe7ad74325af95e04ca12d82b8440007545fc447"
+    }
+   }
+  },
+  {
+   "name": "signe",
+   "title": "Signe",
+   "language": "Danish",
+   "language_id": "da",
+   "presentation": "feminine",
+   "samples": {
+    "short": {
+     "audio": "audio/signe-short.opus",
+     "seconds": 2.96,
+     "seed": 7,
+     "gain_db": 2.3,
+     "sha256": "b78c98c9b9e7ec8d15a4feb4adc59fc5673e3a2fb7cd93e2fd2c07651b71952a"
+    },
+    "mid": {
+     "audio": "audio/signe-mid.opus",
+     "seconds": 9.56,
+     "seed": 7,
+     "gain_db": 2.0,
+     "sha256": "d3f9266247b17905411f70ebb41be02b5d73ff79b70685f2a9b5877e0c12ec20"
+    },
+    "long": {
+     "audio": "audio/signe-long.opus",
+     "seconds": 31.32,
+     "seed": 7,
+     "gain_db": 1.9,
+     "sha256": "4982466ab3360784daaae30cc53d409abe09f27a6f1a45e2556ec20ec0a29e96"
+    }
+   }
+  },
+  {
+   "name": "soren",
+   "title": "Soren",
+   "language": "Danish",
+   "language_id": "da",
+   "presentation": "masculine",
+   "samples": {
+    "short": {
+     "audio": "audio/soren-short.opus",
+     "seconds": 3.24,
+     "seed": 7,
+     "gain_db": -0.6,
+     "sha256": "5a2a26c431fd6b43a51bd5e650728d599790350618c0a6ab1a628bd1f76d001a"
+    },
+    "mid": {
+     "audio": "audio/soren-mid.opus",
+     "seconds": 10.64,
+     "seed": 7,
+     "gain_db": -1.0,
+     "sha256": "b5a8b6a86735453bad164dba44b2bcb431a5676e5694673b3b88e220c1008745"
+    },
+    "long": {
+     "audio": "audio/soren-long.opus",
+     "seconds": 36.84,
+     "seed": 7,
+     "gain_db": -0.9,
+     "sha256": "3c8eb45da9aa2d09b0bfb9b08a06892bba45f40d7b1a052bbfcfc6c398bd7084"
+    }
+   }
+  }
+ ]
+}

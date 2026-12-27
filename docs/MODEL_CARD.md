@@ -35,7 +35,7 @@ from Python, Swift, Go, Rust or TypeScript with PyTorch, ONNX Runtime or CoreML.
 [LoudReader](https://loudreader.io) uses these weights.
 
 [**Try the online demo**](https://huggingface.co/spaces/jer3mi/loudkit) |
-[**Hear all 64 voices**](https://loudreader.github.io/loudkit/demo/) |
+[**Hear all 64 voices**](https://huggingface.co/spaces/loudreader/voices) |
 [**Open in Colab**](https://colab.research.google.com/github/loudreader/loudkit/blob/main/notebooks/loudkit_quickstart.ipynb) |
 [**GitHub**](https://github.com/loudreader/loudkit) |
 [**Documentation**](https://loudreader.github.io/loudkit/)
@@ -51,8 +51,9 @@ from Python, Swift, Go, Rust or TypeScript with PyTorch, ONNX Runtime or CoreML.
 <audio controls src="https://huggingface.co/loudreader/loudr-1/resolve/main/samples/kathleen.opus"></audio>
 
 Both voices read the same passage from *Alice's Adventures in Wonderland*.
-[Open the gallery](https://loudreader.github.io/loudkit/demo/) to compare every
-shipped voice with the enrollment reference used to create its profile.
+[Hear every voice](https://huggingface.co/spaces/loudreader/voices) read a short, a
+medium and a long text, or [open the gallery](https://loudreader.github.io/loudkit/demo/)
+to compare it with the enrollment reference used to create its profile.
 
 > The maintainers evaluated naturalness by ear in English only. They do not
 > speak the other nine languages well enough to judge them. If you are a

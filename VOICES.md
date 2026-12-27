@@ -85,7 +85,7 @@ All 64 voices are included in both loudr-1 and loudr-1-turbo and load by name:
 voice = engine.voice("henry")
 ```
 
-The gallery plays every voice with loudr-1 and seed 7.
+The gallery plays a short, a medium and a long text in every voice.
 
 
 ## Enrol your own

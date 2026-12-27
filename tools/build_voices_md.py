@@ -144,7 +144,7 @@ def render(voices: list[dict]) -> str:
         'voice = engine.voice("henry")',
         "```",
         "",
-        "The gallery plays every voice with loudr-1 and seed 7.",
+        "The gallery plays a short, a medium and a long text in every voice.",
     ]
     out += [
         "",

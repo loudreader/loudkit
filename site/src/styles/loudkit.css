@@ -1403,3 +1403,10 @@ header a.site-title {
   justify-content: center;
   row-gap: 0.15rem;
 }
+
+/* The three demo lengths on a voice card: the shared play button as a pill. */
+.lk-voice-lengths { display:grid; grid-template-columns:repeat(3, auto); justify-content:start; gap:.3rem; margin-block:.35rem .1rem; }
+.lk-voices .lk-voice-length { display:inline-flex; align-items:center; justify-content:center; gap:.3rem; width:auto; height:auto; padding:.35rem .55rem; font:inherit; font-size:.72rem; white-space:nowrap; }
+.lk-voice-length .lk-voice-icon { border-block-width:.28rem; border-inline-start-width:.44rem; }
+.lk-voice-length.is-playing .lk-voice-icon { width:.5rem; height:.5rem; }
+.lk-voice-length time { opacity:.65; font-variant-numeric:tabular-nums; }

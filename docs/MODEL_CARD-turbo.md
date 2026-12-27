@@ -127,7 +127,9 @@ checksums are in the bundle's `release.json` and `SHA256SUMS`.
 
 ## Listen
 
-Both samples were made with this model.
+Both samples were made with this model. All 64 voices read a short,
+a medium and a long text with loudr-1 on the
+[demo page](https://huggingface.co/spaces/loudreader/voices).
 
 **Joe**
 

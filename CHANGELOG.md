@@ -25,6 +25,10 @@ build that produced it.
 - **The catalogue grows from 28 to 64 voices**, ten in English and six in each
   of the other nine languages. All profiles come from cleaned recordings.
   The names of the earlier voices stay, but their profiles are new.
+- **A demo page plays every voice in three lengths**, a short, a medium and a
+  long text in its own language, on
+  [Hugging Face](https://huggingface.co/spaces/loudreader/voices) and in the
+  [voice gallery](https://loudreader.github.io/loudkit/demo/).
 - **`loudkit clone` and `lk.enroll` rebuild the recording as clean speech before
   enrolling it**, with the third-party Sidon model, so hum and room noise no
   longer end up in the voice. The same recording gives a different profile than

@@ -1,6 +1,7 @@
 ---
 import roster from '../../../docs/voices/roster/provenance.json';
 import comparisons from '../../../docs/voices/preview/catalog.json';
+import demo from '../../../docs/voices/demo.json';
 
 interface Props { heading?: string; note?: string; sourcesBelow?: boolean }
 const { heading, note } = Astro.props;
@@ -8,6 +9,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const languageOrder = ['en', 'es', 'fr', 'de', 'it', 'pl', 'pt', 'nl', 'sv', 'da'];
 // Paths in the roster are relative to docs/voices/roster/; its audio is served from /voices/.
 const rosterAudio = (file: string) => `${base}/voices/${file.replace(/^audio\//, '').replace(/^\.\.\//, '')}`;
+// The demo recordings are hosted with the demo Space, so a clone of this repository stays small.
+const demoAudio = import.meta.env.PUBLIC_DEMO_AUDIO ?? 'https://huggingface.co/spaces/loudreader/voices/resolve/main/';
+const lengths = [['short', 'Short'], ['mid', 'Medium'], ['long', 'Long']] as const;
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
 const profileUrl = (name: string) => `https://huggingface.co/loudreader/loudr-1/resolve/main/voices/${name}.safetensors`;
 const all = roster;
 const voices = all.map(v => {
@@ -19,7 +24,7 @@ const voices = all.map(v => {
     language: v.language, languageId: v.language_id,
     presentation: v.gender === 'F' ? 'feminine' : 'masculine',
     description: extra?.description ?? `${v.language} voice from ${source.name}.`,
-    audio: rosterAudio(v.sample.audio),
+    samples: demo.voices.find(d => d.name === v.name)!.samples,
     reference: rosterAudio(v.reference.public_preview),
     profile: profileUrl(v.name),
     use: `voice = engine.voice("${v.name}")`,
@@ -44,17 +49,23 @@ const languages = [...new Map(voices.map(v => [v.languageId, v.languageId === 'p
     <span class="lk-voice-count" role="status">{voices.length} voices</span>
   </div>
   <details class="lk-voice-texts">
-    <summary>English sample text</summary>
-    <p>{roster.find(v => v.language_id === 'en')!.sample.text}</p>
+    <summary>What the voices read</summary>
+    {demo.languages.map(l => (
+      <div data-text-lang={l.id} hidden={l.id !== 'en'}>
+        {lengths.map(([id, label]) => <p lang={l.id}><strong lang="en">{label}.</strong> {demo.texts[l.id as keyof typeof demo.texts][id]}</p>)}
+      </div>
+    ))}
   </details>
   <ul class="lk-voice-grid">
     {voices.map(v => (
       <li class="lk-voice" data-lang={v.languageId} data-presentation={v.presentation} data-search={`${v.title} ${v.name} ${v.language}`.toLowerCase()}>
-        <button type="button" class="lk-voice-play" data-src={v.audio} data-name={v.title} aria-label={`Play ${v.title}, loudr-1`}><span class="lk-voice-icon" aria-hidden="true" /></button>
         <div class="lk-voice-body">
           <strong>{v.title}</strong>
           <span class="lk-voice-meta">{v.language} · {v.presentation}</span>
           <p class="lk-voice-description">{v.description}</p>
+          <div class="lk-voice-lengths">
+            {lengths.map(([id, label]) => <button type="button" class="lk-voice-play lk-voice-length" data-src={demoAudio + v.samples[id].audio} data-name={v.title} aria-label={`Play ${v.title}, ${label.toLowerCase()}`}><span class="lk-voice-icon" aria-hidden="true" />{label}<time>{clock(v.samples[id].seconds)}</time></button>)}
+          </div>
           <details>
             <summary>Use this voice · source</summary>
             <p><code>{v.name}</code></p>
@@ -68,7 +79,7 @@ const languages = [...new Map(voices.map(v => [v.languageId, v.languageId === 'p
       </li>
     ))}
   </ul>
-  <p class="lk-voices-foot">Every voice reads with loudr-1 and seed 7. Voice names are product aliases; presentation labels describe the selected sound, not verified donor gender. <a href={`${base}/voices/`}>Sources, licences and usage</a>.</p>
+  <p class="lk-voices-foot">Every voice reads a short, a medium and a long text with loudr-1, at matched loudness. Voice names are product aliases; presentation labels describe the selected sound, not verified donor gender. <a href={`${base}/voices/`}>Sources, licences and usage</a>.</p>
 </div>
 <script>
   import '../scripts/voice-player.ts';
@@ -89,6 +100,8 @@ const languages = [...new Map(voices.map(v => [v.languageId, v.languageId === 'p
     if (button) {
       const root = button.closest('.lk-voices')!;
       root.querySelectorAll('.lk-voice-filter').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      const lang = button.dataset.filter === 'all' ? 'en' : button.dataset.filter;
+      root.querySelectorAll<HTMLElement>('[data-text-lang]').forEach(d => { d.hidden = d.dataset.textLang !== lang; });
       filterVoices(root);
     }
     const copy = target?.closest<HTMLButtonElement>('.lk-voice-copy');
