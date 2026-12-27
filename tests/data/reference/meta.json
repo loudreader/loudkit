@@ -1129,7 +1129,15 @@
    6405,
    4218,
    6079
-  ]
+  ],
+  "near_tie": {
+   "step": 204,
+   "tokens": [
+    4218,
+    6405
+   ],
+   "margin": 0.00092
+  }
  },
- "free_run_note": "every artifact here comes from one run of research/dump_reference.py on the loudr-1 0.2.0 weights: the upstream chatterbox implementation (chatterbox-tts 0.1.7, torch 2.6.0, transformers 5.2.0, cpu) produced 'tokens', 'speech_tokens', the teacher-forced logits and the mu/mel/wave dumps. No loudkit engine wrote any of them. The same setup on the 0.1.1 weights reproduced the previous free-run tokens exactly."
+ "free_run_note": "every artifact here comes from one run of research/dump_reference.py on the loudr-1 0.2.0 weights: the upstream chatterbox implementation (chatterbox-tts 0.1.7, torch 2.6.0, transformers 5.2.0, cpu) produced 'tokens', 'speech_tokens', the teacher-forced logits and the mu/mel/wave dumps. No loudkit engine wrote any of them. The same setup on the 0.1.1 weights reproduced the previous free-run tokens exactly. 'near_tie' marks the one step where two silence tokens after the speech score within 'margin' of each other, less than the difference between runtimes, so a runtime may take either and the streams part there."
 }

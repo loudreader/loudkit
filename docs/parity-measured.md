@@ -13,7 +13,7 @@ run their own harnesses over the same fixture files: `go test ./...`,
 them. The numbers come only from the generator, run with `--checkpoint` on a
 machine that has the weights.
 
-Environment: Python 3.12.12, torch 2.13.0, onnxruntime 1.29.0, loudkit 0.1.1
+Environment: Python 3.12.13, torch 2.13.0, onnxruntime 1.29.0, loudkit 0.2.0
 
 | stage | compared against | gate | measured |
 |---|---|---|---|
@@ -24,15 +24,15 @@ Environment: Python 3.12.12, torch 2.13.0, onnxruntime 1.29.0, loudkit 0.1.1
 | Postprocess detectors | shared fixture (Python, Swift, Go, Rust, JS) | `exact` | ✓ 37/37 cases |
 | EOS peak observation | shared fixture (Python, Swift, Go, Rust, JS) | `step exact, probability rtol 1e-09` | ✓ 3/3 cases |
 | Seed derivation | shared fixture | `exact` | ✓ 6/6 cases |
-| Token generator, teacher-forced | reference implementation | `top-1 >= 99%, median KL < 1e-4` | ✓ top-1 100.00% (195/195), max median KL 1.76e-06 |
-| Token generator, free-running | committed reference stream | `exact` | ✓ 446/446 tokens |
+| Token generator, teacher-forced | reference implementation | `top-1 >= 99%, median KL < 1e-4` | ✓ top-1 100.00% (195/195), max median KL 1.82e-06 |
+| Token generator, free-running | committed reference stream | `exact` | ✓ 470/470 tokens |
 | Mel decoder, fixed tokens | reference implementation | `corr >= 0.999` | ✓ corr 0.999999–0.999999 over 3 sentences |
-| Vocoder, fixed tokens | reference implementation | `corr >= 0.98` | ✓ corr 0.9951–0.9999 over 3 sentences |
+| Vocoder, fixed tokens | reference implementation | `corr >= 0.98` | ✓ corr 0.9988–0.9999 over 3 sentences |
 | Re-render, same seed and build | itself | `bit-identical` | ✓ identical |
-| ONNX renderer | shared fixture | `mel corr >= 0.999, wave corr >= 0.95` | ✓ mel 0.999991, wave 0.9992 (worst of 2) |
-| CoreML renderer | shared fixture | `mel corr >= 0.999, wave corr >= 0.95` | ✓ mel 1.000000, wave 1.0000 (worst of 2) |
-| loudr-1-turbo ONNX renderer | shared fixture | `mel corr >= 0.999, wave corr >= 0.999` | ✓ mel 1.000000, wave 0.9995 (worst of 2) |
-| loudr-1-turbo CoreML renderer | shared fixture | `mel corr >= 0.999, wave corr >= 0.999` | ✓ mel 1.000000, wave 0.9995 (worst of 2) |
+| ONNX renderer | shared fixture | `mel corr >= 0.999, wave corr >= 0.95` | ✓ mel 0.999991, wave 0.9953 (worst of 2) |
+| CoreML renderer | shared fixture | `mel corr >= 0.999, wave corr >= 0.95` | ✓ mel 0.999999, wave 0.9994 (worst of 2) |
+| loudr-1-turbo ONNX renderer | shared fixture | `mel corr >= 0.999, wave corr >= 0.999` | ✓ mel 1.000000, wave 0.9999 (worst of 2) |
+| loudr-1-turbo CoreML renderer | shared fixture | `mel corr >= 0.999, wave corr >= 0.999` | ✓ mel 1.000000, wave 0.9999 (worst of 2) |
 
 Exact free-running tokens depend on the CPU architecture and the BLAS
 library. The sampling algorithm is the same everywhere, but the logits can
