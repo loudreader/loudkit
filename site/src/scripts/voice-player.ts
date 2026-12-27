@@ -1,12 +1,10 @@
 /*
-  The one voice player on a page.
+  The one player behind every SamplePlayer on a page.
 
-  Two components press play: the roster grid on Voices and Demo, and the
-  single sample on the landing page. Both import this module, and a module is
-  evaluated once per page, so both share the same `Audio` element and the same
-  delegated click handler. That is what stops a second press from playing over
-  the first, and it is why the logic lives here rather than inside either
-  component's own `<script>`.
+  A module is evaluated once per page, so all its buttons share the same
+  `Audio` element and the same delegated click handler. That is what stops a
+  second press from playing over the first. The voice gallery has a player of
+  its own, in listening-room.ts, and never shares a page with this one.
 
   The contract is the markup: a button with class `lk-voice-play`, a
   `data-src` to play and a `data-name` for the stop label.
