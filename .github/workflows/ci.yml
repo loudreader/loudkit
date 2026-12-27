@@ -603,16 +603,14 @@ jobs:
       # Model bytes are part of this test's input, so a moving branch is not a
       # test input. Raise this pin only after the replacement bundle passes its
       # own release verification and update the cache key with it automatically.
-      # loudreader/loudr-1 at v0.1.1: the 0.1.1 bundle from Hub PR 5, with the
-      # model card corrected after it. 80 files, 28 voices, checkpoint
-      # 73e69a78, fingerprint 7cd75498ad4e7531, built and verified on
-      # 2026-09-09 with profile full-0.1.
-      LOUDKIT_HF_REVISION: "7516673ee74ab2228ffc4e99223d296d8904d7ff"
-      # loudreader/loudr-1-turbo at v0.1.1: the 0.1.1 bundle from Hub PR 2,
-      # its card corrected the same way. 84 files, the same 28 voices,
-      # checkpoint 590dcf9e, fingerprint e5303ba243087222, built and verified
-      # on 2026-09-09 with turbo-0.1.
-      LOUDKIT_TURBO_HF_REVISION: "366f140a5f7ebe215e5b43cdd73384746c83bae6"
+      # loudreader/loudr-1: the 0.2.0 bundle. 116 files, 64 voices, checkpoint
+      # 9ec32aa1, fingerprint b4d1e0fe95e613d2, built and verified on
+      # 2026-12-27 with profile full-0.1.
+      LOUDKIT_HF_REVISION: "f2bfe43335effda0a268bbcde584608fe04c8693"
+      # loudreader/loudr-1-turbo: the 0.2.0 bundle. 120 files, the same 64
+      # voices, checkpoint 430f4a5f, fingerprint 61453c46cafb6874, built and
+      # verified on 2026-12-27 with turbo-0.1.
+      LOUDKIT_TURBO_HF_REVISION: "40d2b4cf3e2f06a378b1552550e4ec68848a39e5"
       PIP_NO_CACHE_DIR: "1"
       HF_XET_CHUNK_CACHE_SIZE_BYTES: "0"
     steps:
@@ -620,7 +618,7 @@ jobs:
         shell: bash
         run: |
           if [[ ! "$LOUDKIT_TURBO_HF_REVISION" =~ ^[0-9a-f]{40}$ ]]; then
-            echo "::error::The 0.1.1 model candidates are local only. Publish the audited bundles and pin both immutable revisions before running release parity."
+            echo "::error::The model candidates are local only. Publish the audited bundles and pin both immutable revisions before running release parity."
             exit 1
           fi
 
