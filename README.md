@@ -26,6 +26,7 @@ engine. loudkit is licensed under Apache-2.0.
 [**Try the online demo**](https://huggingface.co/spaces/jer3mi/loudkit) |
 [**Open in Colab**](https://colab.research.google.com/github/loudreader/loudkit/blob/main/notebooks/loudkit_quickstart.ipynb) |
 [Model](https://huggingface.co/loudreader/loudr-1) |
+[Paper](https://github.com/loudreader/loudkit/blob/main/paper/loudR.pdf) |
 [Documentation](https://loudreader.github.io/loudkit/)
 
 ## Quickstart

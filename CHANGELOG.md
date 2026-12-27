@@ -29,6 +29,8 @@ build that produced it.
   long text in its own language, on
   [Hugging Face](https://huggingface.co/spaces/loudreader/voices) and in the
   [voice gallery](https://loudreader.github.io/loudkit/demo/).
+- The [paper](paper/loudR.pdf) that describes and evaluates both models is in
+  the repository.
 - **`loudkit clone` and `lk.enroll` rebuild the recording as clean speech before
   enrolling it**, with the third-party Sidon model, so hum and room noise no
   longer end up in the voice. The same recording gives a different profile than
