@@ -14,7 +14,7 @@ type Length = 'short' | 'mid' | 'long';
 interface Recording { src: string; seconds: number; bars: string }
 interface Voice {
   name: string; title: string; language: string; languageId: string;
-  presentation: string; description: string;
+  presentation: string; timbre: string;
   samples: Record<Length, Recording>; reference: Recording;
   profile: string; use: string;
   cover: string; paper: string; ink: string; night: string; lit: string;
@@ -90,7 +90,7 @@ function start(room: HTMLElement) {
       const on = playing && !reference && row.dataset.voice === voice.name;
       row.classList.toggle('is-playing', on);
       const { title, samples } = byName.get(row.dataset.voice!)!;
-      row.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} ${title}, ${row.querySelector('.lk-row-kind')!.textContent}, ${clock(samples[length].seconds)}`);
+      row.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} ${title}, ${row.querySelector('.lk-row-timbre')!.textContent!.toLowerCase()}, ${row.querySelector('.lk-row-kind')!.textContent}, ${clock(samples[length].seconds)}`);
     });
     const button = one('[data-reference]');
     button.textContent = playing && reference ? 'Pause the cleaned recording' : 'Hear the cleaned recording';
@@ -101,7 +101,7 @@ function start(room: HTMLElement) {
     one('[data-name]').textContent = voice.title;
     open.setAttribute('aria-label', `Open player, ${voice.title}`);
     wearCover();
-    one('[data-meta]').textContent = `${voice.language}, ${voice.presentation}. ${voice.description}`.trim();
+    one('[data-meta]').textContent = `${voice.timbre}. ${voice.language}, ${voice.presentation}.`;
     const path = wavePath(recording().bars);
     all('.lk-stage-wave path').forEach((p) => p.setAttribute('d', path));
 
