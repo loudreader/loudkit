@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: If you use loudkit, please cite it as below.
+type: software
+title: "loudkit: Text-to-speech that runs on your own hardware"
+authors:
+  - family-names: Podlasek
+    given-names: Jeremi
+    orcid: https://orcid.org/0009-0008-4441-8288
+abstract: >-
+  Open-source text-to-speech library with 64 voices in ten languages and voice
+  cloning from about ten seconds of audio. It runs offline and has native SDKs
+  for Python, Swift, Go, Rust and TypeScript.
+keywords:
+  - text-to-speech
+  - speech synthesis
+  - voice cloning
+  - on-device
+license: Apache-2.0
+repository-code: https://github.com/loudreader/loudkit
+url: https://loudreader.github.io/loudkit/
