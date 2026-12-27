@@ -12,9 +12,9 @@ const { cos, sin, PI } = Math;
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 
 const languages = ['en', 'es', 'fr', 'de', 'it', 'pl', 'pt', 'nl', 'sv', 'da'];
-const leading = ['joe', 'emma'];
+const leading = ['joe', 'kathleen', 'lucy'];
 
-/** The order of the gallery: Joe and Emma, then by language and name. */
+/** The order of the gallery: Joe, Kathleen and Lucy, then by language and name. */
 export const order = demo.voices
   .map((v) => ({ name: v.name, title: v.title, language: languages.indexOf(v.language_id), place: leading.includes(v.name) ? leading.indexOf(v.name) : leading.length }))
   .sort((a, b) => a.language - b.language || a.place - b.place || a.title.localeCompare(b.title))
